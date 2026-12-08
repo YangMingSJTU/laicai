@@ -10,6 +10,7 @@ const storage = vi.hoisted(() => ({
   rows: [] as { instrument_id: string; name: string; added_at: string }[],
 }));
 vi.mock('../local-ai/storage', () => ({
+  subscribeFavorites: () => () => {},
   listFavorites: vi.fn(async () => [...storage.rows]),
   saveFavorite: vi.fn(async (value: { instrument_id: string; name: string }) => {
     const row = { ...value, added_at: new Date().toISOString() };

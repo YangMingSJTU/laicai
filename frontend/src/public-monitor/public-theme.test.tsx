@@ -139,6 +139,78 @@ it('supports legacy matchMedia and keeps initialization/subscriptions idempotent
   expect(os.media.removeListener).toHaveBeenCalledTimes(1);
 });
 
+it('exports an explicit system preference and restores following the system by removing only its key', () => {
+  const os = system(true);
+  const store = create();
+  store.initialize();
+  expect(store.preferenceSnapshot()).toBe('system');
+  expect(store.snapshot()).toBe('dark');
+  store.setPreference('light', { requirePersistence: true });
+  expect(store.preferenceSnapshot()).toBe('light');
+  expect(localStorage.getItem(PUBLIC_THEME_STORAGE_KEY)).toBe('light');
+  localStorage.setItem('test-saved-favorite', 'untouched');
+  store.setPreference('system', { requirePersistence: true });
+  expect(localStorage.getItem(PUBLIC_THEME_STORAGE_KEY)).toBeNull();
+  expect(store.preferenceSnapshot()).toBe('system');
+  expect(store.snapshot()).toBe('dark');
+  os.change(false);
+  expect(store.snapshot()).toBe('light');
+  expect(localStorage.getItem('test-saved-favorite')).toBe('untouched');
+});
+
+it('notifies preference readers when a choice changes without changing the resolved color', () => {
+  system(false);
+  const store = create(),
+    changed = vi.fn();
+  store.subscribe(changed);
+  store.setPreference('light', { requirePersistence: true });
+  expect(store.snapshot()).toBe('light');
+  expect(store.preferenceSnapshot()).toBe('light');
+  expect(changed).toHaveBeenCalledTimes(1);
+  store.setPreference('system', { requirePersistence: true });
+  expect(store.snapshot()).toBe('light');
+  expect(store.preferenceSnapshot()).toBe('system');
+  expect(changed).toHaveBeenCalledTimes(2);
+  window.dispatchEvent(
+    new StorageEvent('storage', { key: PUBLIC_THEME_STORAGE_KEY, newValue: 'light' }),
+  );
+  expect(store.preferenceSnapshot()).toBe('light');
+  expect(changed).toHaveBeenCalledTimes(3);
+});
+
+it('strict import does not claim or apply a preference when persistent writes fail', () => {
+  system(false);
+  const store = create();
+  store.initialize();
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('TEST quota');
+  });
+  expect(() => store.setPreference('dark', { requirePersistence: true })).toThrow(
+    'PUBLIC_THEME_SAVE_UNCONFIRMED',
+  );
+  expect(store.preferenceSnapshot()).toBe('system');
+  expect(store.snapshot()).toBe('light');
+  expect(document.documentElement.dataset.theme).toBe('light');
+  // The existing header toggle retains its deliberate in-memory fallback.
+  expect(() => store.set('dark')).not.toThrow();
+  expect(store.snapshot()).toBe('dark');
+});
+
+it('strict system import also preserves the old choice when removal fails', () => {
+  system(true);
+  const store = create();
+  store.setPreference('light', { requirePersistence: true });
+  vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+    throw new Error('TEST unavailable');
+  });
+  expect(() => store.setPreference('system', { requirePersistence: true })).toThrow(
+    'PUBLIC_THEME_SAVE_UNCONFIRMED',
+  );
+  expect(store.preferenceSnapshot()).toBe('light');
+  expect(store.snapshot()).toBe('light');
+  expect(localStorage.getItem(PUBLIC_THEME_STORAGE_KEY)).toBe('light');
+});
+
 it('changes only appearance under StrictMode, preserving a resident draft and saved local data', () => {
   system(false);
   localStorage.setItem('test-saved-favorite', 'retained');

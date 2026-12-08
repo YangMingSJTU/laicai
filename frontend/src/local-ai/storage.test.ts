@@ -6,6 +6,8 @@ import {
   FAVORITE_LIMIT,
   type PersistenceDriver,
   LocalStorageError,
+  favoritesRevision,
+  subscribeFavorites,
 } from './storage';
 import { evidence, model } from './fixtures.test-support';
 
@@ -25,6 +27,187 @@ class MemoryDriver implements PersistenceDriver {
     for (const store of stores) this.data[store] = [];
   }
 }
+
+const firstFavorite = {
+  instrument_id: 'STOCK:SH.600519',
+  name: 'Original name',
+  added_at: '2026-12-08T01:00:00Z',
+};
+const secondFavorite = {
+  instrument_id: 'STOCK:SZ.000001',
+  name: 'Imported name',
+  added_at: '2026-12-08T02:00:00Z',
+};
+
+it('imports one bounded batch while preserving existing merge identities and analysis bytes', async () => {
+  const driver = new MemoryDriver();
+  driver.data.favorites = [firstFavorite];
+  driver.data.analyses = [await makeAnalysis(evidence, model, 'TEST retained analysis')];
+  const originalAnalyses = canonical(driver.data.analyses);
+  const write = vi.spyOn(driver, 'write');
+  const read = vi.spyOn(driver, 'read');
+  const changed = vi.fn();
+  const storage = createLocalAiStorage(driver, changed);
+  const result = await storage.importFavorites(
+    [
+      {
+        ...firstFavorite,
+        name: 'Must not replace existing name',
+        added_at: '2026-12-08T03:00:00Z',
+      },
+      secondFavorite,
+    ],
+    'merge',
+    favoritesRevision([firstFavorite]),
+  );
+  expect(result).toEqual([secondFavorite, firstFavorite]);
+  expect(write).toHaveBeenCalledTimes(1);
+  expect(write).toHaveBeenCalledWith('favorites', expect.any(Function));
+  expect(read).not.toHaveBeenCalled();
+  expect(canonical(driver.data.analyses)).toBe(originalAnalyses);
+  expect(changed).toHaveBeenCalledTimes(1);
+});
+
+it('replaces only the previewed favorite list and freezes caller input before queuing', async () => {
+  const driver = new MemoryDriver();
+  driver.data.favorites = [firstFavorite];
+  const storage = createLocalAiStorage(driver);
+  const incoming = [{ ...secondFavorite }];
+  const pending = storage.importFavorites(incoming, 'replace', favoritesRevision([firstFavorite]));
+  incoming[0].name = 'Changed after submit';
+  incoming.push(firstFavorite);
+  const result = await pending;
+  expect(result).toEqual([secondFavorite]);
+  result[0].name = 'Changed returned copy';
+  expect(await storage.listFavorites()).toEqual([secondFavorite]);
+  await storage.importFavorites([], 'replace', favoritesRevision([secondFavorite]));
+  expect(await storage.listFavorites()).toEqual([]);
+});
+
+it.each(['merge', 'replace'] as const)(
+  'rejects changed preview state during %s without losing a concurrent favorite',
+  async (mode) => {
+    const driver = new MemoryDriver();
+    driver.data.favorites = [firstFavorite];
+    const expected = favoritesRevision([firstFavorite]);
+    const changed = vi.fn();
+    const storage = createLocalAiStorage(driver, changed);
+    driver.data.favorites.push(secondFavorite);
+    await expect(storage.importFavorites([], mode, expected)).rejects.toMatchObject({
+      code: 'conflict',
+    });
+    expect(driver.data.favorites).toEqual([firstFavorite, secondFavorite]);
+    expect(changed).not.toHaveBeenCalled();
+  },
+);
+
+it('binds revision to names and original times but not row order', async () => {
+  expect(favoritesRevision([firstFavorite, secondFavorite])).toBe(
+    favoritesRevision([secondFavorite, firstFavorite]),
+  );
+  expect(favoritesRevision([{ ...firstFavorite, name: 'Changed' }])).not.toBe(
+    favoritesRevision([firstFavorite]),
+  );
+  expect(favoritesRevision([{ ...firstFavorite, added_at: '2026-12-08T02:00:00Z' }])).not.toBe(
+    favoritesRevision([firstFavorite]),
+  );
+});
+
+it('rejects merged capacity without eviction and keeps the original list on failed persistence', async () => {
+  const driver = new MemoryDriver();
+  const full = Array.from({ length: 100 }, (_, index) => ({
+    ...firstFavorite,
+    instrument_id: `STOCK:SH.${String(index).padStart(6, '0')}`,
+  }));
+  driver.data.favorites = full;
+  const changed = vi.fn();
+  const storage = createLocalAiStorage(driver, changed);
+  await expect(
+    storage.importFavorites([secondFavorite], 'merge', favoritesRevision(full)),
+  ).rejects.toMatchObject({ code: 'full' });
+  expect(driver.data.favorites).toEqual(full);
+  driver.fail = true;
+  await expect(
+    storage.importFavorites([secondFavorite], 'replace', favoritesRevision(full)),
+  ).rejects.toMatchObject({ code: 'unavailable' });
+  expect(driver.data.favorites).toEqual(full);
+  expect(changed).not.toHaveBeenCalled();
+  driver.fail = false;
+  await expect(
+    storage.importFavorites([secondFavorite], 'replace', favoritesRevision(full)),
+  ).resolves.toEqual([secondFavorite]);
+  expect(changed).toHaveBeenCalledTimes(1);
+});
+
+it('rejects duplicate or malformed imported favorites before writing any data', async () => {
+  const driver = new MemoryDriver();
+  const write = vi.spyOn(driver, 'write');
+  const storage = createLocalAiStorage(driver);
+  for (const rows of [
+    [firstFavorite, firstFavorite],
+    [{ ...firstFavorite, token: 'MUST_NOT_COPY' }],
+    [{ ...firstFavorite, added_at: '2026-02-30T01:00:00Z' }],
+  ])
+    await expect(
+      storage.importFavorites(rows, 'replace', favoritesRevision([])),
+    ).rejects.toMatchObject({ code: 'invalid' });
+  expect(write).not.toHaveBeenCalled();
+  expect(driver.data).toEqual({ favorites: [], analyses: [] });
+});
+
+it('notifies only committed favorite changes and isolates broken observers', async () => {
+  const driver = new MemoryDriver();
+  const changed = vi.fn(() => {
+    throw new Error('TEST observer failed');
+  });
+  const storage = createLocalAiStorage(driver, changed);
+  await storage.saveFavorite(firstFavorite);
+  await storage.removeFavorite(firstFavorite.instrument_id);
+  await storage.clearLocalAiData('favorites');
+  await storage.clearLocalAiData('all');
+  await storage.clearLocalAiData('analyses');
+  expect(changed).toHaveBeenCalledTimes(4);
+  driver.fail = true;
+  await expect(storage.clearLocalAiData('favorites')).rejects.toBeInstanceOf(LocalStorageError);
+  expect(changed).toHaveBeenCalledTimes(4);
+});
+
+it('accepts only fact-free cross-tab invalidations and closes passive listeners', () => {
+  const channels: {
+    onmessage?: (event: { data: unknown }) => void;
+    close: ReturnType<typeof vi.fn>;
+  }[] = [];
+  class Channel {
+    onmessage?: (event: { data: unknown }) => void;
+    close = vi.fn();
+    constructor() {
+      channels.push(this);
+    }
+  }
+  vi.stubGlobal('BroadcastChannel', Channel);
+  const first = vi.fn(),
+    second = vi.fn();
+  const stopFirst = subscribeFavorites(first),
+    stopSecond = subscribeFavorites(second);
+  try {
+    expect(channels).toHaveLength(1);
+    channels[0].onmessage?.({ data: { favorites: [firstFavorite] } });
+    expect(first).not.toHaveBeenCalled();
+    channels[0].onmessage?.({ data: 'favorites-changed/v1' });
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(1);
+    stopFirst();
+    window.dispatchEvent(new Event('focus'));
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(2);
+  } finally {
+    stopFirst();
+    stopSecond();
+  }
+  expect(channels[0].close).toHaveBeenCalledTimes(1);
+  window.dispatchEvent(new Event('focus'));
+  expect(second).toHaveBeenCalledTimes(2);
+});
 beforeEach(() => vi.stubGlobal('crypto', webcrypto));
 afterEach(() => vi.unstubAllGlobals());
 

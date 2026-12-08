@@ -14,17 +14,22 @@ export const ANALYSIS_LIMIT = 20;
 const TOTAL_ANALYSIS_BYTES = 1024 * 1024;
 type Store = 'favorites' | 'analyses';
 export type ClearScope = 'analyses' | 'favorites' | 'all';
+export type FavoriteImportMode = 'merge' | 'replace';
 export class LocalStorageError extends Error {
-  constructor(public readonly code: 'unavailable' | 'invalid' | 'full' = 'unavailable') {
+  constructor(
+    public readonly code: 'unavailable' | 'invalid' | 'full' | 'conflict' = 'unavailable',
+  ) {
     super(`LOCAL_AI_STORAGE_${code.toUpperCase()}`);
   }
 }
 export function localStorageErrorMessage(error: unknown): string {
   return error instanceof LocalStorageError && error.code === 'full'
     ? '本机收藏已达 100 条，请先移除不需要的收藏。'
-    : error instanceof LocalStorageError && error.code === 'invalid'
-      ? '本地缓存格式无法验证，请只清理对应的本地数据后重试。'
-      : '浏览器本地存储不可用或保存未确认。请检查存储权限、剩余空间或是否处于隐私浏览。';
+    : error instanceof LocalStorageError && error.code === 'conflict'
+      ? '观察列表已在其他操作中变化，请重新预览导入文件。'
+      : error instanceof LocalStorageError && error.code === 'invalid'
+        ? '本地缓存格式无法验证，请只清理对应的本地数据后重试。'
+        : '浏览器本地存储不可用或保存未确认。请检查存储权限、剩余空间或是否处于隐私浏览。';
 }
 export interface PersistenceDriver {
   read(store: Store): Promise<unknown[]>;
@@ -182,6 +187,7 @@ function favorite(value: unknown): value is LocalFavorite {
 }
 function favoriteRows(rows: unknown[]): LocalFavorite[] {
   if (
+    !Array.isArray(rows) ||
     rows.length > FAVORITE_LIMIT ||
     !rows.every(favorite) ||
     new Set(rows.map((row) => row.instrument_id)).size !== rows.length
@@ -189,8 +195,94 @@ function favoriteRows(rows: unknown[]): LocalFavorite[] {
     throw new LocalStorageError('invalid');
   return rows;
 }
-export function createLocalAiStorage(driver: PersistenceDriver) {
+
+/** Includes every original field, independent of the display or IDB row order. */
+export function favoritesRevision(rows: readonly LocalFavorite[]): string {
+  return canonical(
+    favoriteRows([...rows]).sort((a, b) => a.instrument_id.localeCompare(b.instrument_id)),
+  );
+}
+
+const favoriteListeners = new Set<() => void>();
+let favoriteChannel: BroadcastChannel | undefined;
+const FAVORITES_CHANGED = 'favorites-changed/v1';
+const notifyFavoriteListeners = () => {
+  for (const listener of favoriteListeners) {
+    try {
+      listener();
+    } catch {
+      /* A read observer cannot change a committed write outcome. */
+    }
+  }
+};
+function openFavoriteChannel() {
+  if (!favoriteChannel && typeof BroadcastChannel !== 'undefined') {
+    try {
+      favoriteChannel = new BroadcastChannel('laicai-personal-config-v1');
+      favoriteChannel.onmessage = (event) => {
+        if (event.data === FAVORITES_CHANGED) notifyFavoriteListeners();
+      };
+    } catch {
+      /* Focus and visibility still re-read local state without this optional hint. */
+    }
+  }
+  return favoriteChannel;
+}
+function closeFavoriteChannel() {
+  const channel = favoriteChannel;
+  favoriteChannel = undefined;
+  try {
+    channel?.close();
+  } catch {
+    /* Optional notification cleanup cannot change a write or unsubscribe outcome. */
+  }
+}
+const favoritesVisible = () => {
+  if (document.visibilityState === 'visible') notifyFavoriteListeners();
+};
+function notifyFavoritesChanged() {
+  notifyFavoriteListeners();
+  const channel = openFavoriteChannel();
+  try {
+    channel?.postMessage(FAVORITES_CHANGED);
+  } catch {
+    /* No facts or permissions travel here. */
+  }
+  if (!favoriteListeners.size) closeFavoriteChannel();
+}
+
+/** Invalidations only: listeners must read fresh IDB rows; no cached facts cross tabs. */
+export function subscribeFavorites(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const notify = () => listener();
+  if (!favoriteListeners.size) {
+    window.addEventListener('focus', notifyFavoriteListeners);
+    document.addEventListener('visibilitychange', favoritesVisible);
+  }
+  favoriteListeners.add(notify);
+  openFavoriteChannel();
+  return () => {
+    favoriteListeners.delete(notify);
+    if (!favoriteListeners.size) {
+      window.removeEventListener('focus', notifyFavoriteListeners);
+      document.removeEventListener('visibilitychange', favoritesVisible);
+      closeFavoriteChannel();
+    }
+  };
+}
+
+export function createLocalAiStorage(
+  driver: PersistenceDriver,
+  onFavoritesChanged: () => void = () => {},
+) {
   let pending: Promise<unknown> = Promise.resolve();
+  const changed = () => {
+    try {
+      onFavoritesChanged();
+    } catch {
+      /* Persistence already completed successfully. */
+    }
+  };
   const queue = <T>(work: () => Promise<T>): Promise<T> => {
     const result = pending.then(work, work);
     pending = result.catch(() => undefined);
@@ -230,6 +322,7 @@ export function createLocalAiStorage(driver: PersistenceDriver) {
           return [...current.filter((item) => item.instrument_id !== value.instrument_id), saved];
         });
         if (!saved) throw new LocalStorageError();
+        changed();
         return saved;
       }),
     removeFavorite: (id: string) =>
@@ -238,7 +331,47 @@ export function createLocalAiStorage(driver: PersistenceDriver) {
         await driver.write('favorites', (rows) =>
           favoriteRows(rows).filter((item) => item.instrument_id !== id),
         );
+        changed();
       }),
+    importFavorites: (
+      rows: LocalFavorite[],
+      mode: FavoriteImportMode,
+      expectedRevision: string,
+    ) => {
+      let incoming: LocalFavorite[];
+      try {
+        if (
+          !['merge', 'replace'].includes(mode) ||
+          typeof expectedRevision !== 'string' ||
+          expectedRevision.length > 128 * 1024
+        )
+          throw new LocalStorageError('invalid');
+        incoming = favoriteRows(rows).map((row) => ({ ...row }));
+      } catch (error) {
+        return Promise.reject(error);
+      }
+      return queue(async () => {
+        let imported: LocalFavorite[] | undefined;
+        await driver.write('favorites', (persisted) => {
+          const current = favoriteRows(persisted);
+          if (favoritesRevision(current) !== expectedRevision)
+            throw new LocalStorageError('conflict');
+          const existing = new Set(current.map((row) => row.instrument_id));
+          const next =
+            mode === 'replace'
+              ? incoming
+              : [...current, ...incoming.filter((row) => !existing.has(row.instrument_id))];
+          if (next.length > FAVORITE_LIMIT) throw new LocalStorageError('full');
+          imported = next
+            .map((row) => ({ ...row }))
+            .sort((a, b) => b.added_at.localeCompare(a.added_at));
+          return imported;
+        });
+        if (!imported) throw new LocalStorageError();
+        changed();
+        return imported.map((row) => ({ ...row }));
+      });
+    },
     listAnalyses: async () => {
       await pending;
       return (await analyses(await driver.read('analyses'))).sort((a, b) =>
@@ -271,14 +404,18 @@ export function createLocalAiStorage(driver: PersistenceDriver) {
         });
       }),
     clearLocalAiData: (scope: ClearScope = 'analyses') =>
-      queue(() => driver.clear(scope === 'all' ? ['favorites', 'analyses'] : [scope])),
+      queue(async () => {
+        await driver.clear(scope === 'all' ? ['favorites', 'analyses'] : [scope]);
+        if (scope !== 'analyses') changed();
+      }),
   };
 }
-const storage = createLocalAiStorage(indexedDbDriver);
+const storage = createLocalAiStorage(indexedDbDriver, notifyFavoritesChanged);
 export const {
   listFavorites,
   saveFavorite,
   removeFavorite,
+  importFavorites,
   listAnalyses,
   saveAnalysis,
   clearLocalAiData,

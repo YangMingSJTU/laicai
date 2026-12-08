@@ -1,4 +1,5 @@
 export type PublicTheme = 'light' | 'dark';
+export type PublicThemePreference = PublicTheme | 'system';
 export const PUBLIC_THEME_STORAGE_KEY = 'laicai.appearance.theme.v1';
 
 const admittedTheme = (value: string | null): PublicTheme | null =>
@@ -23,12 +24,18 @@ export function createPublicThemeStore(browser: Window, page: Document) {
   let initialized = false;
   const listeners = new Set<() => void>();
 
-  const apply = () => {
+  const apply = (preferenceChanged = false) => {
     const next = resolve();
     page.documentElement.dataset.theme = next;
-    if (current !== next) {
+    if (current !== next || preferenceChanged) {
       current = next;
-      listeners.forEach((listener) => listener());
+      listeners.forEach((listener) => {
+        try {
+          listener();
+        } catch {
+          /* Observers cannot turn a saved preference into a failed write. */
+        }
+      });
     }
   };
   const systemChanged = () => {
@@ -43,8 +50,10 @@ export function createPublicThemeStore(browser: Window, page: Document) {
         return;
       }
     }
-    selected = admittedTheme(event.newValue);
-    apply();
+    const next = admittedTheme(event.newValue);
+    const changed = selected !== next;
+    selected = next;
+    apply(changed);
   };
   const initialize = () => {
     if (!initialized) {
@@ -55,10 +64,29 @@ export function createPublicThemeStore(browser: Window, page: Document) {
     }
     apply();
   };
+  const setPreference = (
+    theme: PublicThemePreference,
+    options: { requirePersistence?: boolean } = {},
+  ) => {
+    if (!['system', 'light', 'dark'].includes(theme)) throw new Error('PUBLIC_THEME_INVALID');
+    initialize();
+    try {
+      if (theme === 'system') browser.localStorage.removeItem(PUBLIC_THEME_STORAGE_KEY);
+      else browser.localStorage.setItem(PUBLIC_THEME_STORAGE_KEY, theme);
+    } catch {
+      if (options.requirePersistence) throw new Error('PUBLIC_THEME_SAVE_UNCONFIRMED');
+    }
+    const next = theme === 'system' ? null : theme;
+    const changed = selected !== next;
+    selected = next;
+    apply(changed);
+  };
 
   return {
     initialize,
     snapshot: () => current,
+    preferenceSnapshot: (): PublicThemePreference => selected ?? 'system',
+    setPreference,
     subscribe(listener: () => void) {
       initialize();
       listeners.add(listener);
@@ -66,14 +94,8 @@ export function createPublicThemeStore(browser: Window, page: Document) {
     },
     set(theme: PublicTheme) {
       if (theme !== 'light' && theme !== 'dark') throw new Error('PUBLIC_THEME_INVALID');
-      initialize();
-      selected = theme;
-      try {
-        browser.localStorage.setItem(PUBLIC_THEME_STORAGE_KEY, theme);
-      } catch {
-        // Applying a theme never depends on a successful persistent write.
-      }
-      apply();
+      // Existing toggle behavior remains usable when persistence is unavailable.
+      setPreference(theme);
     },
     dispose() {
       if (initialized) {

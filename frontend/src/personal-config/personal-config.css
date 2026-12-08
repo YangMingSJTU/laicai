@@ -1,0 +1,242 @@
+.personal-config-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--foreground);
+  background: var(--public-surface);
+  border: 1px solid var(--public-control-border);
+  border-radius: 9px;
+}
+.personal-config-open:hover {
+  background: var(--public-surface-hover);
+}
+.personal-config-dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--public-surface);
+  color: var(--foreground);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.personal-config-dialog::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+.personal-config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.personal-config-header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.personal-config-header h2 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+.personal-config-dialog button,
+.personal-config-dialog select {
+  min-height: 44px;
+  border: 1px solid var(--public-control-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--foreground);
+  background: var(--public-surface);
+  font: inherit;
+}
+.personal-config-header button {
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+}
+.personal-config-body {
+  padding: 22px 24px;
+  display: grid;
+  gap: 24px;
+}
+.personal-config-body section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.personal-config-body p {
+  line-height: 1.75;
+}
+.personal-config-body h3 {
+  font-size: 16px;
+}
+.personal-config-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.personal-config-theme select {
+  min-width: 140px;
+}
+.personal-config-transfer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.personal-config-transfer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.personal-config-file {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--public-control-border);
+  border-radius: 8px;
+  background: var(--public-surface);
+  color: var(--foreground);
+  padding: 9px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.personal-config-file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.personal-config-file:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.personal-config-file:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.personal-config-muted,
+.personal-config-boundary {
+  color: var(--muted);
+  font-size: 12px;
+}
+.personal-config-preview {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--public-surface-muted);
+}
+.personal-config-preview h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.personal-config-filename {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.personal-config-preview details {
+  min-width: 0;
+}
+.personal-config-preview summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.personal-config-preview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 210px;
+  overflow-y: auto;
+}
+.personal-config-preview li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+}
+.personal-config-preview li span {
+  color: var(--muted);
+}
+.personal-config-preview fieldset {
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+  min-width: 0;
+}
+.personal-config-preview legend {
+  font-weight: 600;
+}
+.personal-config-preview fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  line-height: 1.65;
+}
+.personal-config-preview input {
+  accent-color: var(--primary);
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+}
+.personal-config-replace {
+  color: var(--public-warning-text);
+}
+.personal-config-dialog .personal-config-primary {
+  background: var(--public-button-primary);
+  color: var(--public-on-primary);
+  border-color: transparent;
+}
+.personal-config-notice {
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--public-success-surface);
+  color: var(--public-success-text);
+}
+.personal-config-error {
+  color: var(--public-danger);
+}
+@media (max-width: 420px) {
+  .personal-config-open {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .personal-config-open svg {
+    display: none;
+  }
+  .personal-config-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 12px;
+  }
+  .personal-config-header {
+    padding: 16px;
+  }
+  .personal-config-body {
+    padding: 18px 16px;
+  }
+  .personal-config-preview {
+    padding: 12px;
+  }
+  .personal-config-theme select {
+    min-width: 120px;
+  }
+}

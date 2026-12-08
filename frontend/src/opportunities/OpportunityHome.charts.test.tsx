@@ -20,7 +20,10 @@ vi.mock('./use-opportunities', async (original) => ({
     refresh: () => undefined,
   }),
 }));
-vi.mock('../local-ai/storage', () => ({ listFavorites: async () => [] }));
+vi.mock('../local-ai/storage', () => ({
+  listFavorites: async () => [],
+  subscribeFavorites: () => () => {},
+}));
 vi.mock('./OpportunityPriceChart', () => ({
   default: ({ chart }: { chart: { name: string } }) => (
     <div role="img" aria-label={`TEST走势图 ${chart.name}`} />

@@ -1,5 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { indexedDbDriver, LocalStorageError } from './storage';
+import {
+  createLocalAiStorage,
+  favoritesRevision,
+  indexedDbDriver,
+  LocalStorageError,
+} from './storage';
 
 function idb() {
   const rows = { result: [] as unknown[], onsuccess: undefined as (() => void) | undefined };
@@ -86,4 +91,76 @@ it('rejects blocked upgrades and closes a later open result without adopting it'
   fake.request.onsuccess?.();
   expect(fake.db.close).toHaveBeenCalledTimes(1);
   expect(fake.db.transaction).not.toHaveBeenCalled();
+});
+
+const importedFavorite = {
+  instrument_id: 'STOCK:SH.600519',
+  name: 'Imported stock',
+  added_at: '2026-12-08T01:00:00Z',
+};
+
+it('imports in one original favorites transaction and notifies only after commit', async () => {
+  const fake = idb();
+  const changed = vi.fn();
+  const storage = createLocalAiStorage(indexedDbDriver, changed);
+  let resolved = false;
+  const pending = storage
+    .importFavorites([importedFavorite], 'merge', favoritesRevision([]))
+    .then((rows) => {
+      resolved = true;
+      return rows;
+    });
+  await Promise.resolve();
+  fake.request.onsuccess?.();
+  await Promise.resolve();
+  fake.rows.onsuccess?.();
+  await Promise.resolve();
+  expect(fake.db.transaction).toHaveBeenCalledTimes(1);
+  expect(fake.db.transaction).toHaveBeenCalledWith(['favorites'], 'readwrite');
+  expect(fake.tx.objectStore).toHaveBeenCalledTimes(1);
+  expect(fake.tx.objectStore).toHaveBeenCalledWith('favorites');
+  expect(fake.store.clear).toHaveBeenCalledTimes(1);
+  expect(fake.store.put).toHaveBeenCalledExactlyOnceWith(importedFavorite);
+  expect(resolved).toBe(false);
+  expect(changed).not.toHaveBeenCalled();
+  fake.tx.oncomplete?.();
+  expect(await pending).toEqual([importedFavorite]);
+  expect(changed).toHaveBeenCalledTimes(1);
+  expect(fake.db.close).toHaveBeenCalledTimes(1);
+});
+
+it('does not notify or report an import successful when its transaction later aborts', async () => {
+  const fake = idb();
+  const changed = vi.fn();
+  const storage = createLocalAiStorage(indexedDbDriver, changed);
+  const pending = storage.importFavorites([importedFavorite], 'replace', favoritesRevision([]));
+  const expected = expect(pending).rejects.toMatchObject({ code: 'unavailable' });
+  await Promise.resolve();
+  fake.request.onsuccess?.();
+  await Promise.resolve();
+  fake.rows.onsuccess?.();
+  expect(fake.store.put).toHaveBeenCalledWith(importedFavorite);
+  fake.tx.onabort?.();
+  await expected;
+  expect(changed).not.toHaveBeenCalled();
+  expect(fake.db.close).toHaveBeenCalledTimes(1);
+});
+
+it('aborts stale preview imports before any clear or put in the original transaction', async () => {
+  const fake = idb();
+  fake.rows.result = [importedFavorite];
+  const changed = vi.fn();
+  const storage = createLocalAiStorage(indexedDbDriver, changed);
+  const pending = storage.importFavorites([], 'replace', favoritesRevision([]));
+  const expected = expect(pending).rejects.toMatchObject({ code: 'conflict' });
+  await Promise.resolve();
+  fake.request.onsuccess?.();
+  await Promise.resolve();
+  fake.rows.onsuccess?.();
+  await expected;
+  expect(fake.tx.abort).toHaveBeenCalledTimes(1);
+  expect(fake.store.clear).not.toHaveBeenCalled();
+  expect(fake.store.put).not.toHaveBeenCalled();
+  expect(changed).not.toHaveBeenCalled();
+  expect(fake.db.close).toHaveBeenCalledTimes(1);
 });

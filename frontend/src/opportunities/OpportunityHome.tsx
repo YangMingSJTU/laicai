@@ -10,6 +10,7 @@ import {
   ListFilter,
   Radio,
   RefreshCw,
+  Settings2,
   TrendingUp,
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
@@ -19,10 +20,12 @@ import {
   listFavorites,
   removeFavorite,
   saveFavorite,
+  subscribeFavorites,
   type LocalFavorite,
 } from '../local-ai/storage';
 import { PublicMonitor } from '../public-monitor/PublicMonitor';
 import { PublicThemeToggle } from '../public-monitor/PublicThemeToggle';
+import { PersonalConfigDialog } from '../personal-config/PersonalConfigDialog';
 import { StockTags } from '../stock-tags/StockTags';
 import { OpportunitySparkline } from './OpportunitySparkline';
 import { OpportunityDetails, type OpportunityDetailSelection } from './OpportunityDetails';
@@ -302,6 +305,8 @@ export function OpportunityHome({ config }: { config: PublicMonitorConfig }) {
   const [favorites, setFavorites] = useState<LocalFavorite[]>([]);
   const [storageError, setStorageError] = useState('');
   const [saving, setSaving] = useState<string | null>(null);
+  const [settingsTrigger, setSettingsTrigger] = useState<HTMLButtonElement | null>(null);
+  const favoriteRead = useRef(0);
   const snapshot = read.data;
   const candidates = snapshot?.candidates ?? [];
   const usable = !read.expired && snapshot?.status === 'ready';
@@ -326,19 +331,29 @@ export function OpportunityHome({ config }: { config: PublicMonitorConfig }) {
     charts.refresh();
     read.refresh();
   }
-  useEffect(() => {
-    let live = true;
-    listFavorites()
-      .then((rows) => {
-        if (live) setFavorites(rows);
-      })
-      .catch(() => {
-        if (live) setStorageError('浏览器本地存储不可用，收藏暂时无法保存。');
-      });
-    return () => {
-      live = false;
-    };
+  const refreshFavorites = useCallback(async () => {
+    const id = ++favoriteRead.current;
+    try {
+      const rows = await listFavorites();
+      if (id === favoriteRead.current) {
+        setFavorites(rows);
+        setStorageError((previous) =>
+          previous === '浏览器本地存储不可用，收藏暂时无法保存。' ? '' : previous,
+        );
+      }
+    } catch {
+      if (id === favoriteRead.current) setStorageError('浏览器本地存储不可用，收藏暂时无法保存。');
+    }
   }, []);
+  useEffect(() => {
+    const reads = favoriteRead;
+    void refreshFavorites();
+    const unsubscribe = subscribeFavorites(() => void refreshFavorites());
+    return () => {
+      reads.current++;
+      unsubscribe();
+    };
+  }, [refreshFavorites]);
   async function toggleFavorite(item: { instrument_id: string; name: string }) {
     if (saving) return;
     setSaving(item.instrument_id);
@@ -347,7 +362,7 @@ export function OpportunityHome({ config }: { config: PublicMonitorConfig }) {
       if (favorites.some((v) => v.instrument_id === item.instrument_id))
         await removeFavorite(item.instrument_id);
       else await saveFavorite({ instrument_id: item.instrument_id, name: item.name });
-      setFavorites(await listFavorites());
+      await refreshFavorites();
     } catch {
       setStorageError('收藏未能保存，请检查浏览器存储权限或收藏数量。');
     } finally {
@@ -407,6 +422,18 @@ export function OpportunityHome({ config }: { config: PublicMonitorConfig }) {
               免登录 · 个人数据留在本地
             </span>
             <PublicThemeToggle />
+            <button
+              type="button"
+              className="personal-config-open"
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                setDetail(null);
+                setSettingsTrigger(event.currentTarget);
+              }}
+            >
+              <Settings2 size={17} aria-hidden="true" />
+              个人配置
+            </button>
           </div>
         </div>
         <nav className="opp-nav" aria-label="主要导航">
@@ -613,6 +640,9 @@ export function OpportunityHome({ config }: { config: PublicMonitorConfig }) {
         {tab === 'history' && <RecommendationHistory config={config} />}
         {tab === 'ai' && <AiConnectionPanel />}
       </main>
+      {settingsTrigger && (
+        <PersonalConfigDialog trigger={settingsTrigger} onClose={() => setSettingsTrigger(null)} />
+      )}
       {detail && (
         <OpportunityDetails
           key={detail.item.id}

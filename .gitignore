@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+laicai-personal-config-*.json
 
 # Dependencies and build products
 node_modules/
