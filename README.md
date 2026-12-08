@@ -2,6 +2,8 @@
 
 来财：以有依据的股票筛选、入手条件跟踪和复盘为目标，研究与模拟收在高级工具，不连接实盘交易。
 
+2026-12-08 本机 Codex 真实接入核验：公网检测、配对和原生会话初始化已通过，修复了默认 OpenAI 配置及 hook 状态元数据兼容问题。真实短句模型测试仍被全局 AGENTS.md 指令检查阻止，尚未发送模型请求；接入方式待用户选择，不将“已连接本机”当成模型回复成功。见[当前核验记录](docs/acceptance-codex-real-connection-20261208.md)。
+
 个人配置统一从页头“个人配置”打开，支持跟随系统／浅色／深色及 JSON 导出、预览导入。文件只包含主题、观察列表和AI工具偏好（JSON v2，仍可导入v1），默认合并、明确确认后可替换；AI 配对授权、模型密钥、缓存和本机规则不迁移。可读示例、格式和迁移步骤位于 [config/personal](config/personal/README.md)，本轮v2测试和发布见[三工具接入验收](docs/acceptance-multi-runtime-ai-20261208.md)（[原v1记录](docs/acceptance-personal-config-20261208.md)保留）。
 
 本批新增候选股票近60日走势和统一详情，支持20／60日、MA20与成交额；日线独立于五分钟报价，不混画历史买点。公开页的“AI 连接”提供Codex／Antigravity／Qoder三种本机工具选择、检测与配对；Codex固定消息测试及另两种原生ACP连接验证分别标明，可沿用 cc-switch 为 Codex 生效的配置；具体股票 AI 分析后续讨论，当前入口不再使用 Ollama。个人收藏继续留在浏览器。本机连接器启动和版本要求见 [连接器说明](ai-connector/README.md)，设计与验证范围见 [实现说明](docs/stock-charts-ai-connection-20261208.md)及[原图表验收](docs/acceptance-stock-charts-ai-connection-20261208.md)，最新三工具范围见[接入验收](docs/acceptance-multi-runtime-ai-20261208.md)。

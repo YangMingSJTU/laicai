@@ -2,6 +2,9 @@
 
 ## 选股推荐与本地 AI（2026-12-08）
 
+- [x] Codex真实配置兼容修复：默认OpenAI保留ID、hook状态元数据；48项连接器测试和原生启动回归通过，公网检测/配对已实际验证。
+- [ ] Codex真实模型回复：当前全局AGENTS.md不能独立禁用，额外指令检查在发送前拒绝；等待用户选择接入方式，见[真实连接核验](docs/acceptance-codex-real-connection-20261208.md)。
+
 - [x] 三工具原生接入：Codex／Antigravity／Qoder选择、身份绑定、旧票据恢复、未决撤销和偏好迁移；验证范围见[连接器说明](ai-connector/README.md)。
 
 - [x] 个人配置入口及可读 JSON v2（兼容v1）：主题＋观察列表＋AI工具偏好，导入预览、默认合并、确认替换、并发修改拒绝；AI 授权和缓存不迁移，详见[配置目录](config/personal/README.md)。

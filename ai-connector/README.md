@@ -23,6 +23,8 @@ npm --prefix ai-connector ci
 
 本地开发需显式添加来源，例如 `npm --prefix ai-connector start -- --allow-origin http://localhost:5173`。没有任意网址、端口或命令的网页设置。原生 CLI 不在标准位置时可在启动命令中指定 `--codex-path`／`--antigravity-path`／`--qoder-path <绝对路径>`；不会运行 `.cmd`/PowerShell 包装脚本。
 
+2026-12-08 真实公网页面核验已通过检测、配对和原生会话初始化，并修复默认OpenAI保留ID覆盖及hook状态元数据误判。当前本机的全局`AGENTS.md`仍导致零额外指令检查在模型请求前拒绝测试；尚未验证真实模型回复。原生0.144.4不能在复用原CODEX_HOME认证的同时单独跳过全局说明，接入方式等待用户选择。详见[真实连接核验](../docs/acceptance-codex-real-connection-20261208.md)。
+
 ## 连接边界
 
 - 固定监听 `127.0.0.1:11436`，校验准确 Host、Origin。默认网页来源为 `https://yangmingsjtu.github.io`。浏览器 Origin 不包含路径，因此同一 GitHub Pages 账号下的站点共享来源边界；仍需本机一次性配对码和独立 Bearer 能力令牌。
@@ -39,6 +41,8 @@ npm --prefix ai-connector ci
 ```powershell
 npm --prefix ai-connector test
 npm --prefix ai-connector run check
+$env:LAICAI_CODEX_STARTUP_TEST = '1'
+node --test ai-connector/test/startup.test.mjs
 $env:LAICAI_CODEX_WIRE_TEST = '1'
 node --test ai-connector/test/wire.test.mjs
 $env:LAICAI_CONNECTOR_BROWSER_TEST = '1'

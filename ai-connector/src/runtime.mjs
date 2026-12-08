@@ -8,8 +8,11 @@ import { parse } from 'smol-toml';
 
 export const VERSION = '0.2.0';
 export const CODEX_VERSION = '0.144.4';
+export const CODEX_OPENAI_TEST_PROVIDER = 'laicai_openai_test';
 export const TEST_PROMPT = '只回复连接成功';
 export const MAX_OUTPUT_BYTES = 128 * 1024;
+export const HOOK_EVENTS = Object.freeze(['PreToolUse', 'PermissionRequest', 'PostToolUse', 'PreCompact', 'PostCompact',
+  'SessionStart', 'UserPromptSubmit', 'SubagentStart', 'SubagentStop', 'Stop']);
 export const DISABLED_FEATURES = Object.freeze([
   'shell_tool', 'shell_snapshot', 'unified_exec', 'apps', 'browser_use',
   'browser_use_external', 'browser_use_full_cdp_access', 'computer_use',
@@ -57,6 +60,11 @@ export function selectedConnection(raw) {
   const model = input.model ?? null;
   requireValue(typeof provider === 'string' && PROVIDER.test(provider));
   requireValue(model === null || (typeof model === 'string' && MODEL.test(model)));
+  requireValue(input.model_providers === undefined || object(input.model_providers));
+  // Native 0.144.4 reserves built-in IDs. Never rewrite one or merge inherited
+  // authentication/routing fields into the connector's private bounded alias.
+  requireValue(['openai', 'ollama', 'lmstudio', CODEX_OPENAI_TEST_PROVIDER]
+    .every((key) => !Object.hasOwn(input.model_providers ?? {}, key)));
   const config = { model_provider: provider };
   if (model !== null) config.model = model;
   if (input.cli_auth_credentials_store !== undefined) {
@@ -92,7 +100,12 @@ export function selectedConnection(raw) {
     next.supports_websockets = false;
     config.model_providers = { [provider]: next };
   } else {
-    config.model_providers = { openai: { name: 'OpenAI', wire_api: 'responses', requires_openai_auth: true,
+    // Same native OpenAI auth and auth-dependent endpoint selection; only the
+    // local registry ID and bounded transport settings differ from the built-in.
+    config.model_provider = CODEX_OPENAI_TEST_PROVIDER;
+    config.model_providers = { [CODEX_OPENAI_TEST_PROVIDER]: { name: 'OpenAI', wire_api: 'responses', requires_openai_auth: true,
+      http_headers: { version: CODEX_VERSION },
+      env_http_headers: { 'OpenAI-Organization': 'OPENAI_ORGANIZATION', 'OpenAI-Project': 'OPENAI_PROJECT' },
       request_max_retries: 0, stream_max_retries: 0, stream_idle_timeout_ms: 60_000, supports_websockets: false } };
   }
   if (input.model_reasoning_effort !== undefined) {
@@ -124,8 +137,7 @@ export function isolatedSettings(connection, extra = {}) {
     approval_policy: 'never', sandbox_mode: 'read-only',
     features: Object.fromEntries(DISABLED_FEATURES.map((name) => [name, false])),
     mcp_servers: connection.disabledMcp ?? {}, plugins: connection.disabledPlugins ?? {},
-    hooks: Object.fromEntries(['PreToolUse', 'PermissionRequest', 'PostToolUse', 'PreCompact', 'PostCompact', 'SessionStart',
-      'UserPromptSubmit', 'SubagentStart', 'SubagentStop', 'Stop'].map((key) => [key, []])), web_search: 'disabled',
+    hooks: Object.fromEntries(HOOK_EVENTS.map((key) => [key, []])), web_search: 'disabled',
     instructions: '', developer_instructions: '',
     otel: { exporter: 'none', trace_exporter: 'none', metrics_exporter: 'none', log_user_prompt: false },
     skills: { include_instructions: false, bundled: { enabled: false } },
@@ -148,7 +160,7 @@ export function invocationArgs(connection, directory, extra = {}) {
 export function minimalEnvironment(env, environmentKey) {
   const keep = new Set(['PATH', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'USERPROFILE', 'HOME',
     'APPDATA', 'LOCALAPPDATA', 'CODEX_HOME', 'HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY', 'NO_PROXY',
-    'SSL_CERT_FILE', 'SSL_CERT_DIR', 'OPENAI_API_KEY', 'CODEX_API_KEY']);
+    'SSL_CERT_FILE', 'SSL_CERT_DIR', 'OPENAI_API_KEY', 'CODEX_API_KEY', 'OPENAI_ORGANIZATION', 'OPENAI_PROJECT']);
   if (environmentKey) keep.add(environmentKey.toUpperCase());
   const result = {};
   for (const [key, value] of Object.entries(env)) if (keep.has(key.toUpperCase()) && typeof value === 'string') result[key] = value;

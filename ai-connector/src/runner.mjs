@@ -2,18 +2,44 @@ import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
+import { isDeepStrictEqual } from 'node:util';
 import { ownedDirectory } from './owned-directory.mjs';
-import { VERSION, TEST_PROMPT, MAX_OUTPUT_BYTES, DISABLED_FEATURES, invocationArgs, RuntimeError } from './runtime.mjs';
+import { VERSION, TEST_PROMPT, MAX_OUTPUT_BYTES, DISABLED_FEATURES, HOOK_EVENTS, CODEX_OPENAI_TEST_PROVIDER, invocationArgs, RuntimeError } from './runtime.mjs';
+
+function hooksAreIsolated(hooks) {
+  const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!object(hooks)) return false;
+  return Object.entries(hooks).every(([name, value]) => {
+    if (HOOK_EVENTS.includes(name)) return Array.isArray(value) && value.length === 0;
+    // Native 0.144.4 keeps passive enable/trust metadata beside event arrays.
+    // It is not a handler; the separate features.hooks=false check remains required.
+    if (name !== 'state' || !object(value)) return false;
+    return Object.values(value).every((entry) => object(entry)
+      && Object.entries(entry).every(([key, field]) => key === 'enabled' ? typeof field === 'boolean'
+        : key === 'trusted_hash' && typeof field === 'string'));
+  });
+}
 
 export function configurationIsIsolated(config) {
   const all = (value, predicate) => value && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(predicate);
   return config?.approval_policy === 'never' && config.sandbox_mode === 'read-only' && config.web_search === 'disabled'
     && DISABLED_FEATURES.every((key) => config.features?.[key] === false)
     && all(config.mcp_servers, (entry) => entry.enabled === false) && all(config.plugins, (entry) => entry.enabled === false)
-    && all(config.hooks, (entries) => Array.isArray(entries) && entries.length === 0)
+    && hooksAreIsolated(config.hooks)
     && config.project_doc_max_bytes === 0 && config.developer_instructions === '' && config.instructions === ''
     && config.orchestrator?.skills?.enabled === false && config.orchestrator?.mcp?.enabled === false
     && config.skills?.include_instructions === false && config.skills?.bundled?.enabled === false;
+}
+
+/** The private OpenAI alias must retain the native authentication/endpoint defaults. */
+export function openaiConnectionIsSelected(config, connection) {
+  if (connection.provider !== 'openai') return true;
+  const expected = connection.config.model_providers?.[CODEX_OPENAI_TEST_PROVIDER];
+  const actual = config?.model_providers?.[CODEX_OPENAI_TEST_PROVIDER];
+  return config?.model_provider === CODEX_OPENAI_TEST_PROVIDER
+    && (connection.model === null || config.model === connection.model)
+    && actual && typeof actual === 'object' && !Array.isArray(actual)
+    && isDeepStrictEqual(Object.fromEntries(Object.entries(actual).filter(([, value]) => value !== null)), expected);
 }
 
 /** One private stdio app-server; no daemon, resume, shell shim or arbitrary prompt. */
@@ -54,7 +80,9 @@ export async function startCodexTest(plan, { timeout = 90_000, spawnProcess = sp
           send({ method: 'initialized' });
           send({ id: 2, method: 'config/read', params: { includeLayers: false } });
         } else if (event.id === 2 && event.result) {
-          if (!configurationIsIsolated(event.result.config)) { failed = true; child.stdin.end(); return; }
+          if (!configurationIsIsolated(event.result.config) || !openaiConnectionIsSelected(event.result.config, plan.connection)) {
+            failed = true; child.stdin.end(); return;
+          }
           send({ id: 3, method: 'thread/start', params: { cwd: directory, environments: [], runtimeWorkspaceRoots: [],
             dynamicTools: [], selectedCapabilityRoots: [], ephemeral: true, approvalPolicy: 'never', sandbox: 'read-only',
             baseInstructions: 'Reply only with 连接成功. Do not call any tools.', developerInstructions: '', config: {} } });

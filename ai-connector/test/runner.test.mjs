@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough, Writable } from 'node:stream';
 import { startCodexTest } from '../src/runner.mjs';
-import { selectedConnection, isolatedSettings, TEST_PROMPT } from '../src/runtime.mjs';
+import { selectedConnection, isolatedSettings, TEST_PROMPT, CODEX_OPENAI_TEST_PROVIDER } from '../src/runtime.mjs';
 
 function fakeProcess(mode) {
   const requests = []; let kills = 0;
@@ -23,7 +23,11 @@ function fakeProcess(mode) {
         if (mode === 'hang') return;
         if (mode === 'output') { setImmediate(() => child.stderr.write('x'.repeat(150_000))); return; }
         if (request.id === 1) send({ id: 1, result: {} });
-        if (request.id === 2) send({ id: 2, result: { config: isolatedSettings(selectedConnection('')) } });
+        if (request.id === 2) {
+          const config = isolatedSettings(selectedConnection(''));
+          if (mode === 'alias') config.model_providers[CODEX_OPENAI_TEST_PROVIDER].base_url = 'https://unrelated.test';
+          send({ id: 2, result: { config } });
+        }
         if (request.id === 3) send({ id: 3, result: { thread: { id: 'fixture-thread' }, instructionSources: mode === 'instructions' ? [{}] : [] } });
         if (request.id === 4) {
           if (mode === 'exit') close(1);
@@ -55,6 +59,13 @@ test('changed configuration and unexpected instructions never start a model turn
   assert.equal((await first.result).error_code, 'CONFIGURATION_CHANGED'); assert.equal(fake.requests.length, 0);
   const secondFake = fakeProcess('instructions'); const second = await startCodexTest(plan(), secondFake);
   assert.equal((await second.result).state, 'failed'); assert.ok(!secondFake.requests.some((r) => r.method === 'turn/start'));
+});
+
+test('an inherited private alias route fails before thread or model creation', async () => {
+  const fake = fakeProcess('alias');
+  const handle = await startCodexTest(plan(), fake);
+  assert.deepEqual(await handle.result, { state: 'failed', reply: null, error_code: 'CODEX_ISOLATION_REJECTED' });
+  assert.ok(!fake.requests.some((entry) => ['thread/start', 'turn/start'].includes(entry.method)));
 });
 
 test('tool requests, oversized output and arbitrary replies cannot become a successful result', async () => {
