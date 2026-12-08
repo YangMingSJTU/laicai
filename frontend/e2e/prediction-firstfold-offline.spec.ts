@@ -23,9 +23,10 @@ const BUILDS = [
   resolve(ROOT, '.local/prediction-use-review-css-green-dist-20261026'),
   resolve(ROOT, '.local/prediction-firstfold-green-dist-20261026'),
 ];
-if (!selected || !BUILDS.includes(resolve(selected)))
+if (selected !== undefined && (!selected || !BUILDS.includes(resolve(selected))))
   throw new Error('Exact owned initial-fold regression build required');
-const DIST = resolve(selected);
+const DIST = selected === undefined ? null : resolve(selected);
+test.skip(DIST === null, 'Requires an explicit owned initial-fold regression build');
 const MIME: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -204,6 +205,7 @@ for (const [name, width, height] of [
     page,
     context,
   }, info) => {
+    if (DIST === null) throw new Error('Exact owned initial-fold regression build required');
     test.info().annotations.push({
       type: 'boundary',
       description:

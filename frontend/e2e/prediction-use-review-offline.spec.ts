@@ -23,9 +23,10 @@ const allowedBuilds = [
   '.local/prediction-use-review-css-green-dist-20261026',
   '.local/prediction-firstfold-green-dist-20261026',
 ].map((name) => resolve(ROOT, name));
-if (!selected || !allowedBuilds.includes(resolve(selected)))
+if (selected !== undefined && (!selected || !allowedBuilds.includes(resolve(selected))))
   throw new Error('Exact owned reviewed green build required');
-const DIST = resolve(selected);
+const DIST = selected === undefined ? null : resolve(selected);
+test.skip(DIST === null, 'Requires an explicit owned reviewed presentation build');
 const MIME: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -204,6 +205,7 @@ for (const [name, width, height] of [
     page,
     context,
   }, info) => {
+    if (DIST === null) throw new Error('Exact owned reviewed green build required');
     test.info().annotations.push({
       type: 'boundary',
       description:

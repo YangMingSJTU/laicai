@@ -57,7 +57,11 @@ export default function OpportunityPriceChart({
               type: 'category',
               boundaryGap: false,
               data: rows.map((row) => row.trading_date),
-              axisLabel: { formatter: (value: string) => value.slice(5), hideOverlap: true },
+              axisLabel: {
+                formatter: (value: string) => value.slice(5),
+                hideOverlap: true,
+                color: color('--muted'),
+              },
               axisLine: { lineStyle: { color: color('--border') } },
               axisTick: { show: false },
             },
@@ -67,7 +71,7 @@ export default function OpportunityPriceChart({
                     type: 'category',
                     gridIndex: 1,
                     data: rows.map((row) => row.trading_date),
-                    axisLabel: { show: false },
+                    axisLabel: { show: false, color: color('--muted') },
                     axisTick: { show: false },
                     axisLine: { lineStyle: { color: color('--border') } },
                   },
@@ -78,9 +82,10 @@ export default function OpportunityPriceChart({
             {
               type: 'value',
               name: '价格（元）',
+              nameTextStyle: { color: color('--muted') },
               scale: true,
               splitNumber: 4,
-              axisLabel: { hideOverlap: true },
+              axisLabel: { hideOverlap: true, color: color('--muted') },
               splitLine: { lineStyle: { color: color('--border'), type: 'dashed' } },
             },
             ...(showAmount
@@ -88,9 +93,11 @@ export default function OpportunityPriceChart({
                   {
                     type: 'value',
                     name: '成交额（亿元）',
+                    nameTextStyle: { color: color('--muted') },
                     gridIndex: 1,
                     splitNumber: 2,
                     axisLabel: {
+                      color: color('--muted'),
                       formatter: (value: number) =>
                         (value / 100000000).toLocaleString('zh-CN', { maximumFractionDigits: 1 }),
                     },

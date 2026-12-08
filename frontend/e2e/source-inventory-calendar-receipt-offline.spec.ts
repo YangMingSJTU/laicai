@@ -8,16 +8,18 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const ORIGIN = 'https://laicai.invalid';
 const selected = process.env.LAICAI_SOURCE_CALENDAR_UI_DIST;
 if (
-  !selected ||
-  ![
-    'source-inventory-calendar-ui-red-dist-20261026',
-    'source-inventory-calendar-ui-green-dist-20261026',
-    'source-inventory-calendar-ui-root-red-dist-20261026',
-    'source-inventory-calendar-ui-root-green-dist-20261026',
-  ].some((name) => resolve(selected) === resolve(ROOT, '.local', name))
+  selected !== undefined &&
+  (!selected ||
+    ![
+      'source-inventory-calendar-ui-red-dist-20261026',
+      'source-inventory-calendar-ui-green-dist-20261026',
+      'source-inventory-calendar-ui-root-red-dist-20261026',
+      'source-inventory-calendar-ui-root-green-dist-20261026',
+    ].some((name) => resolve(selected) === resolve(ROOT, '.local', name)))
 )
   throw new Error('Exact owned offline build required');
-const DIST = resolve(selected);
+const DIST = selected === undefined ? null : resolve(selected);
+test.skip(DIST === null, 'Requires an explicit owned source-calendar presentation build');
 const MIME: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -46,6 +48,7 @@ else Reflect.deleteProperty(globalThis, 'document');
 fixtureDom.window.close();
 
 async function connect(page: Page) {
+  if (DIST === null) throw new Error('Exact owned offline build required');
   const service = createReadinessTestService();
   const value = withCalendarCollectionReceipt(sourceInventoryFixture(READINESS_INSTRUMENT));
   service.state.inventories.set(READINESS_INSTRUMENT.id, value);

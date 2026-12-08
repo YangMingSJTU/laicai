@@ -11,14 +11,16 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const ORIGIN = 'https://laicai.invalid';
 const dist = process.env.LAICAI_AMOUNT_CONTROL_DIST;
 if (
-  !dist ||
-  ![
-    'current47-amount-control-red-v1-dist-20261026',
-    'current47-amount-control-fix-v1-dist-20261026',
-  ].some((name) => resolve(dist) === resolve(ROOT, '.local', name))
+  dist !== undefined &&
+  (!dist ||
+    ![
+      'current47-amount-control-red-v1-dist-20261026',
+      'current47-amount-control-fix-v1-dist-20261026',
+    ].some((name) => resolve(dist) === resolve(ROOT, '.local', name)))
 )
   throw new Error('Exact owned isolated presentation build is required');
-const DIST = resolve(dist);
+const DIST = dist === undefined ? null : resolve(dist);
+test.skip(DIST === null, 'Requires an explicit owned isolated amount-control presentation build');
 const MIME: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -29,6 +31,7 @@ const MIME: Record<string, string> = {
 };
 
 async function fixture(page: Page) {
+  if (DIST === null) throw new Error('Exact owned isolated presentation build is required');
   const account = accountFixture();
   const corporate = corporateService([account]);
   const comparison = comparisonService([account]);

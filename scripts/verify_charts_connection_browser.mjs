@@ -203,6 +203,31 @@ export async function run(options) {
         else await page.screenshot({ path: resolve(options.output, file), fullPage: true });
         proof.screenshots.push(file);
       }
+      async function axisTextColors(theme, amount) {
+        const actual = await page.locator('.opp-price-chart').evaluate((node) => ({
+          expected: getComputedStyle(document.querySelector('.opp-detail-caption')).color,
+          background: getComputedStyle(document.querySelector('.opp-detail-dialog')).backgroundColor,
+          texts: [...node.querySelectorAll('svg text')].map((element) => ({ text: element.textContent, fill: getComputedStyle(element).fill })),
+        }));
+        assert.ok(actual.texts.some((entry) => /^\d{2}-\d{2}$/.test(entry.text)), 'Date axis has no rendered labels');
+        assert.ok(actual.texts.filter((entry) => /^[\d,.]+$/.test(entry.text)).length >= 3, 'Numeric axis has too few rendered labels');
+        assert.ok(actual.texts.some((entry) => entry.text === '价格（元）'));
+        if (amount) assert.ok(actual.texts.some((entry) => entry.text === '成交额（亿元）'));
+        for (const entry of actual.texts) assert.equal(entry.fill, actual.expected, `${theme} SVG axis text did not use the theme's muted color: ${entry.text}`);
+        const luminance = (value) => {
+          const numbers = value.match(/^rgb\((\d+), (\d+), (\d+)\)$/)?.slice(1).map(Number);
+          assert.ok(numbers);
+          const linear = numbers.map((channel) => channel / 255 <= 0.04045 ? channel / 255 / 12.92 : ((channel / 255 + 0.055) / 1.055) ** 2.4);
+          return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+        };
+        const foreground = luminance(actual.expected); const background = luminance(actual.background);
+        const contrast = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+        assert.ok(contrast >= 4.5, `${theme} axis text contrast below 4.5`);
+        row.axis_text_colors ??= [];
+        row.axis_text_colors.push({ theme, amount, ...actual, contrast });
+        const opposite = row.axis_text_colors.find((entry) => entry.theme !== theme);
+        if (opposite) assert.notEqual(actual.expected, opposite.expected, 'Light/dark SVG labels did not change color');
+      }
       async function switchTheme(expected) {
         const before = businessRequests;
         await page.getByRole('button', { name: expected === 'dark' ? '切换到深色模式' : '切换到浅色模式', exact: true }).click();
@@ -229,6 +254,7 @@ export async function run(options) {
         await expect(dialog.locator('.opp-price-chart svg')).toHaveCount(1);
         assert.ok(requests.some((request) => /OpportunityPriceChart.*\.js/.test(request.url)), 'Lazy chunk was not observed after opening');
         row.lazy_chunk_after_open = true;
+        await axisTextColors('dark', false);
         await screenshot('detail-dark', true);
         await dialog.getByRole('button', { name: '近20日', exact: true }).click();
         await expect(dialog.getByRole('button', { name: '近20日', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -238,6 +264,7 @@ export async function run(options) {
         await dialog.getByText('查看 20 日明细与来源', { exact: true }).click();
         await expect(dialog.getByRole('table').getByRole('row')).toHaveCount(21);
         await expect(dialog.getByRole('table')).not.toContainText('窗口不足');
+        await axisTextColors('dark', true);
         await screenshot('detail-amount-table-dark', true);
         await dialog.getByRole('button', { name: '关闭股票详情', exact: true }).click();
         await expect(button).toBeFocused();
@@ -247,6 +274,11 @@ export async function run(options) {
         await switchTheme('light');
         await button.click();
         await expect(dialog.locator('.opp-price-chart svg')).toHaveCount(1);
+        await axisTextColors('light', false);
+        await dialog.getByLabel('显示成交额', { exact: true }).check();
+        await expect(dialog.locator('.opp-price-chart')).toHaveAttribute('data-amount', 'true');
+        await axisTextColors('light', true);
+        await dialog.getByLabel('显示成交额', { exact: true }).uncheck();
         await screenshot('detail-light', true);
         const beforeSame = chartRequests;
         await page.clock.fastForward(60001);

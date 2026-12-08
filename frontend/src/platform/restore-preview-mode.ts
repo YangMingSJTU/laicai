@@ -1,6 +1,10 @@
 // A server-injected marker changes presentation only. The server and its
 // transaction guard remain authoritative even if a client modifies this DOM.
-const marker = document.querySelectorAll<HTMLMetaElement>('meta[name="laicai-restore-preview"]');
+// DTO readers also import this module in Node-based tooling, where no page exists.
+const marker =
+  typeof document === 'undefined'
+    ? []
+    : document.querySelectorAll<HTMLMetaElement>('meta[name="laicai-restore-preview"]');
 export const restorePreviewMode = marker.length > 0;
 export const restorePreviewId =
   marker.length === 1 && /^[0-9a-f]{32}$/.test(marker[0].content) ? marker[0].content : null;

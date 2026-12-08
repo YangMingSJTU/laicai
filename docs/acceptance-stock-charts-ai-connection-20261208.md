@@ -8,7 +8,7 @@
 
 ## 自动与封闭浏览器检查
 
-- 相关前端最终197项、15文件通过：机会／图表／AI连接／公开监控／股票标签／旧本地存储；不代表完整高级工具前端全量回归。最终全前端lint、格式检查、普通构建和公开构建均通过。
+- 相关前端最终201项、17文件通过：机会／图表／AI连接／公开监控／股票标签／旧本地存储／预览门控；不代表完整高级工具前端全量回归。全前端lint、格式检查、普通构建和公开构建均通过；最后Node兼容改动另经scope lint／格式及公开构建复核。
 - 新API及关联后端73项、公开桥72项、运行时／部署关联252项分别通过，范围存在重叠，不相加为全项目通过。新源保持筛选引擎与数据库 schema 0052 不变。
 - 初次全后端 lint 找到两处旧测试导入排序；仅修正测试导入，关联17项通过。1336 Python 文件格式检查通过。
 - AI连接器默认19项通过、2项显式跳过；开启两个独立联验后21项全部通过。实际 Codex 0.144.4 对本机假 Responses 服务验证能力隔离和固定回复，真实 HTTPS Pages 来源对本机假运行时验证配对／调用／撤销。未使用真实模型账户或发生收费调用。
@@ -26,7 +26,31 @@
 
 ## 发布结果
 
-待正式切换与公网页面核验后记录。
+源码实现提交 `2af6bb2bd2c5c9c3b4306b41b1e85899f29cec27` 已推送 `origin/main`。AI连接器源码13文件另外按Git清单复制到 `D:/GitHub/laicai/ai-connector`，锁文件安装仅1依赖、审计0漏洞，D目录只读检测成功；没有启动常驻连接器或调用真实模型。
+
+正式受控切换 case `3f6ecfb3b78046bd8094acf094082bf8`，原计划SHA `75fccdf9f6c512328496a948cd60cfb82eaf5571a0adecfe9da69162be941f9d`，32文件安装。原7主机进程与2桥进程正常停止，新revision为 `e4b3b0966d1d4feb94d2122a237177ad`，新桥为 `9e73072cb9554eb8af693658daed9e99`。同库0052、既有来源节奏和Funnel映射保留，不迁移数据库或直接向来源发送验收请求。原parent、launcher、runner均持有句柄确认退出0并关闭，结果 `local_cutover_verified_external_https_pending`。
+
+正常本机API和桥均收到实际HTTP200／28483字节图表正文：原分析 `b7b312eedf97ea1fe5e52ae7b89487070e0f6ea36718318eca677c0ebf36cc97`、五候选各61行，生产解析及原推荐绑定通过。切换期间一次外网health 502保留为独立观察，随后实际HTTPS health 200／alive／read_only恢复；不回填旧失败为成功。
+
+17:42:19.912681 新后台自行发出首个自然来源attempt，距原activation 304.022494秒，HTTP200、1成功／0失败；没有通过验收工具主动请求来源。实际运行时、监控、桥健康与桥监控四个只读GET均200，原API／9服务身份保持，source_frequency仍300秒。展示标的仍明确为closed，原历史报价不能称盘中新鲜数据。证明 `natural-five-minute-observation-v2/proof.json`，SHA256 `d7d30bc76828487c6f1407f3ab21978a679017d196b1990de3a63a7d5cd2fb9f`；首次观察因W解释器不属于生产repo而在HTTP前被拒绝的记录保留。
+
+Pages publication `ab04f63243564fcda3511dce3224f309` 已built，对应提交 `ae5f491bc1cab2ccfc9f0aba1c070e872d31e478`。Root 实取全部六文件，摘要与已测构建一致；原件在 publication 下 `verification-f7e723fa7a994151a3a7b027857be05c`。
+
+真实公开页1440／390两宽实际读取12个HTTP200完整正文，五候选各60点、截至2026-12-07，详情SVG／MA20／成交额和20／60日明细与实收原行一致，AI页0本机探测，浏览器正常关闭。证明 `artifacts/charts-real-pages-20261208-ab04f632/proof.json`，SHA256 `486f6b1ad66972356cf9554bfdc2664698166e864619342812d8258ab30af876`，10图同目录。实际浏览器使用本机正常代理链，不宣称其他网络直连或另一电脑拦截已解除。
+
+真实截图复核时发现深色图的轴刻度沿用ECharts默认色，低于页面其余文字可读性。该版数据／交互通过保留；刻度主题修正和后继发布独立追加，不将旧视觉问题隐去。
+
+刻度最小修正只给三类坐标文字和轴名显式使用现有主题色。旧构建 `de454026` 实际SVG回归稳定失败并留档；新构建 `07984b8b15fd483faecb0560a462eec8` 三宽、两主题、有无成交额均通过，暗色对比9.016:1、浅色5.852:1。专项42项及类型／lint／格式通过，证明 `artifacts/charts-axis-final-20261208-07984b8b/proof.json`，SHA256 `6e3424c7681bd8d01b59618fcd8b40155e04fcb2dc22974611917d618ca9d12f`；不改后台或数据。
+
+首个源码CI `48030936132` 的AI job通过，前端lint／格式／单元测试／构建通过，但Playwright收集阶段失败、没有运行浏览器：Node导入时顶层访问document，另有默认未启用的专用验收要求独立dist。该原失败保留，后续修复只隔离无DOM导入和专项启用门，不删除启用后的原断言。
+
+收集修复完成：真正Node环境导入不伪造document；DOM测试setup仅在有window时运行，原浏览器门控保持。四个专用offline套件未设置dist时明确跳过，非法dist仍按原allowlist拒绝。完整Playwright收集648项／125文件通过；其中16项默认专项跳过不是浏览器通过。独立5173的catalog／categories共14项真实浏览器回归通过，测试服务退出；Node／浏览器门控4项包含在上方201项中。
+
+最终源码重建 `abb55a94f27a48c6b72723ea7bc5de7d` 六资产与刻度已测构建 `07984b8b15fd483faecb0560a462eec8` 完全一致。最终Pages publication `cf1149474c9f490180e0b5d65b922c98`、提交 `57f81d55e63f62ce27a76cca6e3d4a763fe9cffd` 已built，全部六份实际线上文件逐一重取并核SHA，原件在 `verification-5c09a8441efc4e80ac36c0af40651aa5`。后台无需再切换。
+
+最终公网两宽复验实际退出0，12份HTTP200完整正文、0页面错误；实际SVG深浅色刻度分别达到9.016／5.852对比度，MA20及成交额切换正常，浏览器正常关闭。证明 `artifacts/charts-real-axis-final-v2-20261208-cf114947/proof.json`，SHA256 `18ff9ad6e41674c2f8b6dd45597bdc1d29973bc5fb96b5e92d3bdd05bb4bc7c2`。首个v2观察过早读SVG空壳的unknown保留；等待实际日期文本后在原时限内复验，未改产品代码或延长测试时间。
+
+公开页面截图：[桌面首页](assets/opportunity-charts-home-light-20261208.png)、[手机深色详情](assets/opportunity-charts-detail-dark-390-20261208.png)。图中为真实历史日线，页面明确显示推荐已到期，不作为当前入手机会。
 
 ## 保留边界
 
