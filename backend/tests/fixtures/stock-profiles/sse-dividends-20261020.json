@@ -1,0 +1,154 @@
+{
+  "fixture_kind": "bounded-real-public-source-projection/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_LRFP_FH_L&isPagination=true&COMPANY_CODE=600519&IS_STAR=0&CONDITION_ZBA=1&CONDITION_ZBB=&pageHelp.pageSize=5&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.endPage=1&pageHelp.cacheSize=1",
+  "received_at": "2026-10-20T06:40:41.289051+00:00",
+  "source_raw_sha256": "cbfa05199c39832579625e64f6e4638f07698e136e85dac8adf2e613201ed937",
+  "projection_notice": "Selected response keys only. source_raw_sha256 covers the original HTTP response bytes, not this projection. No historical completeness or current-value guarantee.",
+  "body": {
+    "actionErrors": [],
+    "actionMessages": [],
+    "fieldErrors": {},
+    "isPagination": "true",
+    "sqlId": "COMMON_SSE_CP_GPJCTPZ_GPLB_LRFP_FH_L",
+    "result": [
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "A_BEFR_TAX_DIV": "28.02423",
+        "A_AFTR_TAX_DIV": "28.02423",
+        "A_REG_DATE": "20260625",
+        "A_DIV_DATE": "20260626",
+        "NUM": "1",
+        "ISSUE_VOL": "125008.1601",
+        "A_STOCK_VOL": "125008.16"
+      },
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "A_BEFR_TAX_DIV": "23.957",
+        "A_AFTR_TAX_DIV": "23.957",
+        "A_REG_DATE": "20251218",
+        "A_DIV_DATE": "20251219",
+        "NUM": "2",
+        "ISSUE_VOL": "125227.0215",
+        "A_STOCK_VOL": "125227.02"
+      },
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "A_BEFR_TAX_DIV": "27.673",
+        "A_AFTR_TAX_DIV": "27.673",
+        "A_REG_DATE": "20250625",
+        "A_DIV_DATE": "20250626",
+        "NUM": "3",
+        "ISSUE_VOL": "125619.78",
+        "A_STOCK_VOL": "125288.77"
+      },
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "A_BEFR_TAX_DIV": "23.882",
+        "A_AFTR_TAX_DIV": "23.882",
+        "A_REG_DATE": "20241219",
+        "A_DIV_DATE": "20241220",
+        "NUM": "4",
+        "ISSUE_VOL": "125619.78",
+        "A_STOCK_VOL": "125619.78"
+      },
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "A_BEFR_TAX_DIV": "30.876",
+        "A_AFTR_TAX_DIV": "30.876",
+        "A_REG_DATE": "20240618",
+        "A_DIV_DATE": "20240619",
+        "NUM": "5",
+        "ISSUE_VOL": "125619.78",
+        "A_STOCK_VOL": "125619.78"
+      }
+    ],
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 1,
+      "data": [
+        {
+          "COMPANY_CODE": "600519",
+          "A_STOCK_CODE": "600519",
+          "COMPANY_ABBR": "贵州茅台",
+          "A_BEFR_TAX_DIV": "28.02423",
+          "A_AFTR_TAX_DIV": "28.02423",
+          "A_REG_DATE": "20260625",
+          "A_DIV_DATE": "20260626",
+          "NUM": "1",
+          "ISSUE_VOL": "125008.1601",
+          "A_STOCK_VOL": "125008.16"
+        },
+        {
+          "COMPANY_CODE": "600519",
+          "A_STOCK_CODE": "600519",
+          "COMPANY_ABBR": "贵州茅台",
+          "A_BEFR_TAX_DIV": "23.957",
+          "A_AFTR_TAX_DIV": "23.957",
+          "A_REG_DATE": "20251218",
+          "A_DIV_DATE": "20251219",
+          "NUM": "2",
+          "ISSUE_VOL": "125227.0215",
+          "A_STOCK_VOL": "125227.02"
+        },
+        {
+          "COMPANY_CODE": "600519",
+          "A_STOCK_CODE": "600519",
+          "COMPANY_ABBR": "贵州茅台",
+          "A_BEFR_TAX_DIV": "27.673",
+          "A_AFTR_TAX_DIV": "27.673",
+          "A_REG_DATE": "20250625",
+          "A_DIV_DATE": "20250626",
+          "NUM": "3",
+          "ISSUE_VOL": "125619.78",
+          "A_STOCK_VOL": "125288.77"
+        },
+        {
+          "COMPANY_CODE": "600519",
+          "A_STOCK_CODE": "600519",
+          "COMPANY_ABBR": "贵州茅台",
+          "A_BEFR_TAX_DIV": "23.882",
+          "A_AFTR_TAX_DIV": "23.882",
+          "A_REG_DATE": "20241219",
+          "A_DIV_DATE": "20241220",
+          "NUM": "4",
+          "ISSUE_VOL": "125619.78",
+          "A_STOCK_VOL": "125619.78"
+        },
+        {
+          "COMPANY_CODE": "600519",
+          "A_STOCK_CODE": "600519",
+          "COMPANY_ABBR": "贵州茅台",
+          "A_BEFR_TAX_DIV": "30.876",
+          "A_AFTR_TAX_DIV": "30.876",
+          "A_REG_DATE": "20240618",
+          "A_DIV_DATE": "20240619",
+          "NUM": "5",
+          "ISSUE_VOL": "125619.78",
+          "A_STOCK_VOL": "125619.78"
+        }
+      ],
+      "endDate": null,
+      "endPage": 1,
+      "objectResult": null,
+      "pageCount": 2,
+      "pageNo": 1,
+      "pageSize": 5,
+      "pageSizeWithOutLimit": 5,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 9
+    }
+  }
+}

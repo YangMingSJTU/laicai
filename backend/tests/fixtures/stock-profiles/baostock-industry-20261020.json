@@ -1,0 +1,28 @@
+{
+  "fixture_kind": "bounded-real-public-sdk-response/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://www.baostock.com/",
+  "sdk": "baostock==0.9.4",
+  "operation": "industry",
+  "received_at": "2026-10-20T06:41:25.049261+00:00",
+  "body_canonical_sha256": "3bef7e4e99085f58f065c5598c82dbea3af9d826986c101f74f359f0b7d9aeb4",
+  "hash_definition": "SHA-256 of body encoded as UTF-8 JSON with ensure_ascii=True, sort_keys=True, separators=(',', ':'). Receipt is excluded.",
+  "body": {
+    "fields": [
+      "updateDate",
+      "code",
+      "code_name",
+      "industry",
+      "industryClassification"
+    ],
+    "rows": [
+      [
+        "2026-10-19",
+        "sh.600519",
+        "贵州茅台",
+        "C15酒、饮料和精制茶制造业",
+        "证监会行业分类"
+      ]
+    ]
+  }
+}

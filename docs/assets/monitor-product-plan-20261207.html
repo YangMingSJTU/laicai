@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>来财 · 简洁盯盘方案示意（尚未实施）</title>
+    <style>
+      :root { --ink:#14233e; --muted:#61728c; --blue:#2860e8; --line:#dfe7f2; --paper:#fff; --bg:#f5f7fc; --soft:#edf3ff; --green:#11785d; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:var(--bg); font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+      button { min-height:44px; font:inherit; cursor:default; }
+      .proposal { position:sticky; top:0; z-index:2; padding:10px 20px; background:#193f91; color:#fff; text-align:center; font-size:14px; font-weight:650; letter-spacing:.03em; }
+      .proposal span { font-weight:400; opacity:.88; margin-left:14px; }
+      .header { background:var(--paper); border-bottom:1px solid var(--line); }
+      .header-inner { max-width:1180px; margin:auto; padding:16px 0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+      .brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:750; letter-spacing:-.04em; }
+      .brand svg { width:28px; height:28px; color:var(--blue); }
+      .nav { display:flex; align-items:center; gap:6px; padding:4px; border-radius:10px; background:#f1f4fa; }
+      .nav button { border:0; background:none; padding:8px 27px; border-radius:7px; color:var(--muted); font-weight:600; }
+      .nav .selected { background:#fff; color:var(--blue); box-shadow:0 1px 5px #14233e12; }
+      .readonly { color:var(--muted); font-size:13px; }
+      main { max-width:1180px; margin:auto; padding:26px 0 22px; }
+      h1,h2,h3,p { margin:0; }
+      h1 { font-size:25px; line-height:1.3; letter-spacing:-.025em; }
+      .page-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+      .page-heading p { color:var(--muted); margin-top:5px; font-size:14px; }
+      .button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 13px; border:1px solid var(--line); border-radius:8px; background:#fff; color:#344d73; white-space:nowrap; }
+      .button svg { width:15px; height:15px; }
+      .status { display:flex; flex-wrap:wrap; align-items:center; gap:10px 23px; padding:13px 17px; background:var(--soft); border:1px solid #dbe6ff; border-radius:10px; font-size:14px; }
+      .status-main { display:flex; align-items:center; gap:9px; font-weight:650; }
+      .dot { width:8px; height:8px; border-radius:50%; background:var(--green); flex-shrink:0; }
+      .status .clock { color:#496182; }
+      .status .clock b { color:#253c60; font-weight:600; }
+      .status .schedule { margin-left:auto; color:#496182; }
+      .summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px 12px; padding:14px 2px 16px; font-size:14px; }
+      .summary strong { color:var(--blue); }
+      .summary .summary-note { color:var(--muted); }
+      .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+      .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; min-width:0; }
+      .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      h2 { font-size:18px; line-height:1.5; }
+      .identity { color:var(--muted); font-size:13px; }
+      .small-pill { background:#f2f5fa; color:#5a6d89; padding:4px 9px; border-radius:6px; font-size:13px; white-space:nowrap; }
+      .price-row { display:flex; align-items:baseline; gap:12px; margin:13px 0 4px; }
+      .price { font-size:34px; font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+      .up { color:#c54a50; }
+      .down { color:#138468; }
+      .price-caption { color:var(--muted); font-size:13px; }
+      .source-time { margin-top:8px; color:#526782; font-size:13px; }
+      .signal { border-radius:8px; padding:10px 12px; margin-top:15px; background:#eef4ff; border:1px solid #dae6ff; font-size:14px; }
+      .signal-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:#204ea9; font-weight:650; }
+      .tag { display:inline-flex; border-radius:5px; padding:1px 6px; background:#dce8ff; color:#214fa7; font-size:12px; font-weight:650; }
+      .signal p { margin-top:3px; color:#53698a; font-size:13px; }
+      .quiet { background:#f7f9fc; border-color:#e7ecf4; }
+      .quiet .signal-title { color:#64758b; font-weight:500; }
+      .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+      .actions .button { font-size:14px; padding:7px 11px; }
+      .actions .selected { background:#f0f5ff; border-color:#cbdcff; color:var(--blue); }
+      .inline-analysis { margin-top:14px; border-top:1px solid #e7edf6; padding-top:13px; }
+      .inline-analysis h3 { font-size:14px; display:flex; gap:8px; align-items:center; }
+      .inline-analysis p { margin-top:6px; color:#51647f; font-size:14px; }
+      .inline-analysis .boundary { color:#728198; font-size:13px; }
+      .card-hint { margin-top:16px; color:#718199; font-size:13px; border-top:1px solid #edf0f6; padding-top:12px; }
+      .records { margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:19px 20px 15px; }
+      .records-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+      .records-head h2 { font-size:17px; }
+      .records-head .link { color:var(--blue); font-size:14px; }
+      .record { display:grid; grid-template-columns:53px minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px 0; border-top:1px solid #edf0f6; }
+      .record time { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+      .record strong { font-size:14px; }
+      .record p { color:var(--muted); font-size:13px; margin-top:2px; }
+      .record .state { padding:3px 8px; border-radius:6px; color:#2456b5; background:#edf3ff; font-size:13px; white-space:nowrap; }
+      .record .expired { color:#69798f; background:#f1f4f8; }
+      .record-caption { padding-top:10px; border-top:1px solid #edf0f6; font-size:13px; color:var(--muted); }
+      .diagram-note { display:flex; align-items:flex-start; gap:9px; margin-top:15px; padding:0 2px; color:#677a96; font-size:13px; }
+      .diagram-note b { color:#455c7f; flex:0 0 auto; white-space:nowrap; }
+      footer { text-align:center; color:#7c8ba0; font-size:12px; margin-top:19px; }
+      @media (max-width:1220px) { .header-inner, main { margin-left:28px; margin-right:28px; } }
+      @media (max-width:700px) {
+        .proposal { font-size:13px; padding:9px 12px; }
+        .proposal span { display:none; }
+        .header-inner { margin:0 17px; padding:13px 0; gap:12px; }
+        .brand { font-size:20px; gap:7px; }
+        .brand svg { width:24px; }
+        .readonly { display:none; }
+        .nav button { padding:7px 16px; font-size:14px; }
+        main { margin:0; padding:20px 16px; }
+        h1 { font-size:23px; }
+        .page-heading { align-items:flex-start; margin-bottom:13px; gap:10px; }
+        .page-heading p { font-size:13px; max-width:215px; }
+        .page-heading .button { padding:7px 9px; font-size:13px; }
+        .status { gap:6px 14px; font-size:13px; padding:11px 13px; }
+        .status-main { width:100%; }
+        .status .schedule { width:auto; margin-left:auto; }
+        .summary { align-items:flex-start; font-size:13px; padding:12px 1px; }
+        .summary .summary-note { display:none; }
+        .cards { grid-template-columns:minmax(0,1fr); gap:14px; }
+        .card { padding:17px; }
+        h2 { font-size:17px; }
+        .price { font-size:32px; }
+        .identity,.source-time { font-size:13px; }
+        .signal { padding:9px 10px; margin-top:12px; }
+        .actions { gap:7px; margin-top:12px; }
+        .actions .button { font-size:13px; padding:7px 9px; }
+        .records { margin-top:15px; padding:16px; }
+        .record { grid-template-columns:43px minmax(0,1fr); align-items:start; gap:6px 9px; }
+        .record .state { grid-column:2; justify-self:start; }
+        .record strong { font-size:14px; }
+        .diagram-note { line-height:1.75; }
+        footer { text-align:left; line-height:1.7; }
+      }
+      @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto; } }
+    </style>
+  </head>
+  <body>
+    <div class="proposal">方案示意 · 示例数据 · 尚未实施<span>仅用于讨论信息层级与交互，不是实际行情或买卖建议</span></div>
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none"><path d="m2 20 7-8 6 5 10-12M18 5h7v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>来财</div>
+        <nav class="nav" aria-label="主入口（静态示意）"><button type="button" class="selected" aria-current="page">盯盘</button><button type="button">复盘</button></nav>
+        <span class="readonly">所有访客共享 · 公开只读</span>
+      </div>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div><h1>看清当前，保留依据。</h1><p>2 个示例标的 · 2026-12-07 · 时间均为上海时间</p></div>
+        <button type="button" class="button"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16 7a6 6 0 1 0 .2 5M16 3v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>重读状态</button>
+      </div>
+      <section class="status" aria-label="紧凑数据状态示意">
+        <span class="status-main"><i class="dot"></i>截至上次采集的快照</span>
+        <span class="clock">上次采集 <b>10:05:04</b></span>
+        <span class="schedule">数据详情 ▾</span>
+      </section>
+      <div class="summary"><span><strong>当前有效 1</strong> · 近期记录 2 · 每 5 分钟采集</span><span class="summary-note">网页只重读状态；不会触发采集</span></div>
+      <section class="cards" aria-label="关注标的（全部为示例）">
+        <article class="card">
+          <div class="card-head"><div><h2>示例标的 A</h2><span class="identity">DEMO:A · 非真实证券</span></div><span class="small-pill">快照可读</span></div>
+          <div class="price-row"><strong class="price">128.60</strong><span class="up">+0.63%</span></div>
+          <p class="price-caption">截至上次采集 · 示例价格</p>
+          <p class="source-time">原行情时间 12/07 10:05:00</p>
+          <div class="signal"><div class="signal-title"><span class="tag">有效</span>买入候选 · 本次检查发现上穿</div><p>采样价 128.60，越过 128.00 · 原有效至 10:08:00</p></div>
+          <div class="actions"><button type="button" class="button">查看依据 ▾</button><button type="button" class="button selected">分析此标的 ▴</button><button type="button" class="button">条件 1 ▾</button></div>
+          <div class="inline-analysis"><h3>关注解读 <span class="tag">展开态示意</span></h3><p>价格高于已配置阈值，本次检查有 1 条有效候选。</p><p>趋势、成交量资料未提供；目前只能解释价格条件。</p><p class="boundary">截至 10:05 快照；分析不重新取源，也不替访客设定条件。</p></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>示例标的 B</h2><span class="identity">DEMO:B · 非真实证券</span></div><span class="small-pill">快照可读</span></div>
+          <div class="price-row"><strong class="price">80.20</strong><span class="down">−0.37%</span></div>
+          <p class="price-caption">截至上次采集 · 示例价格</p>
+          <p class="source-time">原行情时间 12/07 10:05:00</p>
+          <div class="signal quiet"><div class="signal-title">无当前有效候选</div><p>早前触发记录仍保留，不再作为当前机会。</p></div>
+          <div class="actions"><button type="button" class="button">分析此标的 ▾</button><button type="button" class="button">条件 1 ▾</button></div>
+          <p class="card-hint">条件默认收起，展开查看阈值、方向与启用状态。公开页面没有配置或交易操作。</p>
+        </article>
+      </section>
+      <section class="records" aria-label="持久记录与短期有效状态示意">
+        <div class="records-head"><h2>近期记录 <span class="identity">2 条示例</span></h2><span class="link">查看按日复盘 →</span></div>
+        <div class="record"><time>10:05</time><div><strong>示例标的 A · 本次检查发现上穿 128.00</strong><p>原采样价 128.60 · 买入候选 · 查看依据</p></div><span class="state">原有效至 10:08</span></div>
+        <div class="record"><time>09:55</time><div><strong>示例标的 B · 本次检查发现下穿 80.00</strong><p>原采样价 79.60 · 卖出候选 · 记录保留</p></div><span class="state expired">历史 · 09:58 已过期</span></div>
+        <p class="record-caption">有效状态变化不删除原记录。这里是近期摘要；完整交易日范围、数据缺口与后续观察放在复盘内。</p>
+      </section>
+      <p class="diagram-note"><b>交互分工</b><span>默认收起依据、分析与规则；图中 A 卡展示分析展开态。行情、当前候选与近期记录保持同一阅读顺序；本机才有条件维护，公开页只读。</span></p>
+      <footer>本图为自包含静态方案：状态固定于示例 10:06，数字均为示例。按钮无真实功能，无登录、采集、配置、下单或网络请求。</footer>
+    </main>
+  </body>
+</html>

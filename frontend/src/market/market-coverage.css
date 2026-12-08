@@ -1,0 +1,102 @@
+.market-coverage {
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.market-coverage > p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+.market-coverage small {
+  font-size: inherit;
+}
+.market-coverage-snapshot {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.market-coverage-snapshot time {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.market-coverage-missing {
+  color: var(--warning-text, #946316);
+}
+.market-session-dates {
+  margin: 12px 0;
+}
+.market-session-dates p {
+  margin: 0 0 8px;
+  line-height: 1.7;
+}
+.market-session-dates small {
+  display: block;
+  color: var(--muted);
+}
+.market-session-dates ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.market-session-dates li {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--warning-text, #946316);
+}
+.market-session-dates ul[data-current='false'] li {
+  color: var(--muted);
+}
+.market-session-dates button {
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+}
+.market-coverage summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+}
+.market-coverage details > p {
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+.market-coverage dl {
+  margin: 8px 0 0;
+}
+.market-coverage dl > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+.market-coverage dt {
+  color: var(--muted);
+}
+.market-coverage dd {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.market-coverage code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .market-coverage dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

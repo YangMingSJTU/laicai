@@ -1,0 +1,47 @@
+{
+  "fixture_kind": "bounded-real-public-source-projection/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GPGK_GSGK_C&isPagination=false&COMPANY_CODE=600519",
+  "received_at": "2026-10-20T06:40:41.073915+00:00",
+  "source_raw_sha256": "d3351117c41109b6b763cfa8f35dad29737db8d48929fb9bad18d61dfc8e7ce2",
+  "projection_notice": "Selected response keys only. source_raw_sha256 covers the original HTTP response bytes, not this projection. No historical completeness or current-value guarantee.",
+  "body": {
+    "actionErrors": [],
+    "actionMessages": [],
+    "fieldErrors": {},
+    "isPagination": "false",
+    "sqlId": "COMMON_SSE_CP_GPJCTPZ_GPLB_GPGK_GSGK_C",
+    "result": [
+      {
+        "COMPANY_CODE": "600519",
+        "A_STOCK_CODE": "600519",
+        "COMPANY_ABBR": "贵州茅台",
+        "FULL_NAME": "贵州茅台酒股份有限公司",
+        "SEC_TYPE": "主板A",
+        "A_LIST_DATE": "20010827",
+        "STATE_CODE_A_DESC": "上市",
+        "AREA_NAME": "贵州省",
+        "CSRC_CODE": "C",
+        "CSRC_GREAT_CODE": "15",
+        "CSRC_CODE_DESC": "制造业",
+        "CSRC_GREAT_CODE_DESC": "酒、饮料和精制茶制造业"
+      }
+    ],
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 5,
+      "data": null,
+      "endDate": null,
+      "endPage": null,
+      "objectResult": null,
+      "pageCount": null,
+      "pageNo": 1,
+      "pageSize": 10,
+      "pageSizeWithOutLimit": 10,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 0
+    }
+  }
+}

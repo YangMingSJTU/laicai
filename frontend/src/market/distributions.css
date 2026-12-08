@@ -1,0 +1,159 @@
+.fund-distributions {
+  min-width: 0;
+}
+.fund-distribution-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fund-distribution-summary {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.8fr;
+  gap: 20px;
+  margin: 6px 0 18px;
+}
+.fund-distribution-summary dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+.fund-distribution-summary dd {
+  color: var(--foreground);
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.fund-distribution-summary dd small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 7px;
+}
+.fund-distribution-boundary,
+.fund-distribution-empty,
+.fund-distribution-announced,
+.fund-distribution-snapshot {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+.fund-distribution-snapshot {
+  margin: 0 0 18px;
+}
+.fund-distributions .published-warning {
+  margin: 0 0 18px;
+}
+.fund-distribution-boundary {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f4f7fb;
+  margin-bottom: 18px;
+}
+.fund-distribution-records {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fund-distribution-record {
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+}
+.fund-distribution-record-heading,
+.fund-distribution-record-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+}
+.fund-distribution-record-heading {
+  justify-content: space-between;
+}
+.fund-distribution-record-heading strong {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.fund-distribution-record-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fund-distribution-evidence {
+  background: #f8fafd;
+  border: 1px solid #e9eef5;
+  border-radius: 6px;
+  padding: 18px;
+  margin-top: 10px;
+}
+.fund-distribution-evidence dl {
+  display: grid;
+  gap: 10px;
+}
+.fund-distribution-evidence dl > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.fund-distribution-evidence dt,
+.fund-distribution-evidence p {
+  color: var(--muted);
+}
+.fund-distribution-evidence dd {
+  color: #3e5371;
+  overflow-wrap: anywhere;
+}
+.fund-distribution-evidence code {
+  font-size: 11px;
+}
+.fund-distribution-evidence p {
+  margin: 14px 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.fund-distribution-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.fund-distribution-coverage {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 10px;
+}
+@media (max-width: 760px) {
+  .fund-distributions .section-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .fund-distribution-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .fund-distribution-summary > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .fund-distribution-summary dd {
+    font-size: 19px;
+  }
+  .fund-distributions .button-small {
+    min-height: 44px;
+  }
+  .fund-distribution-record-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .fund-distribution-evidence {
+    padding: 14px;
+  }
+  .fund-distribution-evidence dl > div {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 10px;
+  }
+}

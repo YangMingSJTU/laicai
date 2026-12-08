@@ -1,0 +1,95 @@
+.rr-accounts {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rr-account-summary {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rr-account-summary strong {
+  font-size: 15px;
+}
+.rr-account-summary p,
+.rr-account-heading p,
+.rr-account-created,
+.rr-account-empty {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.rr-account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rr-account-row {
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rr-account-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rr-account-heading > div {
+  min-width: 0;
+}
+.rr-account-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.rr-account-heading .button,
+.rr-account-append {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rr-account-heading .button {
+  flex-shrink: 0;
+}
+.rr-account-identifiers summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.rr-account-identifiers dl {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.rr-account-identifiers dt {
+  color: var(--muted);
+}
+.rr-account-identifiers dd {
+  margin: 0;
+}
+.rr-account-identifiers code {
+  overflow-wrap: anywhere;
+}
+.rr-account-identifiers summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.rr-account-append {
+  margin-top: 12px;
+}
+@media (max-width: 479px) {
+  .rr-account-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rr-account-heading .button {
+    align-self: flex-start;
+  }
+}

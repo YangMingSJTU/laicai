@@ -1,0 +1,44 @@
+# Use with compose.yaml and an explicit, unused laicai-test-* project name.
+# Never connect this acceptance worker to a retained financial database.
+services:
+  db:
+    environment:
+      POSTGRES_DB: laicai_test_container20261002
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laicai -d laicai_test_container20261002"]
+    restart: "no"
+  migrate:
+    image: laicai:container-test-20261002
+    environment:
+      LAICAI_DATABASE_URL: postgresql+psycopg://laicai:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/laicai_test_container20261002
+      LAICAI_MARKET_COLLECTION_ENABLED: "0"
+      LAICAI_FUND_DISTRIBUTIONS_ENABLED: "0"
+      LAICAI_FUND_PROFILES_ENABLED: "0"
+      LAICAI_FUND_CASH_SOURCES_ENABLED: "0"
+      LAICAI_STOCK_PROFILES_ENABLED: "0"
+      LAICAI_STOCK_DAILY_DISPLAY_ENABLED: "0"
+      LAICAI_INCIDENT_MONITOR_ENABLED: "0"
+  app:
+    image: laicai:container-test-20261002
+    environment:
+      LAICAI_DATABASE_URL: postgresql+psycopg://laicai:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/laicai_test_container20261002
+      LAICAI_MARKET_COLLECTION_ENABLED: "0"
+      LAICAI_FUND_DISTRIBUTIONS_ENABLED: "0"
+      LAICAI_FUND_PROFILES_ENABLED: "0"
+      LAICAI_FUND_CASH_SOURCES_ENABLED: "0"
+      LAICAI_STOCK_PROFILES_ENABLED: "0"
+      LAICAI_STOCK_DAILY_DISPLAY_ENABLED: "0"
+      LAICAI_INCIDENT_MONITOR_ENABLED: "0"
+    restart: "no"
+  worker:
+    image: laicai:container-test-20261002
+    environment:
+      LAICAI_DATABASE_URL: postgresql+psycopg://laicai:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/laicai_test_container20261002
+      LAICAI_MARKET_COLLECTION_ENABLED: "0"
+      LAICAI_FUND_DISTRIBUTIONS_ENABLED: "0"
+      LAICAI_FUND_PROFILES_ENABLED: "0"
+      LAICAI_FUND_CASH_SOURCES_ENABLED: "0"
+      LAICAI_STOCK_PROFILES_ENABLED: "0"
+      LAICAI_STOCK_DAILY_DISPLAY_ENABLED: "0"
+      LAICAI_INCIDENT_MONITOR_ENABLED: "0"
+    restart: "no"

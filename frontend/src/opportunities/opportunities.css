@@ -1,0 +1,538 @@
+.opp-shell {
+  min-height: 100vh;
+  background: var(--public-canvas);
+  color: var(--foreground);
+}
+.opp-header {
+  background: var(--public-surface);
+  border-bottom: 1px solid var(--border);
+}
+.opp-header-inner,
+.opp-nav,
+.opp-main,
+.opp-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.opp-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 80px;
+}
+.opp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--foreground);
+  flex-shrink: 0;
+}
+.opp-brand > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  background: var(--public-button-primary);
+  color: var(--public-on-primary);
+}
+.opp-brand b {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.opp-brand small {
+  font-size: 12px;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.opp-local-badge {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.opp-local-badge > span {
+  width: 6px;
+  height: 6px;
+  background: var(--public-success-text);
+  border-radius: 50%;
+}
+.opp-nav {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+}
+.opp-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  min-height: 52px;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+.opp-nav button[aria-current] {
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 650;
+}
+.opp-nav small {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--public-surface-muted);
+}
+.opp-main {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  min-height: 650px;
+}
+.opp-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 38px 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--public-surface);
+  margin-bottom: 32px;
+}
+.opp-eyebrow {
+  display: block;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.opp-hero h1 {
+  font-size: 34px;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+.opp-hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.opp-hero-note {
+  min-width: 205px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 0 30px;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+}
+.opp-hero-note strong {
+  color: var(--foreground);
+  font-size: 15px;
+}
+.opp-hero-note span {
+  line-height: 1.8;
+  font-size: 12px;
+}
+.opp-section {
+  margin-bottom: 24px;
+}
+.opp-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.opp-section-title h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+.opp-section-title p,
+.opp-muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.opp-section-title > svg {
+  color: var(--muted);
+}
+.opp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  padding: 44px 24px;
+  background: var(--public-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.opp-empty > svg {
+  color: var(--muted);
+  background: var(--public-surface-muted);
+  box-sizing: content-box;
+  padding: 15px;
+  border-radius: 16px;
+}
+.opp-empty h3 {
+  font-size: 19px;
+}
+.opp-empty p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 510px;
+}
+.opp-empty .button {
+  margin-top: 6px;
+}
+.opp-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 30px 0 12px;
+}
+.opp-flow b {
+  font-size: 11px;
+  color: var(--muted);
+  margin-right: 7px;
+}
+.opp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.opp-card {
+  background: var(--public-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+.opp-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.opp-rank {
+  color: var(--muted);
+  font-size: 13px;
+}
+.opp-state {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: var(--public-surface-muted);
+  color: var(--muted);
+}
+.opp-state[data-active='true'] {
+  color: var(--public-success-text);
+  background: var(--public-success-surface);
+}
+.opp-stock {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.opp-stock h3 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.opp-stock span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.opp-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.opp-price strong {
+  font-size: 26px;
+}
+.opp-price span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.opp-reasons {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: grid;
+  gap: 10px;
+}
+.opp-reasons li {
+  display: flex;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.opp-reasons svg {
+  color: var(--public-success-text);
+  margin-top: 2px;
+}
+.opp-entry {
+  background: var(--public-surface-muted);
+  padding: 13px;
+  border-radius: 9px;
+  display: grid;
+  gap: 11px;
+}
+.opp-entry > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.opp-entry span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.opp-entry strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.opp-risk {
+  color: var(--public-warning-text);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.opp-basis {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.opp-basis summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.opp-basis dl {
+  display: grid;
+  gap: 9px;
+}
+.opp-basis dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.opp-card-actions {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.opp-card-actions .button {
+  font-size: 12px;
+  padding: 0 10px;
+}
+.opp-notice {
+  padding: 13px 16px;
+  border: 1px solid var(--public-warning-border);
+  background: var(--public-warning-surface);
+  color: var(--public-warning-text);
+  border-radius: 9px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.opp-watch-row {
+  padding: 20px;
+  background: var(--public-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.opp-watch-row > div > span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.opp-history-list {
+  display: grid;
+  gap: 10px;
+}
+.opp-history-list button {
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border: 1px solid var(--public-control-border);
+  background: var(--public-surface);
+  border-radius: 10px;
+  color: var(--foreground);
+  min-height: 70px;
+}
+.opp-history-list button:hover:not(:disabled) {
+  background: var(--public-surface-hover);
+}
+.opp-empty > a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+.opp-history-list small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.opp-history-detail {
+  margin-top: 20px;
+  background: var(--public-surface);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.opp-history-detail p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.opp-history-detail > div {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.opp-monitor > .public-header,
+.opp-monitor > .public-skip {
+  display: none;
+}
+.opp-monitor .public-main {
+  padding: 0;
+}
+.opp-footer {
+  padding-top: 20px;
+  padding-bottom: 26px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 1000px) {
+  .opp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .opp-nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .opp-header-inner,
+  .opp-nav,
+  .opp-main,
+  .opp-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .opp-header-inner {
+    min-height: 70px;
+  }
+  .opp-brand small,
+  .opp-local-badge {
+    display: none;
+  }
+  .opp-main {
+    padding-top: 22px;
+  }
+  .opp-nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .opp-nav button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .opp-nav button svg {
+    display: none;
+  }
+  .opp-hero {
+    padding: 26px 23px;
+    margin-bottom: 26px;
+  }
+  .opp-hero h1 {
+    font-size: 27px;
+  }
+  .opp-hero p {
+    font-size: 12px;
+  }
+  .opp-hero-note {
+    display: none;
+  }
+  .opp-eyebrow {
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+  .opp-grid {
+    grid-template-columns: 1fr;
+  }
+  .opp-section-title {
+    gap: 10px;
+  }
+  .opp-section-title h2 {
+    font-size: 19px;
+  }
+  .opp-section-title p {
+    font-size: 12px;
+  }
+  .opp-section-title .button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .opp-empty {
+    padding: 32px 20px;
+  }
+  .opp-empty h3 {
+    font-size: 17px;
+  }
+  .opp-empty p {
+    font-size: 12px;
+  }
+  .opp-flow {
+    gap: 8px;
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  .opp-flow > svg {
+    width: 12px;
+  }
+  .opp-watch-row {
+    padding: 15px;
+  }
+  .opp-watch-row span {
+    overflow-wrap: anywhere;
+  }
+  .opp-footer {
+    line-height: 1.8;
+  }
+}

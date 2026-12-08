@@ -1,0 +1,136 @@
+.backup-schedule-status {
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  color: var(--foreground);
+}
+.backup-schedule-heading,
+.backup-schedule-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.backup-schedule-heading {
+  justify-content: space-between;
+}
+.backup-schedule-caption strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.backup-schedule-caption > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.backup-schedule-status .button,
+.backup-schedule-status summary {
+  min-height: 44px;
+}
+.backup-schedule-status .button {
+  height: auto;
+  white-space: normal;
+}
+.backup-schedule-hint,
+.backup-schedule-boundary {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.backup-schedule-core {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 16px 0 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+.backup-schedule-core > div {
+  min-width: 0;
+}
+.backup-schedule-core dt {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.backup-schedule-core dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.backup-schedule-core small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.backup-schedule-status time,
+.backup-schedule-status code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.backup-schedule-status time > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.backup-schedule-warning {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #ebd4ad;
+  border-radius: 7px;
+  background: #fffaf1;
+  color: #805d2d;
+  line-height: 1.85;
+  font-size: 12px;
+}
+.backup-schedule-evidence {
+  margin-top: 10px;
+  font-size: 11px;
+}
+.backup-schedule-evidence summary {
+  width: fit-content;
+  max-width: 100%;
+  align-content: center;
+  cursor: pointer;
+  color: var(--primary);
+}
+.backup-schedule-evidence dl {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.backup-schedule-evidence dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 116px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+}
+.backup-schedule-evidence dt {
+  color: var(--muted);
+}
+.backup-schedule-evidence dd {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.85;
+}
+.backup-schedule-evidence code {
+  font-size: 11px;
+}
+@media (max-width: 639px) {
+  .backup-schedule-core {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .backup-schedule-evidence dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}

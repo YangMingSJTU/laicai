@@ -1,0 +1,13 @@
+.whole-page-update {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: inherit;
+}
+
+.whole-page-update a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

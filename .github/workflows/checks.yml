@@ -1,0 +1,195 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ai-connector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-connector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: ai-connector/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results
+          path: frontend/test-results/
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.11-alpine
+        env:
+          POSTGRES_USER: laicai
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: laicai_test_pipeline20260916
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U laicai -d laicai_test_pipeline20260916"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_pipeline20260916
+      LAICAI_TEST_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_pipeline20260916
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.12.15
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run python -m laicai.platform.migrate
+      - run: uv run python -m laicai.platform.migrate
+      - run: uv run pytest
+      - run: uv run python -m unittest discover -s ../scripts -p "test_*.py"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Start the local API for real-database browser checks
+        shell: bash
+        run: |
+          uv run python -m laicai.server --host 127.0.0.1 --port 8000 > "$RUNNER_TEMP/laicai-api.log" 2>&1 &
+          for attempt in {1..30}; do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:8000/api/v1/ready > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Verify browser to API to PostgreSQL watchlist persistence
+        run: npx playwright test e2e/watchlist-live.spec.ts
+        working-directory: frontend
+        env:
+          LAICAI_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - run: npm run build
+        working-directory: frontend
+      - name: Verify immutable snapshots through the built UI and isolated real API
+        run: npx playwright test e2e/research-live.spec.ts
+        working-directory: frontend
+        env:
+          LAICAI_RESEARCH_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Verify strategy publishing and historical reports with a separate worker
+        run: npx playwright test e2e/strategy-live.spec.ts
+        working-directory: frontend
+        env:
+          LAICAI_STRATEGY_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Verify prediction maturity, corrections and pinned views with real workers
+        run: npx playwright test e2e/prediction-live.spec.ts
+        working-directory: frontend
+        env:
+          LAICAI_PREDICTION_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Verify simulation readiness without approving any live source
+        run: npx playwright test e2e/readiness-live.spec.ts
+        working-directory: frontend
+        env:
+          LAICAI_READINESS_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Create a separate valuation acceptance database
+        run: >-
+          uv run python -c "import psycopg;
+          from laicai.platform.config import Settings;
+          connection = psycopg.connect(Settings().psycopg_conninfo(), autocommit=True);
+          connection.execute('CREATE DATABASE laicai_test_valuation_accepted20260921');
+          connection.close()"
+      - name: Migrate isolated valuation acceptance storage
+        run: uv run python -m laicai.platform.migrate
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_valuation_accepted20260921
+      - name: Verify immutable account valuations through real API and built UI
+        run: npx playwright test --config=playwright.valuation.config.ts
+        working-directory: frontend
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_valuation_accepted20260921
+          LAICAI_VALUATION_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Create a separate corporate action acceptance database
+        run: >-
+          uv run python -c "import psycopg;
+          from laicai.platform.config import Settings;
+          connection = psycopg.connect(Settings().psycopg_conninfo(), autocommit=True);
+          connection.execute('CREATE DATABASE laicai_test_actions_accepted_final20260921');
+          connection.close()"
+      - name: Migrate isolated corporate action acceptance storage
+        run: uv run python -m laicai.platform.migrate
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_actions_accepted_final20260921
+      - name: Verify action accounting and same-page details with separate processes
+        run: npx playwright test --config=playwright.corporate.config.ts
+        working-directory: frontend
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_actions_accepted_final20260921
+          LAICAI_CORPORATE_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - name: Create a separate benchmark acceptance database
+        run: >-
+          uv run python -c "import psycopg;
+          from laicai.platform.config import Settings;
+          connection = psycopg.connect(Settings().psycopg_conninfo(), autocommit=True);
+          connection.execute('CREATE DATABASE laicai_test_benchmark_accepted_final2_20260921');
+          connection.close()"
+      - name: Migrate isolated benchmark acceptance storage
+        run: uv run python -m laicai.platform.migrate
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_benchmark_accepted_final2_20260921
+      - name: Verify paired accounts and independent benchmark workers
+        run: npx playwright test --config=playwright.benchmark.config.ts
+        working-directory: frontend
+        env:
+          LAICAI_DATABASE_URL: postgresql+psycopg://laicai:ci-only@127.0.0.1:5432/laicai_test_benchmark_accepted_final2_20260921
+          LAICAI_BENCHMARK_LIVE_E2E: "1"
+          LAICAI_E2E_DATABASE_ISOLATED: "1"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fullstack-test-results
+          path: frontend/test-results/

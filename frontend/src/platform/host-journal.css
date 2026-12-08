@@ -1,0 +1,88 @@
+.host-journal {
+  min-width: 0;
+  padding: 12px 0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+.host-journal p {
+  margin: 8px 0;
+}
+.host-journal .host-journal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.host-journal .host-journal-toolbar > p {
+  flex: 1 1 220px;
+}
+.host-journal button,
+.host-journal summary {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.host-journal summary {
+  display: list-item;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.host-journal summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.host-journal button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: default;
+}
+.host-journal p,
+.host-journal dd,
+.host-journal dt,
+.host-journal time,
+.host-journal code {
+  overflow-wrap: anywhere;
+}
+.host-journal code {
+  display: block;
+  font-size: 0.75rem;
+  white-space: normal;
+}
+.host-journal-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.host-journal-record {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 10px 0;
+  min-width: 0;
+}
+.host-journal details {
+  border-top: 1px solid var(--border);
+}
+.host-journal dl {
+  margin: 8px 0;
+}
+.host-journal dl > div {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 3fr);
+  gap: 8px;
+  padding: 4px 0;
+}
+.host-journal dd {
+  margin: 0;
+  min-width: 0;
+}
+.host-journal-muted {
+  color: var(--muted);
+}
+@media (max-width: 420px) {
+  .host-journal dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

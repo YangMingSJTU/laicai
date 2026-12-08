@@ -1,0 +1,63 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from '@playwright/test';
+
+const enabled = process.env.LAICAI_OWNED_REGRESSION_E2E === '1';
+const artifacts = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../artifacts');
+const output = process.env.LAICAI_SIMULATION_CREATION_ARTIFACT_DIR;
+if (
+  enabled &&
+  (!output ||
+    !path.isAbsolute(output) ||
+    !path.resolve(output).startsWith(artifacts + path.sep) ||
+    (!process.env.TEST_WORKER_INDEX && existsSync(output)))
+)
+  throw new Error('Fresh absolute repository artifact directory required');
+
+export default defineConfig({
+  testDir: './e2e',
+  testMatch: 'simulation-creation.spec.ts',
+  outputDir: enabled
+    ? path.join(output!, 'playwright-artifacts')
+    : '../artifacts/simulation-creation-disabled',
+  workers: 1,
+  fullyParallel: false,
+  retries: 0,
+  forbidOnly: true,
+  timeout: 30_000,
+  expect: { timeout: 6_000 },
+  globalTimeout: 90_000,
+  reporter: enabled
+    ? [
+        ['list'],
+        ['json', { outputFile: path.join(output!, 'results.json') }],
+        ['junit', { outputFile: path.join(output!, 'junit.xml') }],
+      ]
+    : [['list']],
+  use: {
+    baseURL: 'http://127.0.0.1:24186',
+    browserName: 'chromium',
+    locale: 'zh-CN',
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+    screenshot: 'only-on-failure',
+    trace: 'off',
+  },
+  projects: [
+    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'tablet', use: { viewport: { width: 1024, height: 768 } } },
+    { name: 'mobile', use: { viewport: { width: 390, height: 844 } } },
+    { name: 'narrow-320', use: { viewport: { width: 320, height: 844 } } },
+  ],
+  webServer: enabled
+    ? {
+        command: `"${process.execPath}" node_modules/vite/bin/vite.js preview --outDir ../artifacts/simulation-v8-dist --host 127.0.0.1 --port 24186 --strictPort`,
+        url: 'http://127.0.0.1:24186',
+        reuseExistingServer: false,
+        timeout: 15_000,
+        stdout: 'pipe',
+        stderr: 'pipe',
+      }
+    : undefined,
+});

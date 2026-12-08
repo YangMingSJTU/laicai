@@ -1,0 +1,147 @@
+.ai-connection {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--public-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.ai-connection h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(24px, 4vw, 30px);
+}
+.ai-connection h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.ai-connection p,
+.ai-connection li,
+.ai-connection footer {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.ai-connection-kicker {
+  font-size: 12px;
+  color: var(--primary);
+}
+.ai-connection-steps {
+  padding-left: 22px;
+  margin: 24px 0 16px;
+}
+.ai-connection-command code {
+  display: block;
+  padding: 12px;
+  background: var(--public-surface-muted);
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: normal;
+}
+.ai-connection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ai-connection button {
+  min-height: 44px;
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  background: var(--public-surface);
+  color: var(--foreground);
+  padding: 9px 14px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.ai-connection button:hover:not(:disabled) {
+  background: var(--public-surface-hover);
+}
+.ai-connection button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.ai-connection button:focus-visible,
+.ai-connection input:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.ai-connection button.ai-connection-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.ai-connection-pair {
+  margin: 24px 0;
+}
+.ai-connection-pair label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.ai-connection-pair > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ai-connection input {
+  min-width: 0;
+  flex: 1 1 200px;
+  min-height: 44px;
+  background: var(--public-surface);
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  color: var(--foreground);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+.ai-connection small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ai-connection-state {
+  margin: 24px 0;
+  padding: 18px;
+  background: var(--public-surface-muted);
+  border-radius: 6px;
+}
+.ai-connection-state strong {
+  font-size: 14px;
+}
+.ai-connection dl {
+  margin-bottom: 0;
+}
+.ai-connection dl > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ai-connection dt {
+  color: var(--muted);
+}
+.ai-connection dd {
+  margin: 0;
+}
+.ai-connection-test {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.ai-connection .ai-test-result {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.ai-connection .ai-connection-error {
+  color: var(--public-error-text, var(--foreground));
+}
+.ai-connection footer {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  font-size: 12px;
+}

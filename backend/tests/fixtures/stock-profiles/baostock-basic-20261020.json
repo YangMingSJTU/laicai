@@ -1,0 +1,30 @@
+{
+  "fixture_kind": "bounded-real-public-sdk-response/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://www.baostock.com/",
+  "sdk": "baostock==0.9.4",
+  "operation": "basic",
+  "received_at": "2026-10-20T06:41:25.015629+00:00",
+  "body_canonical_sha256": "bb89bc23cc92d0085d26d734ce37742f4f56127b78552746795908b3e5246dc0",
+  "hash_definition": "SHA-256 of body encoded as UTF-8 JSON with ensure_ascii=True, sort_keys=True, separators=(',', ':'). Receipt is excluded.",
+  "body": {
+    "fields": [
+      "code",
+      "code_name",
+      "ipoDate",
+      "outDate",
+      "type",
+      "status"
+    ],
+    "rows": [
+      [
+        "sh.600519",
+        "贵州茅台",
+        "2001-08-27",
+        "",
+        "1",
+        "1"
+      ]
+    ]
+  }
+}

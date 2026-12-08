@@ -1,0 +1,2 @@
+# Keep repository utilities on the same rules as the Python application.
+extend = "backend/pyproject.toml"

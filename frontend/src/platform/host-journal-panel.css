@@ -1,0 +1,24 @@
+.host-journal-panel {
+  flex: 1 0 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.host-journal-panel .host-journal-panel-toggle,
+.host-journal-panel [role='alert'] > .button {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.host-journal-panel .host-journal-panel-toggle {
+  width: 100%;
+  justify-content: flex-start;
+}
+.host-journal-panel-toggle > svg:last-child {
+  margin-left: auto;
+}
+.host-journal-panel p {
+  overflow-wrap: anywhere;
+}

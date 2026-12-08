@@ -1,0 +1,17 @@
+.operation-audit-panel {
+  flex: 1 0 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.operation-audit-panel .operation-audit-panel-toggle {
+  width: 100%;
+  min-height: 44px;
+  justify-content: flex-start;
+}
+.operation-audit-panel-toggle > svg:last-child {
+  margin-left: auto;
+}
+.operation-audit-panel p {
+  overflow-wrap: anywhere;
+}

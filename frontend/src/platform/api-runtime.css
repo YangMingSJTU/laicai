@@ -1,0 +1,104 @@
+.api-runtime-status {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.api-runtime-summary,
+.api-runtime-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.api-runtime-summary {
+  justify-content: space-between;
+}
+
+.api-runtime-caption strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.api-runtime-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.api-runtime-matching {
+  color: var(--primary);
+}
+
+.api-runtime-mismatch {
+  color: #94651e;
+}
+
+.api-runtime-status .button {
+  white-space: normal;
+  height: auto;
+  min-height: 30px;
+}
+
+.api-runtime-hint,
+.api-runtime-boundary {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.api-runtime-evidence {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.api-runtime-evidence summary {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.api-runtime-evidence dl {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+}
+
+.api-runtime-evidence dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.api-runtime-evidence dt {
+  color: var(--muted);
+}
+
+.api-runtime-evidence dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.api-runtime-evidence code,
+.api-runtime-evidence time {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .api-runtime-evidence dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}

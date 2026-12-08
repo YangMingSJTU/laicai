@@ -1,0 +1,17 @@
+.access-registration-notice {
+  min-width: 0;
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.access-registration-resident {
+  margin: 0;
+  border-radius: 0;
+  text-align: center;
+}

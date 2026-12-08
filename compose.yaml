@@ -1,0 +1,63 @@
+name: laicai
+
+x-backend: &backend
+  build: .
+  image: laicai:local
+  environment:
+    LAICAI_DATABASE_URL: postgresql+psycopg://laicai:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/laicai
+    LAICAI_STATIC_DIR: /app/frontend/dist
+    LAICAI_MARKET_COLLECTION_ENABLED: ${LAICAI_MARKET_COLLECTION_ENABLED:-0}
+    LAICAI_FUND_DISTRIBUTIONS_ENABLED: ${LAICAI_FUND_DISTRIBUTIONS_ENABLED:-0}
+    LAICAI_FUND_PROFILES_ENABLED: ${LAICAI_FUND_PROFILES_ENABLED:-0}
+    LAICAI_FUND_CASH_SOURCES_ENABLED: ${LAICAI_FUND_CASH_SOURCES_ENABLED:-0}
+    LAICAI_STOCK_PROFILES_ENABLED: ${LAICAI_STOCK_PROFILES_ENABLED:-0}
+    LAICAI_STOCK_DAILY_DISPLAY_ENABLED: ${LAICAI_STOCK_DAILY_DISPLAY_ENABLED:-0}
+
+services:
+  db:
+    image: postgres:17.11-alpine
+    environment:
+      POSTGRES_USER: laicai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: laicai
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laicai -d laicai"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "laicai.platform.migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    <<: *backend
+    ports:
+      - "127.0.0.1:${LAICAI_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "laicai.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

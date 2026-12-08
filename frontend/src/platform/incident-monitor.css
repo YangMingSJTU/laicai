@@ -1,0 +1,122 @@
+.incident-monitor {
+  margin-top: 26px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.incident-monitor-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.incident-monitor h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.incident-monitor-heading p {
+  font-weight: 500;
+}
+.incident-monitor-axes {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.incident-monitor-axes p {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+}
+.incident-monitor-axes strong {
+  font-weight: 500;
+}
+.incident-monitor-axes span {
+  min-width: 0;
+}
+.incident-monitor-axes [data-attention='true'] span {
+  color: var(--positive);
+}
+.incident-monitor > p {
+  margin-top: 7px;
+  color: var(--muted);
+}
+.incident-monitor[data-attention='true'] .incident-monitor-heading p,
+.incident-monitor .incident-monitor-notice {
+  color: var(--positive);
+}
+.incident-monitor[data-state='recorded'] .incident-monitor-heading p {
+  color: var(--primary);
+}
+.incident-monitor details {
+  margin-top: 8px;
+}
+.incident-monitor summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 32px;
+  cursor: pointer;
+  color: var(--primary);
+}
+.incident-monitor summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.incident-monitor details[open] summary svg {
+  transform: rotate(180deg);
+}
+.incident-monitor dl {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+.incident-monitor dl > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+}
+.incident-monitor dt {
+  color: var(--muted);
+}
+.incident-monitor dd {
+  min-width: 0;
+}
+.incident-monitor code {
+  font-size: 11px;
+}
+.incident-monitor-top {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.incident-monitor-top[data-attention='true'] {
+  color: var(--positive);
+}
+@media (max-width: 639px) {
+  .incident-monitor {
+    padding: 12px;
+  }
+  .incident-monitor dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .incident-monitor-axes p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .incident-monitor summary {
+    min-height: 44px;
+  }
+}

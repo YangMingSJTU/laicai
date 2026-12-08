@@ -1,0 +1,26 @@
+{
+  "fixture_kind": "bounded-real-public-sdk-response/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://www.baostock.com/",
+  "sdk": "baostock==0.9.4",
+  "operation": "profit_q3",
+  "received_at": "2026-10-20T06:41:25.373097+00:00",
+  "body_canonical_sha256": "722de954e27ffd7ab642b1c406cfcc57533a543dcf1d3673d33f2c67715f90ad",
+  "hash_definition": "SHA-256 of body encoded as UTF-8 JSON with ensure_ascii=True, sort_keys=True, separators=(',', ':'). Receipt is excluded.",
+  "body": {
+    "fields": [
+      "code",
+      "pubDate",
+      "statDate",
+      "roeAvg",
+      "npMargin",
+      "gpMargin",
+      "netProfit",
+      "epsTTM",
+      "MBRevenue",
+      "totalShare",
+      "liqaShare"
+    ],
+    "rows": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "fixture_kind": "bounded-real-public-sdk-response/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://www.baostock.com/",
+  "sdk": "baostock==0.9.4",
+  "operation": "dividend_2026_operate",
+  "received_at": "2026-10-20T06:41:25.413202+00:00",
+  "body_canonical_sha256": "c5bd8864e5e98663fc8afd5673c5838ca4c07cba4ff7d3283d4d050103b372b7",
+  "hash_definition": "SHA-256 of body encoded as UTF-8 JSON with ensure_ascii=True, sort_keys=True, separators=(',', ':'). Receipt is excluded.",
+  "body": {
+    "fields": [
+      "code",
+      "dividPreNoticeDate",
+      "dividAgmPumDate",
+      "dividPlanAnnounceDate",
+      "dividPlanDate",
+      "dividRegistDate",
+      "dividOperateDate",
+      "dividPayDate",
+      "dividStockMarketDate",
+      "dividCashPsBeforeTax",
+      "dividCashPsAfterTax",
+      "dividStocksPs",
+      "dividCashStock",
+      "dividReserveToStockPs"
+    ],
+    "rows": [
+      [
+        "sh.600519",
+        "",
+        "2026-06-12",
+        "2026-04-17",
+        "2026-06-22",
+        "2026-06-25",
+        "2026-06-26",
+        "2026-06-26",
+        "",
+        "28.02423",
+        "25.22181或28.02423",
+        "0.000000",
+        "10派280.2423元（含税，扣税后252.2181或280.2423元）",
+        ""
+      ]
+    ]
+  }
+}

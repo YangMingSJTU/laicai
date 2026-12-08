@@ -1,0 +1,144 @@
+{
+  "no_input": {
+    "candidate": null,
+    "checked_at": "2026-10-24T00:00:00+00:00",
+    "contract": "backtest-dataset-preparation/v1",
+    "dataset_id": null,
+    "instrument_id": "XSHG:510300",
+    "reason_code": "SEALED_INPUT_REQUIRED",
+    "release_id": "f166bc83-de8e-43d9-bddf-b702c0daaccc",
+    "review_hash": "e4fa43f175852006d5121e3c39dcbd1ab0bbfc019d31c7e95c5daa4305a4b28b",
+    "review_id": "baostock-510300-retrospective-h1-2026/v1",
+    "state": "no_input",
+    "view_context_id": null
+  },
+  "purpose": "synthetic API parser/UI fixtures only; no approved source or real registration claim",
+  "ready": {
+    "candidate": {
+      "availability_policy": "assume_after_close",
+      "basis": {
+        "bar_count": 3,
+        "captured_from": "2026-10-11T06:36:06.952614+00:00",
+        "captured_through": "2026-10-11T06:36:06.952614+00:00",
+        "execution_model": "daily_open_proxy",
+        "label": "\u6caa\u6df1300ETF \u00b7 2026\u4e0a\u534a\u5e74 \u00b7 \u771f\u5b9e\u4ef7\u683c\u53d7\u9650\u7814\u7a76",
+        "price_basis": "unadjusted",
+        "source_refs": [
+          "https://www.baostock.com/mainContent?file=stockKData.md",
+          "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/10824490/files/dcbe58edb194451d93f19b1f7dd8fb4c.docx",
+          "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-11-24/510300_20251124_ZZ6T.pdf",
+          "https://www.sse.com.cn/assortment/fund/etf/question/c/c_20240118_5734755.shtml",
+          "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+          "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-29/510300_20260829_2Q86.pdf",
+          "docs/baostock-execution-review.md"
+        ],
+        "unknown_publication_count": 3
+      },
+      "corporate_action_coverage": {
+        "complete": true,
+        "ends_at": "2026-06-30T16:00:00+00:00",
+        "evidence_hash": "e4fa43f175852006d5121e3c39dcbd1ab0bbfc019d31c7e95c5daa4305a4b28b",
+        "starts_at": "2026-02-01T16:00:00+00:00"
+      },
+      "currency": "CNY",
+      "data_mode": "real",
+      "decision_delay_minutes": 180,
+      "derived_export_allowed": false,
+      "end_at": "2026-06-30T10:00:00+00:00",
+      "label": "\u6caa\u6df1300ETF \u00b7 2026\u4e0a\u534a\u5e74 \u00b7 \u771f\u5b9e\u4ef7\u683c\u53d7\u9650\u7814\u7a76",
+      "rules": {
+        "buy_fee_rate": "0.0003",
+        "buy_tax_rate": "0",
+        "cash_buffer": "100",
+        "currency": "CNY",
+        "cutoff_minutes": 15,
+        "lot_size": "100",
+        "max_order_quantity": "1000000",
+        "minimum_fee": "5",
+        "money_quantum": "0.01",
+        "participation": "0.01",
+        "sell_fee_rate": "0.0003",
+        "sell_tax_rate": "0",
+        "slippage_bps": "5",
+        "tick_size": "0.001"
+      },
+      "snapshot_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "start_at": "2026-02-02T10:00:00+00:00",
+      "warmup_start": "2026-01-05"
+    },
+    "checked_at": "2026-10-24T00:00:00+00:00",
+    "contract": "backtest-dataset-preparation/v1",
+    "dataset_id": "880b1c205107c21ee598fdd3b372bf35bcf961825e41a0439e71668e298bce5a",
+    "instrument_id": "XSHG:510300",
+    "reason_code": null,
+    "release_id": "f166bc83-de8e-43d9-bddf-b702c0daaccc",
+    "review_hash": "e4fa43f175852006d5121e3c39dcbd1ab0bbfc019d31c7e95c5daa4305a4b28b",
+    "review_id": "baostock-510300-retrospective-h1-2026/v1",
+    "state": "ready",
+    "view_context_id": "v1:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc:none:7"
+  },
+  "registration": {
+    "contract": "backtest-dataset-registration/v1",
+    "dataset": {
+      "availability_policy": "assume_after_close",
+      "basis": {
+        "bar_count": 3,
+        "captured_from": "2026-10-11T06:36:06.952614+00:00",
+        "captured_through": "2026-10-11T06:36:06.952614+00:00",
+        "execution_model": "daily_open_proxy",
+        "label": "\u6caa\u6df1300ETF \u00b7 2026\u4e0a\u534a\u5e74 \u00b7 \u771f\u5b9e\u4ef7\u683c\u53d7\u9650\u7814\u7a76",
+        "price_basis": "unadjusted",
+        "source_refs": [
+          "https://www.baostock.com/mainContent?file=stockKData.md",
+          "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/10824490/files/dcbe58edb194451d93f19b1f7dd8fb4c.docx",
+          "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-11-24/510300_20251124_ZZ6T.pdf",
+          "https://www.sse.com.cn/assortment/fund/etf/question/c/c_20240118_5734755.shtml",
+          "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+          "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-29/510300_20260829_2Q86.pdf",
+          "docs/baostock-execution-review.md"
+        ],
+        "unknown_publication_count": 3
+      },
+      "corporate_action_coverage": {
+        "complete": true,
+        "ends_at": "2026-06-30T16:00:00+00:00",
+        "evidence_hash": "e4fa43f175852006d5121e3c39dcbd1ab0bbfc019d31c7e95c5daa4305a4b28b",
+        "starts_at": "2026-02-01T16:00:00+00:00"
+      },
+      "created_at": "2026-10-24T00:00:00+00:00",
+      "currency": "CNY",
+      "data_mode": "real",
+      "decision_delay_minutes": 180,
+      "derived_export_allowed": false,
+      "end_at": "2026-06-30T10:00:00+00:00",
+      "id": "880b1c205107c21ee598fdd3b372bf35bcf961825e41a0439e71668e298bce5a",
+      "instrument_id": "XSHG:510300",
+      "label": "\u6caa\u6df1300ETF \u00b7 2026\u4e0a\u534a\u5e74 \u00b7 \u771f\u5b9e\u4ef7\u683c\u53d7\u9650\u7814\u7a76",
+      "rules": {
+        "buy_fee_rate": "0.0003",
+        "buy_tax_rate": "0",
+        "cash_buffer": "100",
+        "currency": "CNY",
+        "cutoff_minutes": 15,
+        "lot_size": "100",
+        "max_order_quantity": "1000000",
+        "minimum_fee": "5",
+        "money_quantum": "0.01",
+        "participation": "0.01",
+        "sell_fee_rate": "0.0003",
+        "sell_tax_rate": "0",
+        "slippage_bps": "5",
+        "tick_size": "0.001"
+      },
+      "start_at": "2026-02-02T10:00:00+00:00"
+    },
+    "release_id": "f166bc83-de8e-43d9-bddf-b702c0daaccc",
+    "view_context_id": "v1:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc:none:7"
+  },
+  "request": {
+    "expected_dataset_id": "880b1c205107c21ee598fdd3b372bf35bcf961825e41a0439e71668e298bce5a",
+    "release_id": "f166bc83-de8e-43d9-bddf-b702c0daaccc",
+    "review_hash": "e4fa43f175852006d5121e3c39dcbd1ab0bbfc019d31c7e95c5daa4305a4b28b",
+    "view_context_id": "v1:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc:none:7"
+  }
+}

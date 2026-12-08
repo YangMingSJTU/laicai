@@ -1,0 +1,47 @@
+.ba-section {
+  min-width: 0;
+}
+.ba-context {
+  margin-top: 17px;
+}
+.ba-order-summary {
+  margin-top: 20px;
+}
+.ba-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 23px 0 17px;
+}
+.ba-metrics dt,
+.ba-metrics p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.ba-metrics dd {
+  margin: 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+.ba-boundary {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.ba-linked details {
+  margin-top: 18px;
+}
+@media (max-width: 600px) {
+  .ba-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .ba-metrics > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .ba-metrics dd {
+    font-size: 22px;
+  }
+}

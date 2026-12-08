@@ -1,0 +1,24 @@
+.access-audit-panel {
+  flex: 1 0 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.access-audit-panel .access-audit-panel-toggle,
+.access-audit-panel [role='alert'] > .button {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.access-audit-panel .access-audit-panel-toggle {
+  width: 100%;
+  justify-content: flex-start;
+}
+.access-audit-panel-toggle > svg:last-child {
+  margin-left: auto;
+}
+.access-audit-panel p {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,43 @@
+{
+  "fixture_kind": "bounded-real-public-source-projection/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GPGK_GBJG_C&isPagination=false&COMPANY_CODE=600519",
+  "received_at": "2026-10-20T06:40:41.178658+00:00",
+  "source_raw_sha256": "998e04dbcee03ec2ccc6f1209351387cd75b186d696aec2ac3cf0a3d8a35d402",
+  "projection_notice": "Selected response keys only. source_raw_sha256 covers the original HTTP response bytes, not this projection. No historical completeness or current-value guarantee.",
+  "body": {
+    "actionErrors": [],
+    "actionMessages": [],
+    "fieldErrors": {},
+    "isPagination": "false",
+    "sqlId": "COMMON_SSE_CP_GPJCTPZ_GPLB_GPGK_GBJG_C",
+    "result": [
+      {
+        "TOTAL_DOMESTIC_VOL": "125008.16",
+        "A_LIMIT_VOL": "0.00",
+        "TRADE_DATE": "20261019",
+        "B_VOL": "0.00",
+        "SPECIAL_VOL": "-",
+        "TOTAL_UNLIMIT_VOL": "125008.16",
+        "A_UNLIMIT_VOL": "125008.16",
+        "CDR_VOL": "0.00"
+      }
+    ],
+    "pageHelp": {
+      "beginPage": 1,
+      "cacheSize": 5,
+      "data": null,
+      "endDate": null,
+      "endPage": null,
+      "objectResult": null,
+      "pageCount": null,
+      "pageNo": 1,
+      "pageSize": 10,
+      "pageSizeWithOutLimit": 10,
+      "searchDate": null,
+      "sort": null,
+      "startDate": null,
+      "total": 0
+    }
+  }
+}

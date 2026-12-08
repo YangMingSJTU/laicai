@@ -1,0 +1,36 @@
+.sa-resume-operation {
+  width: 100%;
+  max-width: 960px;
+}
+.sa-resume-operation h2 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.sa-resume-operation p {
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+.sa-resume-operation code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.sa-resume-operation .button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+.sa-resume-receipt {
+  margin: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.sa-resume-receipt summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+}

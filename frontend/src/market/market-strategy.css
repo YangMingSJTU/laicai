@@ -1,0 +1,193 @@
+.msc-card,
+.msc-history {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.msc-selector {
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.msc-selector > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.msc-selector select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 12px;
+}
+.msc-selector select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.msc-directory {
+  padding-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.msc-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.msc-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.msc-title h2 {
+  min-width: 0;
+  font-size: 18px;
+}
+.msc-title .badge {
+  flex-shrink: 0;
+}
+.msc-status {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.msc-core {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin: 18px 0;
+}
+.msc-core dt,
+.msc-times dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+.msc-core dd {
+  margin-top: 3px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.msc-explanation,
+.msc-observation > p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.msc-times {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+}
+.msc-times > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 7px;
+}
+.msc-times dd {
+  font-size: 11px;
+  min-width: 0;
+}
+.msc-caption,
+.msc-notice,
+.msc-warning {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.msc-caption {
+  margin-top: 9px;
+}
+.msc-warning {
+  color: var(--positive);
+  margin-top: 9px;
+}
+.msc-notice {
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+}
+.msc-notice[role='alert'] {
+  color: var(--positive);
+}
+.msc-records {
+  list-style: none;
+  padding: 0;
+}
+.msc-observation {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.msc-record-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.msc-observation summary,
+.msc-context summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 36px;
+  color: var(--primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.msc-observation details {
+  margin-top: 8px;
+}
+.msc-observation details > p,
+.msc-context {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.msc-evidence {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  background: var(--background);
+  border-radius: 7px;
+}
+.msc-evidence > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 11px;
+}
+.msc-evidence dt {
+  color: var(--muted);
+}
+.msc-evidence dd {
+  min-width: 0;
+}
+.msc-source {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.msc-context {
+  margin-top: 12px;
+}
+@media (max-width: 639px) {
+  .msc-selector select,
+  .msc-check,
+  .msc-observation summary,
+  .msc-context summary {
+    min-height: 44px;
+  }
+  .msc-evidence > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

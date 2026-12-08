@@ -1,0 +1,101 @@
+.incident-timeline {
+  margin-top: 10px;
+  min-width: 0;
+}
+.incident-timeline-toggle.button {
+  padding-left: 0;
+  min-height: 36px;
+  color: var(--primary);
+  font-size: 12px;
+}
+.incident-timeline-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.incident-timeline-content {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.incident-timeline-boundary,
+.incident-timeline-reading,
+.incident-timeline-time,
+.incident-timeline-pagination > p,
+.incident-timeline-warning {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.incident-timeline-reading {
+  margin-top: 10px;
+}
+.incident-timeline-events {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.incident-timeline-events > li {
+  position: relative;
+  padding: 14px 0 14px 16px;
+  border-left: 1px solid var(--border);
+}
+.incident-timeline-events > li::before {
+  position: absolute;
+  top: 21px;
+  left: -3px;
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.incident-timeline-event-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.incident-timeline-event-heading h5 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.incident-timeline-event-heading > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.incident-timeline-time,
+.incident-timeline-warning {
+  margin-top: 5px;
+}
+.incident-timeline-warning {
+  color: var(--positive);
+}
+.incident-timeline-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 639px) {
+  .incident-timeline-toggle.button {
+    min-height: 44px;
+  }
+  .incident-timeline-content {
+    padding: 12px;
+  }
+  .incident-timeline-events > li {
+    padding-left: 12px;
+  }
+  .incident-timeline-pagination {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .incident-timeline .incident-evidence dl {
+    padding: 10px;
+  }
+}

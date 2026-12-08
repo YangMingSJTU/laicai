@@ -1,0 +1,35 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies and build products
+node_modules/
+dist/
+dist-public/
+.public-build-*/
+.dist-public-previous-*/
+.venv/
+.tools/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+*.tsbuildinfo
+
+# Disposable verification output (curated screenshots live in docs/assets/)
+artifacts/
+tmp/
+test-results/
+research-live-results/
+research-live-skip-results/
+strategy-live-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db

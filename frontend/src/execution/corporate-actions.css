@@ -1,0 +1,125 @@
+.ca-section {
+  min-width: 0;
+}
+.ca-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background: #f6f8fb;
+  padding: 11px 13px;
+  margin: 18px 0;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.ca-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 21px 0 16px;
+}
+.ca-metrics dt,
+.ca-metrics p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.ca-metrics dd {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.ca-item {
+  padding: 22px 0 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  min-width: 0;
+}
+.ca-item strong {
+  font-size: 13px;
+}
+.ca-date {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 14px;
+}
+.ca-item-summary {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 13px 0;
+  overflow-wrap: anywhere;
+}
+.ca-item .ca-blocked {
+  background: #fff5df;
+  color: #805b22;
+}
+.ca-timeline {
+  list-style: none;
+  margin: 17px 0;
+  padding-left: 13px;
+}
+.ca-timeline li {
+  border-left: 1px solid var(--border);
+  padding: 0 0 23px 20px;
+  position: relative;
+}
+.ca-timeline li:last-child {
+  padding-bottom: 6px;
+}
+.ca-timeline li::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #dfe6ef;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  left: -7px;
+  top: 2px;
+}
+.ca-timeline .ca-booked::before {
+  background: #5c87c9;
+}
+.ca-timeline p,
+.ca-timeline small,
+.ca-timeline span {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ca-timeline p {
+  margin-top: 5px;
+}
+.ca-source {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.ca-more {
+  margin: 17px 0;
+}
+.ca-more button {
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .ca-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .ca-metrics > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .ca-metrics dd {
+    font-size: 22px;
+  }
+  .ca-date {
+    display: block;
+    margin: 6px 0 0;
+  }
+  .ca-context {
+    gap: 5px 11px;
+  }
+}

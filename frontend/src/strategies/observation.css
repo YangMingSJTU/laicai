@@ -1,0 +1,243 @@
+.so-release {
+  max-width: 420px;
+}
+.so-runtime {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.so-runtime > div {
+  min-width: 0;
+  padding: 20px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.so-runtime > div:nth-child(2) {
+  background: #f2f7f7;
+  border-color: #d8e6e4;
+}
+.so-runtime span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.so-runtime strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.so-runtime p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.so-runtime small {
+  display: block;
+  margin-top: 8px;
+  color: #8b6c32;
+  line-height: 1.7;
+}
+.so-controls {
+  margin: 18px 0;
+}
+.so-fixture {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #fff8e9;
+  color: #8b6c32;
+  border-radius: 9px;
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.so-fixture svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.so-fixture strong {
+  display: block;
+}
+.so-history {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.so-history-heading,
+.so-record-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.so-history-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.so-history-heading .sw-note {
+  margin-top: 6px;
+}
+.so-records {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.so-record {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.so-record-heading > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.so-record-heading strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.so-kind {
+  color: var(--muted);
+  font-size: 11px;
+}
+.so-explanation {
+  margin: 12px 0 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.so-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.so-metrics dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.so-metrics dd {
+  margin: 7px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.so-details {
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.so-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 3px 0;
+}
+.so-details summary:hover {
+  color: var(--foreground);
+}
+.so-details[open] > summary {
+  margin-bottom: 16px;
+}
+.so-details .sw-readonly-grid {
+  margin-top: 12px;
+}
+.so-calculation-heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.so-sources {
+  margin: 18px 0;
+  padding: 16px;
+  background: #f7f9fc;
+  border-radius: 8px;
+}
+.so-source {
+  margin-top: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.so-source strong {
+  font-size: 12px;
+}
+.so-source ul {
+  margin: 8px 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.so-source a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.so-source small {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 10px;
+}
+.so-new-record,
+.so-boundary-note {
+  padding: 11px 14px;
+  background: #f2f7f7;
+  border-radius: 7px;
+  color: #426f69;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.so-limitations {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+@media (max-width: 1100px) {
+  .so-runtime {
+    grid-template-columns: 1fr 1fr;
+  }
+  .so-runtime > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .so-runtime {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .so-runtime > div {
+    padding: 16px;
+  }
+  .so-runtime strong {
+    margin-top: 8px;
+    font-size: 19px;
+  }
+  .so-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .so-record {
+    padding: 16px;
+  }
+  .so-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .so-metrics dd {
+    font-size: 18px;
+  }
+}

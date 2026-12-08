@@ -1,0 +1,41 @@
+.restore-preview-banner {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.restore-preview-banner strong {
+  font-size: 16px;
+}
+.restore-preview-banner p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.restore-preview-banner summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.restore-preview-banner dl {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0;
+}
+.restore-preview-banner dl > div {
+  display: grid;
+  gap: 4px;
+}
+.restore-preview-banner dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.restore-preview-banner dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,119 @@
+.esr-reference {
+  margin-top: 15px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.esr-reference > summary,
+.esr-evidence > summary {
+  min-height: 44px;
+  padding: 12px 0 8px;
+  color: var(--primary);
+  cursor: pointer;
+}
+.esr-reference summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.esr-body {
+  min-width: 0;
+}
+.esr-limits {
+  margin-bottom: 15px;
+  color: var(--muted);
+}
+.esr-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+}
+.esr-heading h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.esr-heading span {
+  font-size: 11px;
+}
+.esr-segments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.esr-segments > div {
+  min-width: 0;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.esr-segments dt {
+  font-size: 11px;
+}
+.esr-segments dd {
+  color: var(--foreground);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.esr-calendar,
+.esr-message {
+  margin: 10px 0;
+}
+.esr-error {
+  color: var(--positive);
+}
+.esr-evidence {
+  margin-top: 8px;
+}
+.esr-clocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 10px 0 15px;
+  font-size: 11px;
+}
+.esr-clocks > div {
+  min-width: 0;
+}
+.esr-clocks dd {
+  color: var(--foreground);
+}
+.esr-hash {
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+.esr-sources {
+  padding-left: 20px;
+  font-size: 11px;
+}
+.esr-sources li {
+  padding: 8px 0;
+}
+.esr-sources a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+.esr-reread.button {
+  min-height: 44px;
+  padding-left: 0;
+}
+.esr-note {
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .esr-segments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .esr-clocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .esr-segments > div {
+    padding: 10px 8px;
+  }
+}

@@ -1,0 +1,3382 @@
+{
+  "contract": "stock-classifications/v1",
+  "generated_at": "2026-12-08T08:31:19.821647Z",
+  "stocks": [
+    {
+      "instrument_id": "STOCK:SH.600028",
+      "name": "中国石化",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "石油和天然气开采业",
+        "code": "B07",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:46.545828Z",
+        "response_sha256": "a703fb39236b0f6b1c2e6577d74ae0a6091c88a15b44a1a8a25ddafb14fc9152"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0603",
+            "name": "页岩气"
+          },
+          {
+            "id": "BK0843",
+            "name": "天然气"
+          },
+          {
+            "id": "BK0864",
+            "name": "氢能源"
+          },
+          {
+            "id": "BK0966",
+            "name": "碳交易"
+          },
+          {
+            "id": "BK1017",
+            "name": "资源开采概念"
+          },
+          {
+            "id": "BK1649",
+            "name": "油气资源"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:46.049680Z",
+        "response_sha256": [
+          "bd5e55b77969151097d9cf4a395d6e2b864e3603a8042f61fa85147f5af800cb",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600030",
+      "name": "中信证券",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "资本市场服务",
+        "code": "J67",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:47.625937Z",
+        "response_sha256": "f2a948a8b509dda60271621856b868cce90aa114cec26f19f351ceb1941a77f4"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK0524",
+            "name": "期货概念"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0549",
+            "name": "深圳特区"
+          },
+          {
+            "id": "BK0711",
+            "name": "券商概念"
+          },
+          {
+            "id": "BK0854",
+            "name": "华为概念"
+          },
+          {
+            "id": "BK1107",
+            "name": "科创板做市商"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:46.621899Z",
+        "response_sha256": [
+          "71a50243e83e6718b4b19688942f9f36030868e16ec673cd08d55c2f61fe04b6",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600031",
+      "name": "三一重工",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "专用设备制造业",
+        "code": "C35",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:48.764049Z",
+        "response_sha256": "dee1214e896c66c5acbfb7fa21c0bb8f6668bb01f3901571bc7a64fb5e4141b9"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0900",
+            "name": "新能源车"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0808",
+            "name": "军民融合"
+          },
+          {
+            "id": "BK0832",
+            "name": "工业互联网"
+          },
+          {
+            "id": "BK0991",
+            "name": "工程机械概念"
+          },
+          {
+            "id": "BK1192",
+            "name": "雅下水电概念"
+          },
+          {
+            "id": "BK1762",
+            "name": "高端装备"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:47.189661Z",
+        "response_sha256": [
+          "2cbc5d6727ea3abd2ae712dde308beab8475abf48945b15c3d2b69b080a381c7",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600036",
+      "name": "招商银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:50.058878Z",
+        "response_sha256": "828cddc8f9bb3eacec76222116da0aaee2b8cd545a38fbc53d17f7b9bc61947b"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK0549",
+            "name": "深圳特区"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:47.790737Z",
+        "response_sha256": [
+          "12a407d471027e9de1249a00dce7fe45801e10ab1f434703ffb8e4daa6ad95dc",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600050",
+      "name": "中国联通",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电信、广播电视和卫星传输服务",
+        "code": "I63",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:51.103972Z",
+        "response_sha256": "fdfdeb97a166b701ae8b8a6076f37a0642ec44983caf8436cf0f09ba5d636a63"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0554",
+            "name": "物联网"
+          },
+          {
+            "id": "BK0556",
+            "name": "移动支付"
+          },
+          {
+            "id": "BK0634",
+            "name": "大数据"
+          },
+          {
+            "id": "BK0689",
+            "name": "阿里概念"
+          },
+          {
+            "id": "BK0710",
+            "name": "量子科技"
+          },
+          {
+            "id": "BK0714",
+            "name": "5G概念"
+          },
+          {
+            "id": "BK0854",
+            "name": "华为概念"
+          },
+          {
+            "id": "BK0859",
+            "name": "超清视频"
+          },
+          {
+            "id": "BK0897",
+            "name": "IPv6"
+          },
+          {
+            "id": "BK0915",
+            "name": "WiFi"
+          },
+          {
+            "id": "BK0921",
+            "name": "卫星互联网"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK0964",
+            "name": "6G概念"
+          },
+          {
+            "id": "BK1047",
+            "name": "数据安全"
+          },
+          {
+            "id": "BK1064",
+            "name": "东数西算"
+          },
+          {
+            "id": "BK1135",
+            "name": "数据要素"
+          },
+          {
+            "id": "BK1650",
+            "name": "通信技术"
+          },
+          {
+            "id": "BK1792",
+            "name": "算力租赁"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:48.359911Z",
+        "response_sha256": [
+          "2ff41873d0b96c8951d5895aa8bdb2babe9bac54220b4dce5ca1bca3c97d8efe",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600089",
+      "name": "特变电工",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电气机械和器材制造业",
+        "code": "C38",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:52.218530Z",
+        "response_sha256": "ddaf19d84604825e3760059422bbeafc29169f6d65aa95846e9e289f29e436bb"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0493",
+            "name": "新能源"
+          },
+          {
+            "id": "BK0588",
+            "name": "光伏概念"
+          },
+          {
+            "id": "BK0492",
+            "name": "煤化工概念"
+          },
+          {
+            "id": "BK0547",
+            "name": "黄金概念"
+          },
+          {
+            "id": "BK0577",
+            "name": "核能核电"
+          },
+          {
+            "id": "BK0581",
+            "name": "智能电网"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0595",
+            "name": "风能"
+          },
+          {
+            "id": "BK0601",
+            "name": "海工装备"
+          },
+          {
+            "id": "BK0623",
+            "name": "海洋经济"
+          },
+          {
+            "id": "BK0700",
+            "name": "充电桩"
+          },
+          {
+            "id": "BK0813",
+            "name": "雄安新区"
+          },
+          {
+            "id": "BK0918",
+            "name": "特高压"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK0989",
+            "name": "储能概念"
+          },
+          {
+            "id": "BK1087",
+            "name": "超超临界发电"
+          },
+          {
+            "id": "BK1647",
+            "name": "电网概念"
+          },
+          {
+            "id": "BK1778",
+            "name": "硅能源"
+          },
+          {
+            "id": "BK1779",
+            "name": "柔性直流输电"
+          },
+          {
+            "id": "BK1794",
+            "name": "智算中心（AIDC）"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:48.923295Z",
+        "response_sha256": [
+          "2a4ee32925ac333fbabac2ace3751d15e507d67d06b1c207ce179d991143f2a0",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600111",
+      "name": "北方稀土",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "有色金属冶炼和压延加工业",
+        "code": "C32",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:53.703274Z",
+        "response_sha256": "d6f43d14a8aa44c32c533f55a5faf73ea62e8bf9993a26f29b235b55b3d386bd"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0574",
+            "name": "锂电池概念"
+          },
+          {
+            "id": "BK0519",
+            "name": "稀缺资源"
+          },
+          {
+            "id": "BK0523",
+            "name": "新材料"
+          },
+          {
+            "id": "BK0578",
+            "name": "稀土永磁"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0695",
+            "name": "小金属概念"
+          },
+          {
+            "id": "BK1648",
+            "name": "电池技术"
+          },
+          {
+            "id": "BK1790",
+            "name": "金属回收"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:49.495211Z",
+        "response_sha256": [
+          "2fce6573627385b3b71046d069530ea30c81dbcf6549b5d87464204b813e0539",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600150",
+      "name": "中国船舶",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "铁路、船舶、航空航天和其他运输设备制造业",
+        "code": "C37",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:54.757281Z",
+        "response_sha256": "0bcb476e6faa168df73c5549dfb4a728c246c93618d7a6ee4f609b93edeb00cb"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0429",
+            "name": "交运设备"
+          },
+          {
+            "id": "BK0490",
+            "name": "军工"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0595",
+            "name": "风能"
+          },
+          {
+            "id": "BK0601",
+            "name": "海工装备"
+          },
+          {
+            "id": "BK0623",
+            "name": "海洋经济"
+          },
+          {
+            "id": "BK0697",
+            "name": "IPO受益"
+          },
+          {
+            "id": "BK0715",
+            "name": "航母概念"
+          },
+          {
+            "id": "BK0729",
+            "name": "船舶制造"
+          },
+          {
+            "id": "BK0808",
+            "name": "军民融合"
+          },
+          {
+            "id": "BK1181",
+            "name": "并购重组概念"
+          },
+          {
+            "id": "BK1762",
+            "name": "高端装备"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:50.270522Z",
+        "response_sha256": [
+          "cece0d3cc78b245e58a874b2cbffcde4c5cfb15ca0655ab9eb9311d1ce3c513a",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600183",
+      "name": "生益科技",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:55.834894Z",
+        "response_sha256": "11cc24ccf7b68976ddda326b62460a6e235f6b85045720ceb7eed72a71987ede"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0714",
+            "name": "5G概念"
+          },
+          {
+            "id": "BK0854",
+            "name": "华为概念"
+          },
+          {
+            "id": "BK0877",
+            "name": "PCB"
+          },
+          {
+            "id": "BK1137",
+            "name": "存储芯片"
+          },
+          {
+            "id": "BK1650",
+            "name": "通信技术"
+          },
+          {
+            "id": "BK1783",
+            "name": "汽车电子"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:50.856899Z",
+        "response_sha256": [
+          "cf8d1421a26dbe488e63eed9f8968bb5d41e335db98b9bde3eb93c3039ad38b1",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600276",
+      "name": "恒瑞医药",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "医药制造业",
+        "code": "C27",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:56.931152Z",
+        "response_sha256": "de46890e6197cc0222e849ecd8c36c97add7c0533f6b86c8a73d4c092d1d722f"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0615",
+            "name": "中药概念"
+          },
+          {
+            "id": "BK0668",
+            "name": "医疗器械概念"
+          },
+          {
+            "id": "BK0698",
+            "name": "免疫治疗"
+          },
+          {
+            "id": "BK0870",
+            "name": "单抗概念"
+          },
+          {
+            "id": "BK1106",
+            "name": "创新药"
+          },
+          {
+            "id": "BK1146",
+            "name": "减肥药"
+          },
+          {
+            "id": "BK1773",
+            "name": "智能医疗"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:51.419666Z",
+        "response_sha256": [
+          "8a9f0d49c2545d79cacaacb853b5b5ab695fa4486b99a4aa33e691f3f8eff7b5",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600309",
+      "name": "万华化学",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "化学原料和化学制品制造业",
+        "code": "C26",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:57.986722Z",
+        "response_sha256": "7d93efb143ebc3b715000a84cb0f08acda814e5bef331353cd38fe8036b4c65f"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0574",
+            "name": "锂电池概念"
+          },
+          {
+            "id": "BK0492",
+            "name": "煤化工概念"
+          },
+          {
+            "id": "BK0506",
+            "name": "创投"
+          },
+          {
+            "id": "BK0512",
+            "name": "化工原料"
+          },
+          {
+            "id": "BK0523",
+            "name": "新材料"
+          },
+          {
+            "id": "BK1011",
+            "name": "环氧丙烷"
+          },
+          {
+            "id": "BK1648",
+            "name": "电池技术"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:51.987011Z",
+        "response_sha256": [
+          "b606a6d426146263f4c56da01cbf3158782c04170ef8bd05388545edbadd313b",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600406",
+      "name": "国电南瑞",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "软件和信息技术服务业",
+        "code": "I65",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:51:59.061854Z",
+        "response_sha256": "6de3aba734f19d8410f9fc3f61c0b39712cdca0cbc84f328babe5aec43f2ff55"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1003",
+            "name": "抽水蓄能"
+          },
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK0493",
+            "name": "新能源"
+          },
+          {
+            "id": "BK0588",
+            "name": "光伏概念"
+          },
+          {
+            "id": "BK0494",
+            "name": "节能环保"
+          },
+          {
+            "id": "BK0577",
+            "name": "核能核电"
+          },
+          {
+            "id": "BK0581",
+            "name": "智能电网"
+          },
+          {
+            "id": "BK0700",
+            "name": "充电桩"
+          },
+          {
+            "id": "BK0710",
+            "name": "量子科技"
+          },
+          {
+            "id": "BK0721",
+            "name": "PPP模式"
+          },
+          {
+            "id": "BK0918",
+            "name": "特高压"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK0958",
+            "name": "虚拟电厂"
+          },
+          {
+            "id": "BK0985",
+            "name": "换电概念"
+          },
+          {
+            "id": "BK0989",
+            "name": "储能概念"
+          },
+          {
+            "id": "BK1048",
+            "name": "IGBT概念"
+          },
+          {
+            "id": "BK1647",
+            "name": "电网概念"
+          },
+          {
+            "id": "BK1779",
+            "name": "柔性直流输电"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:52.586926Z",
+        "response_sha256": [
+          "2005c4f0bf3ed5aa126240bba944d40c545a3e84e37a1d28f69f93b733aa21d5",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600519",
+      "name": "贵州茅台",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "酒、饮料和精制茶制造业",
+        "code": "C15",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:00.152788Z",
+        "response_sha256": "5377f9bbcf176427599c3f10038190f8bfe119611ca14f07d4b37b35bb605925"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0896",
+            "name": "白酒"
+          },
+          {
+            "id": "BK0811",
+            "name": "超级品牌"
+          },
+          {
+            "id": "BK0477",
+            "name": "酿酒概念"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0665",
+            "name": "电商概念"
+          },
+          {
+            "id": "BK0834",
+            "name": "乡村振兴"
+          },
+          {
+            "id": "BK1653",
+            "name": "味蕾经济"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:53.138806Z",
+        "response_sha256": [
+          "036d5bb0f8c275ea949a8bab54c8cae623bb07884a4c6fbfcc7e3191744e8606",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600760",
+      "name": "中航沈飞",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "铁路、船舶、航空航天和其他运输设备制造业",
+        "code": "C37",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:01.266091Z",
+        "response_sha256": "afa2fa030b94e29bae15526e2135c14140ea017174e6376b5aca527e019823be"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0429",
+            "name": "交运设备"
+          },
+          {
+            "id": "BK0480",
+            "name": "航天航空"
+          },
+          {
+            "id": "BK0490",
+            "name": "军工"
+          },
+          {
+            "id": "BK0667",
+            "name": "安防概念"
+          },
+          {
+            "id": "BK0704",
+            "name": "无人机"
+          },
+          {
+            "id": "BK0808",
+            "name": "军民融合"
+          },
+          {
+            "id": "BK0814",
+            "name": "大飞机"
+          },
+          {
+            "id": "BK1762",
+            "name": "高端装备"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:53.708661Z",
+        "response_sha256": [
+          "ceeff5190652a5f783d4ac0e617ec172d85c0915137443d5eee7d1798c48a942",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600809",
+      "name": "山西汾酒",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "酒、饮料和精制茶制造业",
+        "code": "C15",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:02.317916Z",
+        "response_sha256": "09b0f12155292ce50bbf427c7afcc184f5a05079acc334e2fa0e1984b9ab17cd"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0896",
+            "name": "白酒"
+          },
+          {
+            "id": "BK0477",
+            "name": "酿酒概念"
+          },
+          {
+            "id": "BK1653",
+            "name": "味蕾经济"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:54.312272Z",
+        "response_sha256": [
+          "9d19475c2f46de0a8e9f034b849585f0e344a99aaa701aeb8f0a37f4f547fd30",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600887",
+      "name": "伊利股份",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "食品制造业",
+        "code": "C14",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:04.000796Z",
+        "response_sha256": "fa1d426530f8526895189d0c5722b1c8fd9e79f4674363fdde21d586368dc7a9"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0811",
+            "name": "超级品牌"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0653",
+            "name": "养老概念"
+          },
+          {
+            "id": "BK0664",
+            "name": "婴童概念"
+          },
+          {
+            "id": "BK0825",
+            "name": "新零售"
+          },
+          {
+            "id": "BK0892",
+            "name": "乳业"
+          },
+          {
+            "id": "BK1653",
+            "name": "味蕾经济"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:54.891244Z",
+        "response_sha256": [
+          "9be6b7be8d8826a2030aeabc2073dc3c7777c3cce3dc73ececadd786fb29c1a2",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600900",
+      "name": "长江电力",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电力、热力生产和供应业",
+        "code": "D44",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:05.572810Z",
+        "response_sha256": "cdcca3ddf1b62ed170ee44432a176263b6422a0c06fdfbbda47008a3808bb4e9"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1024",
+            "name": "绿色电力"
+          },
+          {
+            "id": "BK1003",
+            "name": "抽水蓄能"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0506",
+            "name": "创投"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0577",
+            "name": "核能核电"
+          },
+          {
+            "id": "BK0595",
+            "name": "风能"
+          },
+          {
+            "id": "BK0597",
+            "name": "水利建设"
+          },
+          {
+            "id": "BK0989",
+            "name": "储能概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:45:44.527391Z",
+        "response_sha256": [
+          "b4aac59139d26ce1aa7ac44f3d435dfb483bb941e2470e43f424a3b4710a2dd9",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.600930",
+      "name": "华电新能",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电力、热力生产和供应业",
+        "code": "D44",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:06.880293Z",
+        "response_sha256": "3ba2a05dcd838473b2e72dbd78a92048a88449dbe3e3bfdcaebc53dede8b62fb"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1024",
+            "name": "绿色电力"
+          },
+          {
+            "id": "BK0493",
+            "name": "新能源"
+          },
+          {
+            "id": "BK0588",
+            "name": "光伏概念"
+          },
+          {
+            "id": "BK0577",
+            "name": "核能核电"
+          },
+          {
+            "id": "BK0595",
+            "name": "风能"
+          },
+          {
+            "id": "BK0864",
+            "name": "氢能源"
+          },
+          {
+            "id": "BK0989",
+            "name": "储能概念"
+          },
+          {
+            "id": "BK1064",
+            "name": "东数西算"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:55.484513Z",
+        "response_sha256": [
+          "e64dcb9a7adc00622cb29c8c9fc91841721f27abe53652dd91370c13c002492e",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601012",
+      "name": "隆基绿能",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电气机械和器材制造业",
+        "code": "C38",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:07.964370Z",
+        "response_sha256": "c21b5e1f8d01fad0a848bbf9d783b9c1a6937e6cf8cb9fa20c9f16b4a0d7b210"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0493",
+            "name": "新能源"
+          },
+          {
+            "id": "BK0588",
+            "name": "光伏概念"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0644",
+            "name": "特斯拉概念"
+          },
+          {
+            "id": "BK0845",
+            "name": "百度概念"
+          },
+          {
+            "id": "BK0864",
+            "name": "氢能源"
+          },
+          {
+            "id": "BK0908",
+            "name": "HJT电池"
+          },
+          {
+            "id": "BK0989",
+            "name": "储能概念"
+          },
+          {
+            "id": "BK1094",
+            "name": "钙钛矿电池"
+          },
+          {
+            "id": "BK1148",
+            "name": "BC电池"
+          },
+          {
+            "id": "BK1197",
+            "name": "反内卷概念"
+          },
+          {
+            "id": "BK1778",
+            "name": "硅能源"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:56.051525Z",
+        "response_sha256": [
+          "acc85eb15acc0021e5df36b729b7141b0dcb06273623c4f383771aa146d90079",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601088",
+      "name": "中国神华",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "煤炭开采和洗选业",
+        "code": "B06",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:09.386994Z",
+        "response_sha256": "3b9ba733ce5933d265f47625f66e43fcd318d1087204c02eb0a80dfd7853ccda"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0492",
+            "name": "煤化工概念"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0519",
+            "name": "稀缺资源"
+          },
+          {
+            "id": "BK0592",
+            "name": "铁路基建"
+          },
+          {
+            "id": "BK1017",
+            "name": "资源开采概念"
+          },
+          {
+            "id": "BK1197",
+            "name": "反内卷概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:56.636752Z",
+        "response_sha256": [
+          "efa8241f07a2bbc69b03f7dc55cae238a58db34a2a2ea0df7e3e710eca4e7e4f",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601127",
+      "name": "赛力斯",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "汽车制造业",
+        "code": "C36",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:10.759908Z",
+        "response_sha256": "e055c438c9fd0210f905ae54573306463173c139484017a96cdf5ec7186e02fe"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0900",
+            "name": "新能源车"
+          },
+          {
+            "id": "BK0534",
+            "name": "成渝特区"
+          },
+          {
+            "id": "BK0554",
+            "name": "物联网"
+          },
+          {
+            "id": "BK0590",
+            "name": "西部大开发"
+          },
+          {
+            "id": "BK0689",
+            "name": "阿里概念"
+          },
+          {
+            "id": "BK0802",
+            "name": "智能驾驶"
+          },
+          {
+            "id": "BK0845",
+            "name": "百度概念"
+          },
+          {
+            "id": "BK0854",
+            "name": "华为概念"
+          },
+          {
+            "id": "BK0920",
+            "name": "车联网(车路云)"
+          },
+          {
+            "id": "BK0923",
+            "name": "抖音概念(字节概念)"
+          },
+          {
+            "id": "BK0924",
+            "name": "地摊经济"
+          },
+          {
+            "id": "BK0984",
+            "name": "华为汽车"
+          },
+          {
+            "id": "BK1029",
+            "name": "汽车整车"
+          },
+          {
+            "id": "BK1090",
+            "name": "机器人概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:57.202817Z",
+        "response_sha256": [
+          "e39158411648d16e9f09a6b02be779c6c7f59b48425157308ff23bee5478ddea",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601166",
+      "name": "兴业银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:11.907656Z",
+        "response_sha256": "44a78ebe9e9c74295a4960ab397b5c7da11af2794f886d4e717722444bd1dec8"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1785",
+            "name": "福建自贸区"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:57.750610Z",
+        "response_sha256": [
+          "cbcca70b28fff50d1f910f30b419843222d95a05b2fa2cbaf3345dd477efde63",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601211",
+      "name": "国泰海通",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "资本市场服务",
+        "code": "J67",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:13.285568Z",
+        "response_sha256": "85b07bbd8405de154c0154e253018a4fd2b44a54b8bbc7453f5528465c152f5e"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK0594",
+            "name": "长江三角"
+          },
+          {
+            "id": "BK0711",
+            "name": "券商概念"
+          },
+          {
+            "id": "BK1107",
+            "name": "科创板做市商"
+          },
+          {
+            "id": "BK1181",
+            "name": "并购重组概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:58.346620Z",
+        "response_sha256": [
+          "0463693d42bea3a1f9aee1adee265a0f1d625bca9bf3267bc899e637a8383d3e",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601288",
+      "name": "农业银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:15.017374Z",
+        "response_sha256": "26ba0f623ee401b0e181c8f2f5587a46b104ebe956f6724eed8bd210eebe9ce7"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:45:43.450625Z",
+        "response_sha256": [
+          "85272062d3d0bb31e9c96b3561ecf95525326689a638d82086911628260947aa",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601318",
+      "name": "中国平安",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "保险业",
+        "code": "J68",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:16.875985Z",
+        "response_sha256": "50f00e8aee12c9d3e7279cbd4fe40404be1124553f5ee88d1b06c03cd3deffe6"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK0514",
+            "name": "参股券商"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0549",
+            "name": "深圳特区"
+          },
+          {
+            "id": "BK0653",
+            "name": "养老概念"
+          },
+          {
+            "id": "BK0697",
+            "name": "IPO受益"
+          },
+          {
+            "id": "BK0835",
+            "name": "独角兽"
+          },
+          {
+            "id": "BK0837",
+            "name": "互联网医疗"
+          },
+          {
+            "id": "BK1773",
+            "name": "智能医疗"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:58.921671Z",
+        "response_sha256": [
+          "d459a97c6e75e9c7eed89680b98bb2e0c7f70d3c30738f1420513d0880ab86a0",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601328",
+      "name": "交通银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:18.037882Z",
+        "response_sha256": "53bc0728e37211ad63dfb8a1f72bbbf0cf267b6400660bfd05c700d3d5b2a03e"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0594",
+            "name": "长江三角"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:51:59.505337Z",
+        "response_sha256": [
+          "2f6ff9b0e79e1c279783f791e5af8368f23de7c190cb9bc4cb2dc4a03588edb0",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601398",
+      "name": "工商银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:19.238520Z",
+        "response_sha256": "8874b1ad629d9a584e4e205f2d3ad5d36b80738871088b6d264b156ff5c208b5"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0604",
+            "name": "参股保险"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:00.069093Z",
+        "response_sha256": [
+          "53562dc585c87554519a9db204546b9eca032127a56fc1cdbc8ca82f4eb0c183",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601600",
+      "name": "中国铝业",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "有色金属冶炼和压延加工业",
+        "code": "C32",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:20.401099Z",
+        "response_sha256": "d640e90666aebbddc2a82ba14c48498e4a1b9af09c9546a8f0b992e32cd065af"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0578",
+            "name": "稀土永磁"
+          },
+          {
+            "id": "BK0695",
+            "name": "小金属概念"
+          },
+          {
+            "id": "BK0877",
+            "name": "PCB"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:00.643995Z",
+        "response_sha256": [
+          "f264520fb862d977a09af01b94529adc8cd52c92c614d47ce1dc8b1834263fdf",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601601",
+      "name": "中国太保",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "保险业",
+        "code": "J68",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:21.839776Z",
+        "response_sha256": "406ef01d9ee6a28796f98246124daaa5091c7b1df11ecca9d97ebe4f26bb2fbd"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0594",
+            "name": "长江三角"
+          },
+          {
+            "id": "BK0653",
+            "name": "养老概念"
+          },
+          {
+            "id": "BK0937",
+            "name": "蚂蚁金服概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:01.224954Z",
+        "response_sha256": [
+          "aac5399bc638a6d71b95e1cb47190a1bba654677c4ac1891aaaa0cf5cfcd1253",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601628",
+      "name": "中国人寿",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "保险业",
+        "code": "J68",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:22.951679Z",
+        "response_sha256": "05731bae641cc86be85af6f58acd80948e1dfe250d5bcb95274cbc89c41ea8db"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0524",
+            "name": "期货概念"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0937",
+            "name": "蚂蚁金服概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:01.805050Z",
+        "response_sha256": [
+          "8b82816f0652b52a826da7c0163b18257df507fbf4e3470d6e2ecae63b70fb4a",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601658",
+      "name": "邮储银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:24.183619Z",
+        "response_sha256": "9bae88dae7ef383cdf6c436a9ba0f059ad9c9152d8aab1d665f240c047622271"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0937",
+            "name": "蚂蚁金服概念"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:02.384186Z",
+        "response_sha256": [
+          "7af8f6a661dcd4b76874dab102da3379417c19d952140afb50a49c38dca28158",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601668",
+      "name": "中国建筑",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "土木工程建筑业",
+        "code": "E48",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:25.321366Z",
+        "response_sha256": "8b1e3964bea5451f45892a1c7bcc1709c883e1147f3a465e9dcd858fb35837e8"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0425",
+            "name": "工程建设"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0721",
+            "name": "PPP模式"
+          },
+          {
+            "id": "BK0861",
+            "name": "数字孪生"
+          },
+          {
+            "id": "BK0945",
+            "name": "装配建筑"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:02.963506Z",
+        "response_sha256": [
+          "482260d4f049f9719fae497a103f1f9f78dd6615e818a6bb602ca8c14a65ecc5",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601688",
+      "name": "华泰证券",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "资本市场服务",
+        "code": "J67",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:26.491982Z",
+        "response_sha256": "e115dd7eb015bb434fe957a620ba59fc26505a513e47e94863c70de099938cd3"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK0525",
+            "name": "参股银行"
+          },
+          {
+            "id": "BK0711",
+            "name": "券商概念"
+          },
+          {
+            "id": "BK1107",
+            "name": "科创板做市商"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:03.531812Z",
+        "response_sha256": [
+          "ad1c1842cba66faef1e2e6955082ea745a00d558ff053b1e5afcb32dd60c392b",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601728",
+      "name": "中国电信",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "电信、广播电视和卫星传输服务",
+        "code": "I63",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:27.887726Z",
+        "response_sha256": "efe88769e3a9e90a02df708166aa3b2495b07ba52ba5c457870f2f085f86a486"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0579",
+            "name": "云计算"
+          },
+          {
+            "id": "BK0655",
+            "name": "网络安全"
+          },
+          {
+            "id": "BK0710",
+            "name": "量子科技"
+          },
+          {
+            "id": "BK0714",
+            "name": "5G概念"
+          },
+          {
+            "id": "BK0860",
+            "name": "边缘计算"
+          },
+          {
+            "id": "BK0921",
+            "name": "卫星互联网"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK1650",
+            "name": "通信技术"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:04.080792Z",
+        "response_sha256": [
+          "a8e314962757b5881062fd7cacd59a748e4402870f2f66912fc38e660fd70483",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601857",
+      "name": "中国石油",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "石油和天然气开采业",
+        "code": "B07",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:29.366356Z",
+        "response_sha256": "9aa0d3c855d529fa6dbdb0707bb00b89cae58361671a5b758acd551ada88f23d"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0603",
+            "name": "页岩气"
+          },
+          {
+            "id": "BK0604",
+            "name": "参股保险"
+          },
+          {
+            "id": "BK0843",
+            "name": "天然气"
+          },
+          {
+            "id": "BK1017",
+            "name": "资源开采概念"
+          },
+          {
+            "id": "BK1649",
+            "name": "油气资源"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:04.664291Z",
+        "response_sha256": [
+          "76907294ffa8be9ec436e9d9cc7c4c7c2a40d5d039837e2874b1f399ddf7bdb8",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601888",
+      "name": "中国中免",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "商务服务业",
+        "code": "L72",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:30.744746Z",
+        "response_sha256": "9c70d82590f1a4173bb34c955a9198c418d5b664dfbf04154be67737c17969af"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0485",
+            "name": "旅游酒店"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0665",
+            "name": "电商概念"
+          },
+          {
+            "id": "BK0692",
+            "name": "旅游概念"
+          },
+          {
+            "id": "BK0927",
+            "name": "免税概念"
+          },
+          {
+            "id": "BK0933",
+            "name": "退税商店"
+          },
+          {
+            "id": "BK1193",
+            "name": "海南自贸"
+          },
+          {
+            "id": "BK1655",
+            "name": "零售概念"
+          },
+          {
+            "id": "BK1765",
+            "name": "自由贸易港"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:05.239568Z",
+        "response_sha256": [
+          "c79d52a038e73d52fc6a7af9313e0482873b64e39ecd4b76f8a348a19eed6588",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601899",
+      "name": "紫金矿业",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "有色金属矿采选业",
+        "code": "B09",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:31.837570Z",
+        "response_sha256": "1f89d5cd96c667d0f8e4a5570955e04dc2026c1654fda826d064442bdfb4777a"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0519",
+            "name": "稀缺资源"
+          },
+          {
+            "id": "BK0547",
+            "name": "黄金概念"
+          },
+          {
+            "id": "BK0695",
+            "name": "小金属概念"
+          },
+          {
+            "id": "BK0812",
+            "name": "贬值受益"
+          },
+          {
+            "id": "BK1017",
+            "name": "资源开采概念"
+          },
+          {
+            "id": "BK1173",
+            "name": "锂矿概念"
+          },
+          {
+            "id": "BK1785",
+            "name": "福建自贸区"
+          },
+          {
+            "id": "BK1788",
+            "name": "金属锌"
+          },
+          {
+            "id": "BK1789",
+            "name": "金属铅"
+          },
+          {
+            "id": "BK1791",
+            "name": "金属铜"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:05.816230Z",
+        "response_sha256": [
+          "71a1396f8bc4252f2e3a6fde4ae4fa42083126ce17130a97775a3ded83cea6d5",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601919",
+      "name": "中远海控",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "水上运输业",
+        "code": "G55",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:32.925582Z",
+        "response_sha256": "ff5b8c2012f4606768080a47f17d3440fa160d1af047ad7b39978ea05dfcedfe"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0623",
+            "name": "海洋经济"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:06.394515Z",
+        "response_sha256": [
+          "fb8bb4365b41df6f4cd39326b68901c5c6d508fc8f0cddd5c60530bf310b241d",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.601988",
+      "name": "中国银行",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "货币金融服务",
+        "code": "J66",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:34.017451Z",
+        "response_sha256": "8c20f9e1e748d38d7e32978671ebf4f1f3efe95aa6846c23cde1f3fb4d50bc0e"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0683",
+            "name": "央国企改革"
+          },
+          {
+            "id": "BK1071",
+            "name": "跨境支付"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0637",
+            "name": "互联网金融"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:06.977402Z",
+        "response_sha256": [
+          "5079ebc2a1432ad38c084db2c697227d01558bea9be88c2732b34ec0182086ff",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.603019",
+      "name": "中科曙光",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:35.345351Z",
+        "response_sha256": "738566af92facad9e0206fefdd1d8074b1576144188bf3c7886e1fb3a703636c"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0712",
+            "name": "一带一路"
+          },
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK1139",
+            "name": "中特估"
+          },
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0505",
+            "name": "中字头"
+          },
+          {
+            "id": "BK0506",
+            "name": "创投"
+          },
+          {
+            "id": "BK0579",
+            "name": "云计算"
+          },
+          {
+            "id": "BK0628",
+            "name": "智慧城市"
+          },
+          {
+            "id": "BK0634",
+            "name": "大数据"
+          },
+          {
+            "id": "BK0655",
+            "name": "网络安全"
+          },
+          {
+            "id": "BK0667",
+            "name": "安防概念"
+          },
+          {
+            "id": "BK0835",
+            "name": "独角兽"
+          },
+          {
+            "id": "BK0845",
+            "name": "百度概念"
+          },
+          {
+            "id": "BK0860",
+            "name": "边缘计算"
+          },
+          {
+            "id": "BK0861",
+            "name": "数字孪生"
+          },
+          {
+            "id": "BK0885",
+            "name": "VPN"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK0923",
+            "name": "抖音概念(字节概念)"
+          },
+          {
+            "id": "BK1061",
+            "name": "数字经济"
+          },
+          {
+            "id": "BK1064",
+            "name": "东数西算"
+          },
+          {
+            "id": "BK1104",
+            "name": "信创"
+          },
+          {
+            "id": "BK1138",
+            "name": "液冷服务器"
+          },
+          {
+            "id": "BK1188",
+            "name": "DeepSeek概念"
+          },
+          {
+            "id": "BK1792",
+            "name": "算力租赁"
+          },
+          {
+            "id": "BK1794",
+            "name": "智算中心（AIDC）"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:07.545688Z",
+        "response_sha256": [
+          "280c28f8465811eb24736e0fe81dcb5430d1634f50885d86b2fa49861a65e083",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.603259",
+      "name": "药明康德",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "研究和试验发展",
+        "code": "M73",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:36.436303Z",
+        "response_sha256": "4f4fecfea09773a7086b55ce6926d9615719edd65432e91a4c6ccb4dc18a1d89"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0835",
+            "name": "独角兽"
+          },
+          {
+            "id": "BK0899",
+            "name": "CRO"
+          },
+          {
+            "id": "BK0986",
+            "name": "CAR-T细胞疗法"
+          },
+          {
+            "id": "BK1106",
+            "name": "创新药"
+          },
+          {
+            "id": "BK1658",
+            "name": "创新医疗服务"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:08.117280Z",
+        "response_sha256": [
+          "f1c85154828df0391e80407eeae07f49aba19703de5b44172564058e1b30495c",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.603501",
+      "name": "豪威集团",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:37.552883Z",
+        "response_sha256": "61a77e220183fa3bfe55e1217c705fef9d3d4dca7b845d3b125cddc47f2bd228"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK0594",
+            "name": "长江三角"
+          },
+          {
+            "id": "BK0722",
+            "name": "虚拟现实"
+          },
+          {
+            "id": "BK0802",
+            "name": "智能驾驶"
+          },
+          {
+            "id": "BK0833",
+            "name": "小米概念"
+          },
+          {
+            "id": "BK0854",
+            "name": "华为概念"
+          },
+          {
+            "id": "BK0859",
+            "name": "超清视频"
+          },
+          {
+            "id": "BK0893",
+            "name": "无线耳机"
+          },
+          {
+            "id": "BK0901",
+            "name": "3D摄像头"
+          },
+          {
+            "id": "BK0905",
+            "name": "传感器"
+          },
+          {
+            "id": "BK0935",
+            "name": "中芯概念"
+          },
+          {
+            "id": "BK0969",
+            "name": "汽车芯片"
+          },
+          {
+            "id": "BK0998",
+            "name": "机器视觉"
+          },
+          {
+            "id": "BK1090",
+            "name": "机器人概念"
+          },
+          {
+            "id": "BK1125",
+            "name": "电子后视镜"
+          },
+          {
+            "id": "BK1136",
+            "name": "光通信模块"
+          },
+          {
+            "id": "BK1646",
+            "name": "消费电子概念"
+          },
+          {
+            "id": "BK1777",
+            "name": "MCU芯片"
+          },
+          {
+            "id": "BK1783",
+            "name": "汽车电子"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:08.695671Z",
+        "response_sha256": [
+          "2c7ceaa4a4a25530a346251f70d0979af6c0a8c9ba3ffc31ad238ab0ddd2fbd8",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.603986",
+      "name": "兆易创新",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:38.736989Z",
+        "response_sha256": "e0801c0eb6b35204c9a807e629ef7406c1bd135536ad013265150ede7b6e40b4"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK0554",
+            "name": "物联网"
+          },
+          {
+            "id": "BK0641",
+            "name": "智能穿戴"
+          },
+          {
+            "id": "BK0859",
+            "name": "超清视频"
+          },
+          {
+            "id": "BK0893",
+            "name": "无线耳机"
+          },
+          {
+            "id": "BK0905",
+            "name": "传感器"
+          },
+          {
+            "id": "BK0969",
+            "name": "汽车芯片"
+          },
+          {
+            "id": "BK1137",
+            "name": "存储芯片"
+          },
+          {
+            "id": "BK1178",
+            "name": "AI眼镜"
+          },
+          {
+            "id": "BK1184",
+            "name": "人形机器人"
+          },
+          {
+            "id": "BK1646",
+            "name": "消费电子概念"
+          },
+          {
+            "id": "BK1777",
+            "name": "MCU芯片"
+          },
+          {
+            "id": "BK1783",
+            "name": "汽车电子"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:09.289053Z",
+        "response_sha256": [
+          "f7b201404026eb21a79f5891404669b0dfff73f78c1ae2ab97773f26122f630d",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.603993",
+      "name": "洛阳钼业",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "有色金属矿采选业",
+        "code": "B09",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:39.860452Z",
+        "response_sha256": "1d59bc1745e98bd95bb144637e8be15b232f46a486331a79603809e1c452d227"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0519",
+            "name": "稀缺资源"
+          },
+          {
+            "id": "BK0547",
+            "name": "黄金概念"
+          },
+          {
+            "id": "BK0695",
+            "name": "小金属概念"
+          },
+          {
+            "id": "BK1010",
+            "name": "磷化工"
+          },
+          {
+            "id": "BK1787",
+            "name": "金属钴"
+          },
+          {
+            "id": "BK1791",
+            "name": "金属铜"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:09.866888Z",
+        "response_sha256": [
+          "b126d629e2ea15d6a4d5e2bc068673c03f9ebe283384dda0da83834a58ff0808",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688008",
+      "name": "澜起科技",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:40.948457Z",
+        "response_sha256": "47f2ba4e8dafc825752c4b303833a45fef6aa89e8bb2719203766f07f3f3981a"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0579",
+            "name": "云计算"
+          },
+          {
+            "id": "BK0812",
+            "name": "贬值受益"
+          },
+          {
+            "id": "BK0935",
+            "name": "中芯概念"
+          },
+          {
+            "id": "BK1047",
+            "name": "数据安全"
+          },
+          {
+            "id": "BK1127",
+            "name": "AI芯片"
+          },
+          {
+            "id": "BK1137",
+            "name": "存储芯片"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:10.438517Z",
+        "response_sha256": [
+          "74bec745787d11b1f43b984699eb0bd9cb11bad89c8e7424afac39461a0b8aac",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688012",
+      "name": "中微公司",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "专用设备制造业",
+        "code": "C35",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:42.540765Z",
+        "response_sha256": "b78352e1e7297300435992767f63b6aefccf9dca1f638a075229627190163bb9"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0830",
+            "name": "区块链"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK0580",
+            "name": "LED概念"
+          },
+          {
+            "id": "BK0594",
+            "name": "长江三角"
+          },
+          {
+            "id": "BK0935",
+            "name": "中芯概念"
+          },
+          {
+            "id": "BK1101",
+            "name": "先进封装"
+          },
+          {
+            "id": "BK1137",
+            "name": "存储芯片"
+          },
+          {
+            "id": "BK1152",
+            "name": "高带宽内存"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:10.993881Z",
+        "response_sha256": [
+          "a79d9dead0ba43d58cd7e1f438203b0be0239509d9d15d6989b03d585578bd5c",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688041",
+      "name": "海光信息",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:43.736841Z",
+        "response_sha256": "cfc9bb336f815c87051e949747244121ad4e9a5e06b8ce678abc7029ba4a1c93"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0597",
+            "name": "水利建设"
+          },
+          {
+            "id": "BK0689",
+            "name": "阿里概念"
+          },
+          {
+            "id": "BK0710",
+            "name": "量子科技"
+          },
+          {
+            "id": "BK0845",
+            "name": "百度概念"
+          },
+          {
+            "id": "BK0923",
+            "name": "抖音概念(字节概念)"
+          },
+          {
+            "id": "BK1005",
+            "name": "专精特新"
+          },
+          {
+            "id": "BK1104",
+            "name": "信创"
+          },
+          {
+            "id": "BK1127",
+            "name": "AI芯片"
+          },
+          {
+            "id": "BK1188",
+            "name": "DeepSeek概念"
+          },
+          {
+            "id": "BK1794",
+            "name": "智算中心（AIDC）"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:11.553765Z",
+        "response_sha256": [
+          "5d99f74c013b95b20d527936fffcb6fe4c9c6936ada65309928bc58a2451e8ee",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688111",
+      "name": "金山办公",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "软件和信息技术服务业",
+        "code": "I65",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:44.889397Z",
+        "response_sha256": "06b6d741799974d4989764a66e3cf050e3050e28dc59d150c3cfd0fba85173e1"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0447",
+            "name": "互联网服务"
+          },
+          {
+            "id": "BK0696",
+            "name": "国产软件"
+          },
+          {
+            "id": "BK1104",
+            "name": "信创"
+          },
+          {
+            "id": "BK1169",
+            "name": "Kimi概念"
+          },
+          {
+            "id": "BK1629",
+            "name": "AI应用"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:12.120681Z",
+        "response_sha256": [
+          "f3ca740b60d85bb34d7ea485f7b73c487f7ed30b9b3c149f1707d90a2630369f",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688256",
+      "name": "寒武纪",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "软件和信息技术服务业",
+        "code": "I65",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:46.510866Z",
+        "response_sha256": "a52a9d9f4daf2e2e98f9c2bd42e2913655e534882dd086cce4bc6485d8c50afe"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0800",
+            "name": "人工智能"
+          },
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK1134",
+            "name": "算力概念"
+          },
+          {
+            "id": "BK0689",
+            "name": "阿里概念"
+          },
+          {
+            "id": "BK0860",
+            "name": "边缘计算"
+          },
+          {
+            "id": "BK0922",
+            "name": "数据中心"
+          },
+          {
+            "id": "BK1101",
+            "name": "先进封装"
+          },
+          {
+            "id": "BK1127",
+            "name": "AI芯片"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:12.698065Z",
+        "response_sha256": [
+          "842459212150fb39747e79f41dac840a826db08e9285b7062cb138b58b7df07a",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    },
+    {
+      "instrument_id": "STOCK:SH.688981",
+      "name": "中芯国际",
+      "industry": {
+        "source_id": "baostock-stock-industry/v1",
+        "name": "计算机、通信和其他电子设备制造业",
+        "code": "C39",
+        "standard": "证监会行业分类",
+        "updated_on": "2026-12-07",
+        "received_at": "2026-12-08T06:52:47.792910Z",
+        "response_sha256": "f55ebc33be197b73d51fba44e43be0e22c3fa08fe53d4bbfcdb91c7a903defe1"
+      },
+      "concepts": {
+        "status": "available",
+        "source_id": "eastmoney-concept-membership/v1",
+        "items": [
+          {
+            "id": "BK0891",
+            "name": "芯片概念"
+          },
+          {
+            "id": "BK0917",
+            "name": "半导体概念"
+          },
+          {
+            "id": "BK0935",
+            "name": "中芯概念"
+          },
+          {
+            "id": "BK1137",
+            "name": "存储芯片"
+          },
+          {
+            "id": "BK1783",
+            "name": "汽车电子"
+          }
+        ],
+        "updated_on": null,
+        "received_at": "2026-12-08T06:52:13.272761Z",
+        "response_sha256": [
+          "7be0c897be3acf69705ea2f98161065529aaa5f7ff3ab1a814d5c59df017592e",
+          "d78a391279654309e8ff34383f17af7c95da428d674adec57f9b9e1109654335",
+          "5a9c07ea7627998b8f475280616918113181f0f08f503e42d6bf3e0f62bfffeb",
+          "c6aa360daa7d8a8b74fcf8e4b54b7be1ca5ce0d0079487ebfa87958b2303b14e",
+          "7c8ead6085da425c5558eb8f85da780345069bb91208c11a26f96124a39c283f",
+          "b0ed6801e33dfe1f68a41d84164e617e1bbb849f1542b55be408d85cf4ef6e69",
+          "755f51383d5a96c72f4639222d72db470f02c4a8bcf91cfc5eb31b7033174ad0"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "fixture_kind": "bounded-real-public-sdk-response/v1",
+  "instrument_id": "XSHG:600519",
+  "source_url": "https://www.baostock.com/",
+  "sdk": "baostock==0.9.4",
+  "operation": "quote",
+  "received_at": "2026-10-20T06:41:25.308216+00:00",
+  "body_canonical_sha256": "0a04a547140fd09beedcf020cd258a4f7f2437645dbbd8db975616db6009b155",
+  "hash_definition": "SHA-256 of body encoded as UTF-8 JSON with ensure_ascii=True, sort_keys=True, separators=(',', ':'). Receipt is excluded.",
+  "body": {
+    "fields": [
+      "date",
+      "code",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount",
+      "adjustflag",
+      "turn",
+      "tradestatus",
+      "pctChg",
+      "peTTM",
+      "pbMRQ",
+      "psTTM",
+      "pcfNcfTTM",
+      "isST"
+    ],
+    "rows": [
+      [
+        "2026-10-19",
+        "sh.600519",
+        "1322.5000",
+        "1348.6000",
+        "1321.0000",
+        "1324.9700",
+        "3972894",
+        "5308935918.9800",
+        "3",
+        "0.317800",
+        "1",
+        "-0.303200",
+        "20.339427",
+        "6.592227",
+        "9.560928",
+        "39.505968",
+        "0"
+      ]
+    ]
+  }
+}

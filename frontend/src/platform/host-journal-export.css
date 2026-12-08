@@ -1,0 +1,9 @@
+.bt-export-registration {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bt-export-registration code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

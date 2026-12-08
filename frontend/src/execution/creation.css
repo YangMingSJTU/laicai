@@ -1,0 +1,162 @@
+.ce-panel {
+  min-width: 0;
+  padding: 24px;
+}
+.ce-heading {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: start;
+}
+.ce-heading h2 {
+  margin: 5px 0 9px;
+  font-size: 19px;
+}
+.ce-heading p,
+.ce-fields small,
+.ce-limitations {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ce-body {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.ce-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ce-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  min-width: 0;
+}
+.ce-fields input,
+.ce-fields select {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface, white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  font: inherit;
+}
+.ce-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.ce-panel .button,
+.ce-check > details > summary {
+  min-height: 44px;
+}
+.ce-check {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.ce-check h3,
+.ce-success h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.ce-check li small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.ce-check-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.ce-check-summary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ce-check > details > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-size: 12px;
+}
+.ce-confirm {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 44px;
+}
+.ce-confirm input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0;
+}
+.ce-scope {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ce-pending,
+.ce-success {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.ce-pending p,
+.ce-success p,
+.ce-notice {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.ce-pending code {
+  font-size: 12px;
+  word-break: break-all;
+}
+.ce-success > strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+.ce-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--primary);
+  color: white;
+  border-radius: 7px;
+}
+@media (max-width: 639px) {
+  .ce-panel {
+    padding: 18px;
+  }
+  .ce-heading {
+    flex-direction: column;
+  }
+  .ce-fields {
+    grid-template-columns: 1fr;
+  }
+  .ce-check {
+    padding: 14px;
+  }
+}

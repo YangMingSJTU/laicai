@@ -1,0 +1,26 @@
+.deferred-page {
+  min-width: 0;
+  padding: 24px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.deferred-page p {
+  margin: 0 0 12px;
+}
+
+.deferred-page .deferred-page-title {
+  color: var(--foreground);
+}
+
+.deferred-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deferred-page-actions .button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}

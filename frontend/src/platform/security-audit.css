@@ -1,0 +1,124 @@
+.security-audit {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.security-audit .security-audit-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  justify-content: flex-start;
+  gap: 9px;
+  color: var(--foreground);
+}
+.security-audit-toggle > svg:last-child {
+  margin-left: auto;
+  transition: transform 0.15s;
+}
+.security-audit-chevron-open {
+  transform: rotate(180deg);
+}
+.security-audit-body {
+  max-width: 960px;
+  padding: 8px 6px 4px;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.security-audit .security-audit-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.security-audit p {
+  margin: 0 0 9px;
+}
+.security-audit-explanation,
+.security-audit-clock,
+.security-audit-evidence {
+  color: var(--muted);
+}
+.security-audit .button,
+.security-audit summary {
+  min-height: 44px;
+}
+.security-audit-notice {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.security-audit-status {
+  color: var(--foreground);
+}
+.security-audit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.security-audit-record {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.security-audit .security-audit-record-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--foreground);
+}
+.security-audit-record-heading > span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.security-audit summary {
+  display: list-item;
+  align-content: center;
+  cursor: pointer;
+}
+.security-audit dl {
+  margin: 0 0 10px;
+}
+.security-audit dl > div {
+  display: grid;
+  grid-template-columns: minmax(85px, 110px) minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+}
+.security-audit dt {
+  color: var(--muted);
+}
+.security-audit dd {
+  margin: 0;
+  color: var(--foreground);
+}
+.security-audit code,
+.security-audit time,
+.security-audit dd {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.security-audit code {
+  font-size: 11px;
+}
+.security-audit-more {
+  margin: 8px 0 14px;
+}
+.security-audit-evidence {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .security-audit-toggle > svg:last-child {
+    transition: none;
+  }
+}
+@media (max-width: 399px) {
+  .security-audit dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,78 @@
+.stock-share-value {
+  min-width: 0;
+}
+.stock-share-value > dd {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+#stock-company .stock-share-reread {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 8px;
+  white-space: normal;
+}
+.stock-share-message,
+.stock-share-notes p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.stock-share-value > .stock-share-message {
+  grid-column: 1 / -1;
+}
+#stock-company .stock-inline-detail > summary {
+  min-height: 44px;
+}
+.stock-share-error {
+  color: var(--negative);
+}
+.stock-share-notes {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+.stock-share-notes h3,
+.stock-share-notes h4 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.stock-share-sources {
+  display: grid;
+  gap: 16px;
+  padding-left: 20px;
+}
+.stock-share-sources li,
+.stock-share-receipt {
+  min-width: 0;
+}
+.stock-share-sources a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.stock-share-notes code,
+.stock-share-notes dd {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.stock-share-notes code {
+  font-size: 11px;
+  line-height: 1.85;
+}
+/* A standalone company card remains a complete reading surface. */
+.stock-detail-grid > .stock-card:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 960px;
+}

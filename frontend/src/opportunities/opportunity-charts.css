@@ -1,0 +1,275 @@
+.opp-sparkline {
+  margin: 15px 0 12px;
+}
+.opp-sparkline svg {
+  display: block;
+  width: 100%;
+  height: 76px;
+  color: var(--foreground);
+}
+.opp-sparkline polyline {
+  stroke: currentColor;
+}
+.opp-sparkline-baseline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.opp-sparkline figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.opp-sparkline-empty {
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.opp-sparkline-empty small {
+  font-size: 10px;
+}
+.opp-chart-open {
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  margin-bottom: 14px;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.opp-chart-open:hover {
+  background: var(--public-surface-hover);
+}
+.opp-chart-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.opp-chart-status button {
+  min-height: 44px;
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  background: var(--public-surface);
+  color: var(--foreground);
+  padding: 8px 12px;
+}
+.opp-detail-dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(760px, 90vw);
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--border);
+  color: var(--foreground);
+  background: var(--public-canvas);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.opp-detail-dialog::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+.opp-detail-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border);
+  background: var(--public-surface);
+}
+.opp-detail-header h2 {
+  font-size: 23px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+.opp-detail-header h2 small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 10px;
+  display: inline-block;
+}
+.opp-detail-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  background: var(--public-surface);
+  color: var(--foreground);
+}
+.opp-detail-body {
+  padding: 8px 26px 32px;
+}
+.opp-detail-caption {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 18px 0 12px;
+}
+.opp-chart-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+}
+.opp-chart-controls [role='group'] {
+  display: flex;
+  gap: 6px;
+}
+.opp-chart-controls button {
+  min-height: 44px;
+  padding: 7px 12px;
+  color: var(--foreground);
+  background: var(--public-surface);
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+}
+.opp-chart-controls button[aria-pressed='true'] {
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.opp-chart-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.opp-chart-controls input {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+}
+.opp-price-chart,
+.opp-chart-loading {
+  width: 100%;
+  height: 310px;
+  margin: 10px 0;
+}
+.opp-price-chart[data-amount='true'] {
+  height: 400px;
+}
+.opp-chart-loading {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.opp-detail-basis {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--public-surface);
+  margin: 22px 0 12px;
+}
+.opp-detail-basis h3 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+.opp-detail-basis dl {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.opp-detail-basis dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.opp-detail-basis dt {
+  color: var(--muted);
+}
+.opp-detail-basis dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.opp-chart-rows {
+  font-size: 12px;
+  color: var(--muted);
+}
+.opp-chart-rows summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 12px 0;
+}
+.opp-chart-rows p {
+  line-height: 1.8;
+  margin: 10px 0;
+}
+.opp-chart-table {
+  width: 100%;
+  overflow-x: auto;
+}
+.opp-chart-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.opp-chart-table th,
+.opp-chart-table td {
+  white-space: nowrap;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+}
+.opp-chart-table th:first-child {
+  text-align: left;
+}
+.opp-chart-table caption {
+  text-align: left;
+  padding: 8px;
+}
+.opp-detail-dialog button:focus-visible,
+.opp-chart-open:focus-visible,
+.opp-chart-status button:focus-visible,
+.opp-chart-rows summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .opp-detail-dialog {
+    width: 100vw;
+    border-left: 0;
+  }
+  .opp-detail-header {
+    padding: 14px 18px;
+  }
+  .opp-detail-body {
+    padding: 6px 18px 24px;
+  }
+  .opp-detail-header h2 {
+    font-size: 21px;
+  }
+  .opp-detail-basis {
+    padding: 15px;
+  }
+  .opp-detail-basis dl {
+    font-size: 12px;
+  }
+}

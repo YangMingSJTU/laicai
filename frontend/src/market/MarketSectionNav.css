@@ -1,0 +1,16 @@
+.market-section-nav a {
+  position: relative;
+  min-height: 44px;
+}
+.market-section-nav a[aria-current='location'] {
+  color: var(--primary);
+}
+.market-section-nav a[aria-current='location']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+}

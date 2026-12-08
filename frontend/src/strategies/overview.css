@@ -1,0 +1,341 @@
+.strategy-overview {
+  padding: 26px 28px;
+  min-width: 0;
+  margin-bottom: 24px;
+}
+.sov-heading,
+.sov-row-heading,
+.sov-identity,
+.sov-description,
+.sov-context,
+.sov-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sov-heading,
+.sov-row-heading {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.sov-heading h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+.sov-heading p,
+.sov-boundary,
+.sov-details > p,
+.sov-context,
+.sov-locked {
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.sov-filter-panel {
+  min-width: 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.sov-filter-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.sov-filter-panel > summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.sov-filter-panel[open] > summary svg {
+  transform: rotate(180deg);
+}
+.sov-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+  gap: 14px;
+  padding: 8px 0 18px;
+}
+.sov-more-filters {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.sov-more-filters > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 12px;
+}
+.sov-extra-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 12px;
+}
+.sov-filters label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.sov-filters input[type='search'],
+.sov-filters select {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+  padding: 9px 10px;
+}
+.sov-search > div {
+  position: relative;
+}
+.sov-search svg {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+}
+.sov-search input[type='search'] {
+  padding-left: 32px;
+}
+.sov-filter-actions {
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sov-filters .sov-archive {
+  flex-direction: row;
+  align-items: center;
+  min-height: 40px;
+}
+.sov-context {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.sov-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.strategy-overview-row {
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.sov-identity {
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px 12px;
+}
+.sov-identity h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sov-version,
+.sov-archived {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.sov-version {
+  color: var(--primary);
+}
+.sov-row-heading > .button {
+  flex-shrink: 0;
+}
+.sov-hypothesis {
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sov-description {
+  flex-wrap: wrap;
+  font-size: 11px;
+  line-height: 1.8;
+  gap: 4px 20px;
+  color: var(--muted);
+}
+.sov-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr 1.7fr;
+  gap: 18px;
+  margin: 20px 0 16px;
+}
+.sov-summary > div {
+  min-width: 0;
+}
+.sov-summary dt {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.sov-summary dd {
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.sov-summary dd time {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.sov-summary small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sov-ready {
+  color: var(--primary);
+}
+.sov-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--primary);
+  font-size: 12px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.sov-details > p {
+  margin: 12px 0;
+}
+.sov-details dl {
+  padding: 16px;
+  background: var(--background);
+  border-radius: 7px;
+  display: grid;
+  gap: 14px;
+}
+.sov-details dl > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.sov-details dt {
+  color: var(--muted);
+}
+.sov-details dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sov-details code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sov-error {
+  color: #9e5e37;
+  background: #fff8f4;
+  border: 1px solid #f0dccf;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 12px;
+  line-height: 1.8;
+}
+.sov-empty {
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.sov-boundary {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.sov-fixture {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--primary);
+  padding: 10px 0 0;
+}
+.sov-locked {
+  margin-top: 10px;
+}
+@media (max-width: 1100px) {
+  .sov-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sov-extra-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .strategy-overview {
+    padding: 16px;
+  }
+  .sov-fixture {
+    padding-top: 0;
+  }
+  .sov-context {
+    padding: 8px 0;
+    gap: 4px;
+  }
+  .sov-heading,
+  .sov-row-heading {
+    flex-wrap: wrap;
+  }
+  .sov-heading h2 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .sov-heading .eyebrow,
+  .sov-heading p,
+  .sov-refresh > span {
+    display: none;
+  }
+  .sov-heading .sov-refresh {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+  .sov-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sov-search {
+    grid-column: 1 / -1;
+  }
+  .sov-extra-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sov-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .sov-details dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .sov-filters input[type='search'],
+  .sov-filters select,
+  .sov-details > summary,
+  .sov-more-filters > summary,
+  .strategy-overview .button {
+    min-height: 44px;
+  }
+}
