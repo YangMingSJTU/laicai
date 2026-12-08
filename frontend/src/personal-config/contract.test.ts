@@ -14,10 +14,11 @@ const row = {
 };
 const base = {
   format: 'laicai-personal-config',
-  version: 1,
+  version: 2,
   exported_at: '2026-12-08T00:00:00.000Z',
   appearance: { theme: 'system' },
   watchlist: [row],
+  ai: { runtime: 'codex' },
 };
 const encodedFile = (bytes: Uint8Array) =>
   ({ size: bytes.byteLength, arrayBuffer: async () => bytes.buffer }) as File;
@@ -47,7 +48,7 @@ describe('closed portable configuration', () => {
     expect(() => parsePersonalConfig(JSON.stringify(value))).toThrow();
   });
   it('rejects future versions, duplicate escaped keys, oversized and malformed documents', () => {
-    expect(() => parsePersonalConfig(JSON.stringify({ ...base, version: 2 }))).toThrow(
+    expect(() => parsePersonalConfig(JSON.stringify({ ...base, version: 3 }))).toThrow(
       expect.objectContaining({ code: 'version' }),
     );
     expect(() =>
@@ -88,4 +89,22 @@ it('reads strict UTF-8 (including BOM) and rejects bad encodings before applying
       },
     } as unknown as File),
   ).rejects.toMatchObject({ code: 'size' });
+});
+
+it('imports legacy v1 without inventing AI preferences and binds v2 runtime choices', () => {
+  const { ai, ...legacy } = base;
+  expect(ai.runtime).toBe('codex');
+  const old = { ...legacy, version: 1 };
+  expect(parsePersonalConfig(JSON.stringify(old))).toEqual(old);
+  for (const runtime of ['codex', 'antigravity', 'qoder'] as const) {
+    expect(
+      parsePersonalConfig(
+        serializePersonalConfig('system', [row], new Date(base.exported_at), runtime),
+      ).ai,
+    ).toEqual({ runtime });
+  }
+  expect(() =>
+    validatePersonalConfig({ ...base, ai: { runtime: 'qoder', token: 'not-allowed' } }),
+  ).toThrow();
+  expect(() => validatePersonalConfig({ ...base, ai: { runtime: 'shell' } })).toThrow();
 });

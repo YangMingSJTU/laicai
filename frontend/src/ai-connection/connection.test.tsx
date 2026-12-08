@@ -10,6 +10,7 @@ import {
   readStatus,
   type Session,
 } from './client';
+import { RUNTIME_PREFERENCE_KEY } from './provider-preference';
 
 const instance = '11111111-1111-4111-8111-111111111111';
 const session: Session = { instance_id: instance, token: 't'.repeat(43) };
@@ -40,11 +41,13 @@ const response = (value: unknown, code = 200) =>
   });
 beforeEach(() => {
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(RUNTIME_PREFERENCE_KEY);
 });
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(RUNTIME_PREFERENCE_KEY);
 });
 
 describe('connector contracts', () => {
@@ -176,7 +179,12 @@ it('retains an unknown original POST across remount and uses GET to reconcile wi
   fireEvent.click(screen.getByRole('button', { name: '发送测试消息' }));
   await screen.findByRole('alert');
   expect(screen.getByRole('button', { name: '发送测试消息' })).toBeDisabled();
-  expect(JSON.parse(localStorage.getItem(SESSION_KEY)!).ticket).toEqual(original!);
+  expect(JSON.parse(localStorage.getItem(SESSION_KEY)!).ticket).toEqual({
+    ...original!,
+    runtime: 'codex',
+    protocol: 'v1',
+    test_kind: 'model',
+  });
   mounted.unmount();
   render(<AiConnectionPanel />);
   expect(fetcher.mock.calls.filter(([, options]) => options.method === 'POST')).toHaveLength(1);

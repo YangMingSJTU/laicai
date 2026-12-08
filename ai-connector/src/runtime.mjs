@@ -6,7 +6,7 @@ import { homedir } from 'node:os';
 import { delimiter, isAbsolute, join, resolve } from 'node:path';
 import { parse } from 'smol-toml';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const CODEX_VERSION = '0.144.4';
 export const TEST_PROMPT = '只回复连接成功';
 export const MAX_OUTPUT_BYTES = 128 * 1024;

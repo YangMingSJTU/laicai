@@ -1,14 +1,16 @@
 import { closed, instrumentId, object, text, utc, type LocalFavorite } from '../local-ai/contract';
+import { validRuntime, type RuntimeId } from '../ai-connection/provider-preference';
 
 export const CONFIG_FILE_LIMIT = 128 * 1024;
 export const CONFIG_WATCHLIST_LIMIT = 100;
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type PersonalConfig = {
   format: 'laicai-personal-config';
-  version: 1;
+  version: 1 | 2;
   exported_at: string;
   appearance: { theme: ThemePreference };
   watchlist: LocalFavorite[];
+  ai?: { runtime: RuntimeId };
 };
 export class PersonalConfigError extends Error {
   constructor(public code: 'format' | 'version' | 'size' | 'encoding') {
@@ -21,13 +23,25 @@ function invalid(): never {
 
 /** This allowlist is also the export boundary: runtime credentials and cached facts never enter it. */
 export function validatePersonalConfig(value: unknown): PersonalConfig {
+  if (!object(value) || value.format !== 'laicai-personal-config') invalid();
+  if (value.version !== 1 && value.version !== 2) throw new PersonalConfigError('version');
   if (
-    !object(value) ||
-    !closed(value, ['format', 'version', 'exported_at', 'appearance', 'watchlist']) ||
-    value.format !== 'laicai-personal-config'
+    !closed(value, [
+      'format',
+      'version',
+      'exported_at',
+      'appearance',
+      'watchlist',
+      ...(value.version === 2 ? ['ai'] : []),
+    ])
   )
     invalid();
-  if (value.version !== 1) throw new PersonalConfigError('version');
+  let ai: { runtime: RuntimeId } | undefined;
+  if (value.version === 2) {
+    if (!object(value.ai) || !closed(value.ai, ['runtime']) || !validRuntime(value.ai.runtime))
+      invalid();
+    ai = { runtime: value.ai.runtime };
+  }
   if (
     !utc(value.exported_at) ||
     !object(value.appearance) ||
@@ -52,7 +66,7 @@ export function validatePersonalConfig(value: unknown): PersonalConfig {
     invalid();
   return {
     format: 'laicai-personal-config',
-    version: 1,
+    version: value.version,
     exported_at: value.exported_at as string,
     appearance: { theme: value.appearance.theme as ThemePreference },
     watchlist: rows.map((row) => ({
@@ -60,6 +74,7 @@ export function validatePersonalConfig(value: unknown): PersonalConfig {
       name: row.name,
       added_at: row.added_at,
     })),
+    ...(ai ? { ai } : {}),
   };
 }
 
@@ -115,13 +130,15 @@ export function serializePersonalConfig(
   theme: ThemePreference,
   watchlist: LocalFavorite[],
   now = new Date(),
+  runtime: RuntimeId = 'codex',
 ): string {
   const config = validatePersonalConfig({
     format: 'laicai-personal-config',
-    version: 1,
+    version: 2,
     exported_at: now.toISOString(),
     appearance: { theme },
     watchlist,
+    ai: { runtime },
   });
   const source = JSON.stringify(config, null, 2) + '\n';
   if (new TextEncoder().encode(source).byteLength > CONFIG_FILE_LIMIT)

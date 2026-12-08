@@ -14,6 +14,7 @@ export { argumentsFrom };
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const THEME_KEY = 'laicai.appearance.theme.v1';
 const SESSION_KEY = 'laicai.ai-connection.v1';
+const RUNTIME_KEY = 'laicai.ai-runtime-preference.v1';
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
 const normalized = (rows) => structuredClone(rows).sort((a, b) => a.instrument_id.localeCompare(b.instrument_id));
 const SOURCE_ROWS = [
@@ -68,7 +69,7 @@ async function pureModule(name) {
 }
 
 async function seedLocal(page, values) {
-  await page.evaluate(async ({ favorites, analysis, session, theme, themeKey, sessionKey }) => {
+  await page.evaluate(async ({ favorites, analysis, session, theme, runtime, themeKey, sessionKey, runtimeKey }) => {
     await new Promise((done, fail) => {
       const request = indexedDB.open('laicai-local-ai', 1);
       request.onerror = () => fail(Error('TEST_SEED_OPEN_FAILED'));
@@ -88,12 +89,13 @@ async function seedLocal(page, values) {
       };
     });
     localStorage.setItem(themeKey, theme);
+    localStorage.setItem(runtimeKey, runtime);
     localStorage.setItem(sessionKey, JSON.stringify(session));
-  }, { ...values, themeKey: THEME_KEY, sessionKey: SESSION_KEY });
+  }, { ...values, themeKey: THEME_KEY, sessionKey: SESSION_KEY, runtimeKey: RUNTIME_KEY });
 }
 
 async function localSnapshot(page) {
-  return page.evaluate(async ({ themeKey, sessionKey }) => {
+  return page.evaluate(async ({ themeKey, sessionKey, runtimeKey }) => {
     const rows = await new Promise((done, fail) => {
       const request = indexedDB.open('laicai-local-ai', 1);
       request.onerror = () => fail(Error('TEST_READ_OPEN_FAILED'));
@@ -107,14 +109,15 @@ async function localSnapshot(page) {
         tx.onabort = () => { db.close(); fail(Error('TEST_READ_ABORTED')); };
       };
     });
-    return { ...rows, theme: localStorage.getItem(themeKey), session: localStorage.getItem(sessionKey) };
-  }, { themeKey: THEME_KEY, sessionKey: SESSION_KEY });
+    return { ...rows, runtime: localStorage.getItem(runtimeKey), theme: localStorage.getItem(themeKey), session: localStorage.getItem(sessionKey) };
+  }, { themeKey: THEME_KEY, sessionKey: SESSION_KEY, runtimeKey: RUNTIME_KEY });
 }
 
 function assertExport(value, rows, theme) {
-  assert.deepEqual(Object.keys(value).sort(), ['appearance', 'exported_at', 'format', 'version', 'watchlist']);
+  assert.deepEqual(Object.keys(value).sort(), ['ai', 'appearance', 'exported_at', 'format', 'version', 'watchlist']);
   assert.equal(value.format, 'laicai-personal-config');
-  assert.equal(value.version, 1);
+  assert.equal(value.version, 2);
+  assert.deepEqual(value.ai, { runtime: 'qoder' });
   assert.match(value.exported_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/);
   assert.ok(Number.isFinite(Date.parse(value.exported_at)));
   assert.deepEqual(value.appearance, { theme });
@@ -332,8 +335,8 @@ export async function run(options) {
         // document's finished response bodies; no prior document's body is substituted.
         await source.goto(origin + config.base_path); await ready(source); await drainBodies();
         await target.goto(origin + config.base_path); await ready(target); await drainBodies();
-        await seedLocal(source, { favorites: SOURCE_ROWS, analysis: privateAnalysis, session: sourceSession, theme: 'dark' });
-        await seedLocal(target, { favorites: TARGET_ROWS, analysis: privateAnalysis, session: targetSession, theme: 'light' });
+        await seedLocal(source, { favorites: SOURCE_ROWS, analysis: privateAnalysis, session: sourceSession, theme: 'dark', runtime: 'qoder' });
+        await seedLocal(target, { favorites: TARGET_ROWS, analysis: privateAnalysis, session: targetSession, theme: 'light', runtime: 'antigravity' });
         // A rendered chart may precede CDP finishing its independent response-body read.
         // Drain original body promises before navigation invalidates their resource IDs.
         await drainBodies();
@@ -361,7 +364,7 @@ export async function run(options) {
         await expect(targetDialog.getByText('个人配置已导入', { exact: true })).toBeVisible();
         const merged = await localSnapshot(target);
         assert.deepEqual(normalized(merged.favorites), MERGED_ROWS); preservePrivate(merged, targetBefore);
-        assert.equal(merged.theme, 'dark');
+        assert.equal(merged.theme, 'dark'); assert.equal(merged.runtime, 'qoder');
         await expect(target.locator('html')).toHaveAttribute('data-theme', 'dark');
         await expect(target.getByRole('navigation', { name: '主要导航' }).getByRole('button', { name: /我的观察/ }).locator('small')).toHaveText('3');
         assert.equal(businessRequests, beforeMerge, 'Import reread market APIs');

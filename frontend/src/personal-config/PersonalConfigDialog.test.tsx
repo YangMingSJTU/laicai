@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LocalStorageError } from '../local-ai/storage';
 import { PersonalConfigDialog } from './PersonalConfigDialog';
 import { serializePersonalConfig } from './contract';
+import { RUNTIME_PREFERENCE_KEY } from '../ai-connection/provider-preference';
 
 const fake = vi.hoisted(() => ({
   list: vi.fn(),
@@ -65,6 +66,7 @@ afterEach(() => {
   trigger.remove();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  localStorage.removeItem(RUNTIME_PREFERENCE_KEY);
   ['showModal', 'close'].forEach((key, i) => {
     if (originals[i]) Object.defineProperty(proto, key, originals[i]!);
     else Reflect.deleteProperty(proto, key);
@@ -154,6 +156,17 @@ it('does not create a successful empty backup when reading favorites fails', asy
   await screen.findByRole('alert');
   expect(createUrl).not.toHaveBeenCalled();
 });
+it('refuses a misleading default AI preference when local preferences cannot be read', async () => {
+  const original = Storage.prototype.getItem;
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(function (this: Storage, key) {
+    if (key === RUNTIME_PREFERENCE_KEY) throw new Error('TEST storage unavailable');
+    return original.call(this, key);
+  });
+  open();
+  fireEvent.click(screen.getByRole('button', { name: '导出配置' }));
+  await screen.findByRole('alert');
+  expect(createUrl).not.toHaveBeenCalled();
+});
 it('exports an allowlisted document using the actual system preference', async () => {
   fake.list.mockResolvedValue([row]);
   open();
@@ -172,7 +185,49 @@ it('exports an allowlisted document using the actual system preference', async (
     'exported_at',
     'appearance',
     'watchlist',
+    'ai',
   ]);
   expect(parsed.appearance.theme).toBe('system');
   expect(parsed.watchlist).toEqual([row]);
+});
+
+it('imports only the chosen runtime preference and leaves it unchanged for a legacy file', async () => {
+  open();
+  select(serializePersonalConfig('system', [row], new Date(), 'qoder'));
+  await screen.findByText('导入预览');
+  expect(localStorage.getItem(RUNTIME_PREFERENCE_KEY)).toBeNull();
+  expect(screen.getByLabelText('同时应用 AI 工具偏好：Qoder')).toBeChecked();
+  fireEvent.click(screen.getByRole('button', { name: '确认导入' }));
+  await screen.findByText('个人配置已导入');
+  expect(localStorage.getItem(RUNTIME_PREFERENCE_KEY)).toBe('qoder');
+  const modern = JSON.parse(documentText);
+  delete modern.ai;
+  modern.version = 1;
+  select(JSON.stringify(modern));
+  await screen.findByText('导入预览');
+  expect(screen.queryByLabelText(/同时应用 AI 工具偏好/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: '确认导入' }));
+  await screen.findByText('个人配置已导入');
+  expect(localStorage.getItem(RUNTIME_PREFERENCE_KEY)).toBe('qoder');
+});
+it('retries failed runtime preference without replaying favorites or a saved theme', async () => {
+  const saved = Storage.prototype.setItem;
+  let deny = true;
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+    if (key === RUNTIME_PREFERENCE_KEY && deny) throw new Error('TEST storage failure');
+    saved.call(this, key, value);
+  });
+  open();
+  select(serializePersonalConfig('dark', [row], new Date(), 'antigravity'));
+  await screen.findByText('导入预览');
+  fireEvent.click(screen.getByRole('button', { name: '确认导入' }));
+  await screen.findByText(/观察列表已导入，AI 工具偏好保存未确认/);
+  expect(fake.write).toHaveBeenCalledTimes(1);
+  expect(fake.theme).toHaveBeenCalledTimes(1);
+  deny = false;
+  fireEvent.click(screen.getByRole('button', { name: '重试保存偏好' }));
+  await screen.findByText('个人配置已导入');
+  expect(fake.write).toHaveBeenCalledTimes(1);
+  expect(fake.theme).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem(RUNTIME_PREFERENCE_KEY)).toBe('antigravity');
 });

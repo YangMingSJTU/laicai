@@ -2,6 +2,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Download, Upload, X } from 'lucide-react';
 import { publicThemeStore } from '../public-monitor/theme-store';
 import {
+  runtimeNames,
+  readRuntimePreference,
+  setRuntimePreference,
+  type RuntimeId,
+} from '../ai-connection/provider-preference';
+import {
   favoritesRevision,
   importFavorites,
   listFavorites,
@@ -45,11 +51,14 @@ export function PersonalConfigDialog({
   const [mode, setMode] = useState<FavoriteImportMode>('merge');
   const [replaceConfirmed, setReplaceConfirmed] = useState(false);
   const [applyTheme, setApplyTheme] = useState(true);
+  const [applyRuntime, setApplyRuntime] = useState(true);
   const [reading, setReading] = useState(false);
   const [writing, setWriting] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [themeRetry, setThemeRetry] = useState<ThemePreference | null>(null);
+  const [runtimeRetry, setRuntimeRetry] = useState<RuntimeId | null>(null);
+  const hasRetry = themeRetry !== null || runtimeRetry !== null;
   const generation = useRef(0);
   useEffect(() => {
     const element = dialog.current!;
@@ -86,7 +95,12 @@ export function PersonalConfigDialog({
       const rows = await listFavorites();
       if (id !== generation.current) return;
       const now = new Date();
-      const source = serializePersonalConfig(themeStore.preferenceSnapshot(), rows, now);
+      const source = serializePersonalConfig(
+        themeStore.preferenceSnapshot(),
+        rows,
+        now,
+        readRuntimePreference(),
+      );
       const url = URL.createObjectURL(
         new Blob([source], { type: 'application/json;charset=utf-8' }),
       );
@@ -113,6 +127,7 @@ export function PersonalConfigDialog({
     setReplaceConfirmed(false);
     setMode('merge');
     setApplyTheme(true);
+    setApplyRuntime(true);
     setError('');
     setNotice('');
     if (!file) {
@@ -150,6 +165,7 @@ export function PersonalConfigDialog({
     const original = preview;
     const requestedMode = mode;
     const requestedTheme = applyTheme ? original.config.appearance.theme : null;
+    const requestedRuntime = applyRuntime ? (original.config.ai?.runtime ?? null) : null;
     const id = ++generation.current;
     setWriting(true);
     setError('');
@@ -159,16 +175,29 @@ export function PersonalConfigDialog({
       if (id !== generation.current) return;
       // The IDB transaction is committed. Do not retry the whole import if localStorage is unavailable.
       setPreview(null);
+      let themeFailed = false,
+        runtimeFailed = false;
       if (requestedTheme !== null) {
         try {
           themeStore.setPreference(requestedTheme, { requirePersistence: true });
         } catch {
           setThemeRetry(requestedTheme);
-          setNotice('观察列表已导入，主题保存未确认。可单独重试主题，无需再次导入列表。');
-          return;
+          themeFailed = true;
         }
       }
-      setNotice('个人配置已导入');
+      if (requestedRuntime !== null) {
+        try {
+          setRuntimePreference(requestedRuntime);
+        } catch {
+          setRuntimeRetry(requestedRuntime);
+          runtimeFailed = true;
+        }
+      }
+      setNotice(
+        themeFailed || runtimeFailed
+          ? `观察列表已导入，${themeFailed ? '主题' : ''}${themeFailed && runtimeFailed ? '和 ' : ''}${runtimeFailed ? 'AI 工具偏好' : ''}保存未确认。可单独重试，无需再次导入列表。`
+          : '个人配置已导入',
+      );
     } catch (reason) {
       if (id !== generation.current) return;
       if (reason instanceof LocalStorageError && reason.code === 'conflict') {
@@ -185,14 +214,24 @@ export function PersonalConfigDialog({
     }
   }
   function retryTheme() {
-    if (themeRetry === null) return;
-    try {
-      themeStore.setPreference(themeRetry, { requirePersistence: true });
-      setThemeRetry(null);
-      setNotice('个人配置已导入');
-    } catch {
-      setNotice('观察列表已导入，主题仍未能保存。可稍后重试主题。');
+    let failed = false;
+    if (themeRetry !== null) {
+      try {
+        themeStore.setPreference(themeRetry, { requirePersistence: true });
+        setThemeRetry(null);
+      } catch {
+        failed = true;
+      }
     }
+    if (runtimeRetry !== null) {
+      try {
+        setRuntimePreference(runtimeRetry);
+        setRuntimeRetry(null);
+      } catch {
+        failed = true;
+      }
+    }
+    setNotice(failed ? '观察列表已导入，部分偏好仍未能保存。可稍后单独重试。' : '个人配置已导入');
   }
   return (
     <dialog
@@ -220,7 +259,7 @@ export function PersonalConfigDialog({
             外观主题
             <select
               value={preference}
-              disabled={writing || themeRetry !== null}
+              disabled={writing || hasRetry}
               onChange={(event) => changeTheme(event.target.value as ThemePreference)}
             >
               <option value="system">跟随系统</option>
@@ -231,12 +270,15 @@ export function PersonalConfigDialog({
         </section>
         <section aria-labelledby="personal-transfer-title">
           <h3 id="personal-transfer-title">备份与迁移</h3>
-          <p>一份可读的 JSON 文件，包含主题偏好和我的观察列表。换电脑或浏览器后导入即可恢复。</p>
+          <p>
+            一份可读的 JSON 文件，包含主题、我的观察列表和 AI
+            工具偏好。换电脑或浏览器后导入即可恢复。
+          </p>
           <div className="personal-config-transfer">
             <button
               type="button"
               onClick={() => void exportConfig()}
-              disabled={reading || writing || themeRetry !== null}
+              disabled={reading || writing || hasRetry}
             >
               <Download size={16} aria-hidden="true" />
               导出配置
@@ -247,7 +289,7 @@ export function PersonalConfigDialog({
               <input
                 type="file"
                 accept=".json,application/json"
-                disabled={writing || themeRetry !== null}
+                disabled={writing || hasRetry}
                 onChange={(event) => {
                   void choose(event.target.files?.[0]);
                   event.target.value = '';
@@ -256,7 +298,8 @@ export function PersonalConfigDialog({
             </label>
           </div>
           <p className="personal-config-muted">
-            JSON v1 · 最多 100 个观察标的 · 文件上限 128 KiB。文件只在当前浏览器读取，不上传服务器。
+            JSON v2（兼容导入 v1）· 最多 100 个观察标的 · 文件上限 128
+            KiB。文件只在当前浏览器读取，不上传服务器。
           </p>
           {reading && <p role="status">正在读取本地配置…</p>}
           {preview && (
@@ -328,6 +371,16 @@ export function PersonalConfigDialog({
                   />
                   同时应用文件主题：{themeName[preview.config.appearance.theme]}
                 </label>
+                {preview.config.ai && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={applyRuntime}
+                      onChange={(event) => setApplyRuntime(event.target.checked)}
+                    />
+                    同时应用 AI 工具偏好：{runtimeNames[preview.config.ai.runtime]}
+                  </label>
+                )}
               </fieldset>
               <button
                 className="personal-config-primary"
@@ -344,19 +397,20 @@ export function PersonalConfigDialog({
               {notice}
             </p>
           )}
-          {themeRetry !== null && (
+          {hasRetry && (
             <div className="personal-config-transfer">
               <button type="button" onClick={retryTheme}>
-                重试保存主题
+                {runtimeRetry === null ? '重试保存主题' : '重试保存偏好'}
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setThemeRetry(null);
-                  setNotice('观察列表已导入，保留当前主题。');
+                  setRuntimeRetry(null);
+                  setNotice('观察列表已导入，保留当前偏好。');
                 }}
               >
-                保留当前主题
+                保留当前偏好
               </button>
             </div>
           )}

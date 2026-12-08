@@ -2,9 +2,9 @@
 
 来财：以有依据的股票筛选、入手条件跟踪和复盘为目标，研究与模拟收在高级工具，不连接实盘交易。
 
-个人配置统一从页头“个人配置”打开，支持跟随系统／浅色／深色及 JSON 导出、预览导入。文件只包含主题偏好和观察列表，默认合并、明确确认后可替换；AI 配对授权、模型密钥、缓存和本机规则不迁移。可读示例、格式和迁移步骤位于 [config/personal](config/personal/README.md)，测试和发布见[迁移验收](docs/acceptance-personal-config-20261208.md)。
+个人配置统一从页头“个人配置”打开，支持跟随系统／浅色／深色及 JSON 导出、预览导入。文件只包含主题、观察列表和AI工具偏好（JSON v2，仍可导入v1），默认合并、明确确认后可替换；AI 配对授权、模型密钥、缓存和本机规则不迁移。可读示例、格式和迁移步骤位于 [config/personal](config/personal/README.md)，本轮v2测试和发布见[三工具接入验收](docs/acceptance-multi-runtime-ai-20261208.md)（[原v1记录](docs/acceptance-personal-config-20261208.md)保留）。
 
-本批新增候选股票近60日走势和统一详情，支持20／60日、MA20与成交额；日线独立于五分钟报价，不混画历史买点。公开页的“AI 连接”提供本机 Codex 检测、配对和固定消息测试，可沿用 cc-switch 为 Codex 生效的配置；具体股票 AI 分析后续讨论，当前入口不再使用 Ollama。个人收藏继续留在浏览器。本机连接器启动和版本要求见 [连接器说明](ai-connector/README.md)，设计与验证范围见 [实现说明](docs/stock-charts-ai-connection-20261208.md)及[本批验收](docs/acceptance-stock-charts-ai-connection-20261208.md)。
+本批新增候选股票近60日走势和统一详情，支持20／60日、MA20与成交额；日线独立于五分钟报价，不混画历史买点。公开页的“AI 连接”提供Codex／Antigravity／Qoder三种本机工具选择、检测与配对；Codex固定消息测试及另两种原生ACP连接验证分别标明，可沿用 cc-switch 为 Codex 生效的配置；具体股票 AI 分析后续讨论，当前入口不再使用 Ollama。个人收藏继续留在浏览器。本机连接器启动和版本要求见 [连接器说明](ai-connector/README.md)，设计与验证范围见 [实现说明](docs/stock-charts-ai-connection-20261208.md)及[原图表验收](docs/acceptance-stock-charts-ai-connection-20261208.md)，最新三工具范围见[接入验收](docs/acceptance-multi-runtime-ai-20261208.md)。
 
 2026-12-08 今日机会首页已上线：真实上证50池的50只股票、每只61交易日日线及上市/ST/停牌状态已接通，原规则筛得18只合格标的并取排序前5只。本机继续唯一300秒腾讯采集，候选加原两标的共7只；浏览器60秒只读结果。**同库受控切换、13:03自然七标的新鲜报价、本机/公网一致性及1440/1024/768/390四宽实际页面均已通过。** 首页支持筛选理由、入场/失效条件、推荐记录、本地观察和可选Ollama解释缓存，保持免登录。日线配置每日18:30检查，其自然跨日和多日稳定性继续待验；ST/停牌仅为已完成日线状态。来源公开转授权仍未核实，产品发布选择不等于供应商许可。详见[本轮验收](docs/acceptance-stock-opportunities-live-20261208.md)、[第一批实现](docs/stock-opportunities-first-batch-20261208.md)和[真实来源](docs/opportunities-baostock-source-20261208.md)。
 

@@ -232,7 +232,8 @@ it('has an honest missing-data homepage with optional AI, no demo candidates or 
   expect(await screen.findByText('选股数据尚未齐备')).toBeInTheDocument();
   expect(screen.queryByText('本次没有符合条件的股票')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'AI 连接' }));
-  expect(screen.getByRole('heading', { name: '连接自己的 Codex' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '连接自己的 AI 工具' })).toBeInTheDocument();
+  expect(screen.getByRole('combobox', { name: '本机 AI 工具' })).toHaveValue('codex');
   expect(fetcher.mock.calls).toHaveLength(1);
 });
 it('saves favorites only locally and keeps personal selection independent of public monitoring', async () => {

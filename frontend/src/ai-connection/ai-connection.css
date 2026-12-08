@@ -31,6 +31,36 @@
   padding-left: 22px;
   margin: 24px 0 16px;
 }
+.ai-runtime-choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.ai-runtime-choice select {
+  min-height: 44px;
+  min-width: 170px;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--public-control-border);
+  border-radius: 5px;
+  background: var(--public-surface);
+  color: var(--foreground);
+  font: inherit;
+}
+.ai-runtime-choice select:disabled {
+  opacity: 0.65;
+}
+.ai-runtime-choice select:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.ai-connection .ai-runtime-locked {
+  color: var(--foreground);
+}
 .ai-connection-command code {
   display: block;
   padding: 12px;

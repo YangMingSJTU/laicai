@@ -1,29 +1,115 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "来财个人配置 v1",
+  "title": "来财个人配置 v1 / v2",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "version", "exported_at", "appearance", "watchlist"],
+  "required": [
+    "format",
+    "version",
+    "exported_at",
+    "appearance",
+    "watchlist"
+  ],
   "properties": {
-    "format": { "const": "laicai-personal-config" },
-    "version": { "const": 1 },
-    "exported_at": { "type": "string", "format": "date-time", "pattern": "Z$|\\+00:00$" },
+    "format": {
+      "const": "laicai-personal-config"
+    },
+    "version": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$|\\+00:00$"
+    },
     "appearance": {
-      "type": "object", "additionalProperties": false, "required": ["theme"],
-      "properties": { "theme": { "enum": ["system", "light", "dark"] } }
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "theme"
+      ],
+      "properties": {
+        "theme": {
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ]
+        }
+      }
     },
     "watchlist": {
-      "type": "array", "maxItems": 100,
+      "type": "array",
+      "maxItems": 100,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["instrument_id", "name", "added_at"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instrument_id",
+          "name",
+          "added_at"
+        ],
         "properties": {
-          "instrument_id": { "type": "string", "pattern": "^(STOCK|ETF|TEST):(SH|SZ)\\.[0-9]{6}$" },
-          "name": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
-          "added_at": { "type": "string", "format": "date-time", "pattern": "Z$|\\+00:00$" }
+          "instrument_id": {
+            "type": "string",
+            "pattern": "^(STOCK|ETF|TEST):(SH|SZ)\\.[0-9]{6}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "added_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$|\\+00:00$"
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime"
+      ],
+      "properties": {
+        "runtime": {
+          "enum": [
+            "codex",
+            "antigravity",
+            "qoder"
+          ]
         }
       }
     }
   },
-  "$comment": "运行时另检查128KiB UTF-8文件限制、重复JSON字段、重复instrument_id、日期与控制字符。此schema不包含授权或模型配置。"
+  "$comment": "运行时另检查128KiB UTF-8文件限制、重复JSON字段、重复instrument_id、日期与控制字符。v2只增加AI运行时偏好，不包含授权、模型密钥或原工具配置。",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ai"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "ai"
+          ]
+        }
+      }
+    }
+  ]
 }
